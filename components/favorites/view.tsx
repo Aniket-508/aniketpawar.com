@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { CopyLink } from "@/components/copy-link";
 import type { GlimpseData } from "@/components/ui/glimpse/types";
@@ -21,6 +21,7 @@ interface FavoritesViewProps {
   onVariantChange?: (variant: Variant) => void;
   viewClassName?: string;
   previews?: Record<string, GlimpseData>;
+  listId?: string;
 }
 
 const FavoritesView = ({
@@ -32,8 +33,11 @@ const FavoritesView = ({
   onVariantChange,
   viewClassName,
   previews,
+  listId: controlledListId,
 }: FavoritesViewProps) => {
   const [internalVariant, setInternalVariant] = useState(defaultVariant);
+  const generatedListId = useId();
+  const listId = controlledListId ?? generatedListId;
 
   const variant = controlledVariant ?? internalVariant;
   const setVariant = onVariantChange ?? setInternalVariant;
@@ -62,11 +66,13 @@ const FavoritesView = ({
             value={variant}
             onChange={setVariant}
             section="favorites"
+            listId={listId}
           />
         </div>
       )}
 
       <div
+        id={listId}
         className={cn(
           "view-transition-list group grid grid-cols-1",
           variant === "grid" &&

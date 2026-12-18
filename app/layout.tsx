@@ -4,11 +4,11 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "@/styles/globals.css";
 
 import { Analytics } from "@/components/analytics";
+import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
 import { HapticsProvider } from "@/providers/haptics-provider";
-import { SoundProvider } from "@/providers/sound-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { JsonLdScripts } from "@/seo/json-ld";
 import { baseMetadata } from "@/seo/metadata";
@@ -67,9 +67,9 @@ export default function RootLayout({
         <ThemeProvider>
           <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
           <TooltipProvider>
-            <SoundProvider>
+            <SoundEffects>
               <HapticsProvider>{children}</HapticsProvider>
-            </SoundProvider>
+            </SoundEffects>
           </TooltipProvider>
         </ThemeProvider>
       </body>

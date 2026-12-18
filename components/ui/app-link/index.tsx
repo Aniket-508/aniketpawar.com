@@ -1,10 +1,8 @@
 "use client";
 
-import { useSound } from "@web-kits/audio/react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-import { hover, tap } from "@/audio/core";
 import { MediaPreview } from "@/components/media-preview";
 import type { GlimpseContentProps } from "@/components/ui/glimpse";
 import {
@@ -22,7 +20,6 @@ import { cn } from "@/lib/utils";
 interface AppLinkProps extends React.ComponentProps<typeof Link> {
   eventName?: EventName;
   eventProperties?: Record<string, string | number | boolean | null>;
-  sound?: boolean;
   external?: boolean;
   preview?: GlimpseData | null;
   previewSide?: GlimpseContentProps["side"];
@@ -31,7 +28,6 @@ interface AppLinkProps extends React.ComponentProps<typeof Link> {
 const AppLink = ({
   eventName,
   eventProperties,
-  sound = true,
   external = false,
   preview,
   previewSide = "right",
@@ -41,28 +37,11 @@ const AppLink = ({
   href,
   ...props
 }: AppLinkProps) => {
-  const playHover = useSound(hover);
-  const playTap = useSound(tap);
-
   const linkClassName = cn(
     external &&
       "after:bg-primary hover:text-primary active:text-primary relative inline-flex items-center gap-0.5 text-base font-medium transition-all after:absolute after:-bottom-0.5 after:left-0 after:h-[1.5px] after:w-0 after:transition-all after:duration-300 hover:gap-1 hover:after:w-full",
     className
   );
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLAnchorElement>) => {
-    if (sound && event.button === 0) {
-      playTap();
-    }
-    props.onPointerDown?.(event);
-  };
-
-  const handlePointerEnter = (event: React.PointerEvent<HTMLAnchorElement>) => {
-    if (sound) {
-      playHover();
-    }
-    props.onPointerEnter?.(event);
-  };
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (eventName) {
@@ -79,8 +58,6 @@ const AppLink = ({
         <GlimpseTrigger
           className={linkClassName}
           href={addQueryParams(hrefString, UTM_PARAMS)}
-          onPointerEnter={handlePointerEnter}
-          onPointerDown={handlePointerDown}
           {...props}
         >
           <span>{children}</span>
@@ -100,7 +77,6 @@ const AppLink = ({
       className={linkClassName}
       href={href}
       onClick={handleClick}
-      onPointerDown={handlePointerDown}
       {...props}
     >
       {children}

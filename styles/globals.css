@@ -127,28 +127,81 @@ html {
   view-transition-name: none;
 }
 
-.view-transition-list > *,
-.view-transition-list
-  :is(h2, h3, p, .project-link-transition, .project-image-transition) {
-  view-transition-name: match-element;
-  view-transition-class: view-item;
+.view-transition-list {
+  view-transition-scope: all;
 }
 
-html:active-view-transition-type(view-mode) {
-  &::view-transition {
-    pointer-events: none;
-  }
+.view-transition-list:active-view-transition [data-view-transition] {
+  view-transition-name: attr(data-view-transition type(<custom-ident>));
+}
 
-  &::view-transition-group(.view-item) {
-    animation-duration: 350ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+.view-transition-list::view-transition,
+.view-transition-list::view-transition-group(*),
+.view-transition-list::view-transition-image-pair(*),
+.view-transition-list::view-transition-old(*),
+.view-transition-list::view-transition-new(*) {
+  pointer-events: none;
+}
+
+.view-transition-list::view-transition-group(*) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .view-transition-list > *,
-  .view-transition-list
-    :is(h2, h3, p, .project-link-transition, .project-image-transition) {
-    view-transition-name: none;
+  .view-transition-list::view-transition-group(*),
+  .view-transition-list::view-transition-old(*),
+  .view-transition-list::view-transition-new(*) {
+    animation: none !important;
   }
+  .sound-slash,
+  .sound-wave,
+  .sound-speaker {
+    transition: none;
+  }
+}
+.sound-slash {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+  --slash-ms: 200ms;
+  transition: stroke-dashoffset var(--slash-ms) var(--ease-out);
+}
+[data-muted="true"] .sound-slash {
+  stroke-dashoffset: 0;
+  --slash-ms: 260ms;
+}
+.sound-wave {
+  transform-box: view-box;
+  transform-origin: 11px 12px;
+  transition:
+    opacity 130ms var(--ease-out) var(--wave-delay),
+    transform 130ms var(--ease-out) var(--wave-delay),
+    filter 130ms var(--ease-out) var(--wave-delay);
+}
+[data-muted="true"] .sound-wave {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(1px);
+}
+.sound-wave-inner {
+  --wave-delay: 45ms;
+}
+.sound-wave-outer {
+  --wave-delay: 20ms;
+}
+[data-muted="true"] .sound-wave-inner {
+  --wave-delay: 50ms;
+}
+[data-muted="true"] .sound-wave-outer {
+  --wave-delay: 75ms;
+}
+.sound-speaker {
+  --speaker-ms: 220ms;
+  --speaker-delay: 0ms;
+  transition: transform var(--speaker-ms) var(--ease-out) var(--speaker-delay);
+}
+[data-muted="true"] .sound-speaker {
+  transform: translateX(5.5px);
+  --speaker-ms: 260ms;
+  --speaker-delay: 80ms;
 }

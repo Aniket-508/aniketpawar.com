@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { CopyLink } from "@/components/copy-link";
 import { MediaPreview } from "@/components/media-preview";
@@ -27,6 +27,7 @@ interface HardwareSectionProps {
 interface HardwareRowProps extends Omit<HardwareItem, "key"> {
   preview?: GlimpseData | null;
   variant: Variant;
+  itemKey: string;
 }
 
 const HardwareRow = ({
@@ -35,12 +36,14 @@ const HardwareRow = ({
   href,
   preview,
   variant,
+  itemKey,
 }: HardwareRowProps) => {
   const isGrid = variant === "grid";
 
   if (isGrid) {
     return (
       <Link
+        data-view-transition={`hardware-${itemKey}-item`}
         href={href}
         target="_blank"
         rel="noopener noreferrer"
@@ -55,17 +58,27 @@ const HardwareRow = ({
         className="flex w-full min-w-0 flex-col space-y-1 py-4 transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30"
       >
         {preview?.image && (
-          <MediaPreview
-            src={preview.image}
-            title={preview.title ?? title}
-            className="mb-2 aspect-1200/630"
-          />
+          <div
+            className="mb-2 w-full"
+            data-view-transition={`hardware-${itemKey}-preview`}
+          >
+            <MediaPreview
+              src={preview.image}
+              title={preview.title ?? title}
+              className="aspect-1200/630"
+            />
+          </div>
         )}
         <Title
           className="font-sans text-base font-normal"
-          render={<p>{title}</p>}
+          render={
+            <p data-view-transition={`hardware-${itemKey}-title`}>{title}</p>
+          }
         />
-        <p className="text-muted-foreground text-sm font-normal">
+        <p
+          data-view-transition={`hardware-${itemKey}-description`}
+          className="text-muted-foreground text-sm font-normal"
+        >
           {description}
         </p>
       </Link>
@@ -75,6 +88,7 @@ const HardwareRow = ({
   return (
     <Glimpse>
       <GlimpseTrigger
+        data-view-transition={`hardware-${itemKey}-item`}
         href={href}
         target="_blank"
         rel="noopener noreferrer"
@@ -90,9 +104,12 @@ const HardwareRow = ({
       >
         <Title
           className="font-sans text-base font-normal shrink-0"
-          render={<p>{title}</p>}
+          render={
+            <p data-view-transition={`hardware-${itemKey}-title`}>{title}</p>
+          }
         />
         <p
+          data-view-transition={`hardware-${itemKey}-description`}
           className="max-w-[60%] truncate text-muted-foreground text-sm font-normal"
           title={description}
         >
@@ -110,6 +127,7 @@ const HardwareRow = ({
 
 const HardwareSection = ({ previews }: HardwareSectionProps) => {
   const [variant, setVariant] = useState<Variant>("list");
+  const listId = useId();
 
   return (
     <Section className="delay-300 flex flex-col gap-4">
@@ -125,10 +143,16 @@ const HardwareSection = ({ previews }: HardwareSectionProps) => {
           />
         </div>
 
-        <ViewToggle value={variant} onChange={setVariant} section="hardware" />
+        <ViewToggle
+          value={variant}
+          onChange={setVariant}
+          section="hardware"
+          listId={listId}
+        />
       </div>
 
       <div
+        id={listId}
         className={cn(
           "view-transition-list group grid grid-cols-1",
           variant === "grid" &&
@@ -139,6 +163,7 @@ const HardwareSection = ({ previews }: HardwareSectionProps) => {
         {HARDWARE_ITEMS.map((item) => (
           <HardwareRow
             key={item.key}
+            itemKey={item.key}
             title={item.title}
             description={item.description}
             href={item.href}

@@ -18,7 +18,7 @@ const ProjectsViewToolbar = ({
   sourceControl = "combobox",
   className,
 }: ProjectsViewToolbarProps) => {
-  const { source, setSource, variant, setVariant } = useProjectsView();
+  const { source, setSource, variant, setVariant, listId } = useProjectsView();
 
   return (
     <div
@@ -32,7 +32,12 @@ const ProjectsViewToolbar = ({
       ) : (
         <ProjectSourceTabs value={source} onChange={setSource} />
       )}
-      <ViewToggle value={variant} onChange={setVariant} section="projects" />
+      <ViewToggle
+        value={variant}
+        onChange={setVariant}
+        section="projects"
+        listId={listId}
+      />
     </div>
   );
 };

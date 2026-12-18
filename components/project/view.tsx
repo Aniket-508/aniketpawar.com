@@ -31,7 +31,7 @@ const ProjectsViewList = ({
   featuredOnly = false,
   limit,
 }: ProjectsViewListProps) => {
-  const { source, variant } = useProjectsView();
+  const { source, variant, listId } = useProjectsView();
   let filteredProjects = filterProjectsBySource(projects, source);
 
   if (featuredOnly) {
@@ -44,6 +44,7 @@ const ProjectsViewList = ({
 
   return (
     <div
+      id={listId}
       className={cn(
         "view-transition-list group grid grid-cols-1",
         variant === "grid" &&

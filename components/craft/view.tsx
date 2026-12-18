@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { CopyLink } from "@/components/copy-link";
 import { Title } from "@/components/ui/title";
@@ -27,6 +27,7 @@ const CraftsView = ({
   defaultVariant = "list",
 }: CraftsViewProps) => {
   const [variant, setVariant] = useState(defaultVariant);
+  const listId = useId();
 
   return (
     <>
@@ -48,11 +49,17 @@ const CraftsView = ({
             />
           </div>
 
-          <ViewToggle value={variant} onChange={setVariant} section="crafts" />
+          <ViewToggle
+            value={variant}
+            onChange={setVariant}
+            section="crafts"
+            listId={listId}
+          />
         </div>
       )}
 
       <div
+        id={listId}
         className={cn(
           "view-transition-list group grid grid-cols-1",
           variant === "list" && "divide-y divide-border",

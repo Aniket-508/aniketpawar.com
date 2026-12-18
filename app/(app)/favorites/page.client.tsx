@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchIcon } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useId, useState, useMemo } from "react";
 
 import { FavoriteCategoryCombobox } from "@/components/favorites/category-combobox";
 import { FavoritesView } from "@/components/favorites/view";
@@ -27,6 +27,7 @@ const FavoritesPageClient = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [variant, setVariant] = useState<Variant>("list");
+  const listId = useId();
 
   const filteredFavorites = useMemo(
     () =>
@@ -66,10 +67,16 @@ const FavoritesPageClient = ({
           value={selectedCategory}
           onChange={setSelectedCategory}
         />
-        <ViewToggle value={variant} onChange={setVariant} section="favorites" />
+        <ViewToggle
+          value={variant}
+          onChange={setVariant}
+          section="favorites"
+          listId={listId}
+        />
       </div>
       <FavoritesView
         showHeader={false}
+        listId={listId}
         variant={variant}
         onVariantChange={setVariant}
         favorites={filteredFavorites}

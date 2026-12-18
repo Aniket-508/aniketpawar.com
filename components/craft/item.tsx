@@ -50,23 +50,31 @@ const CraftItem = ({
   if (isGrid) {
     return (
       <div
+        data-view-transition={`craft-${slug}-item`}
         className={cn(
           "py-4 w-full transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30 flex flex-col items-start gap-1",
           className
         )}
         {...attr}
       >
-        <MediaPreview
-          src={links.preview}
-          title={title}
-          className="mb-1"
-          type="video"
-        />
+        <div
+          className="mb-1 w-full"
+          data-view-transition={`craft-${slug}-preview`}
+        >
+          <MediaPreview src={links.preview} title={title} type="video" />
+        </div>
         <Title
           className="font-sans text-base font-normal flex-1"
-          render={showHeader ? <h3>{titleLink}</h3> : <h2>{titleLink}</h2>}
+          render={
+            showHeader ? (
+              <h3 data-view-transition={`craft-${slug}-title`}>{titleLink}</h3>
+            ) : (
+              <h2 data-view-transition={`craft-${slug}-title`}>{titleLink}</h2>
+            )
+          }
         />
         <p
+          data-view-transition={`craft-${slug}-description`}
           className="text-muted-foreground text-sm font-normal max-w-full"
           title={description}
         >
@@ -79,6 +87,7 @@ const CraftItem = ({
   return (
     <Glimpse>
       <GlimpseTrigger
+        data-view-transition={`craft-${slug}-item`}
         className={cn(
           "py-4 w-full transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30 flex items-center justify-between gap-2 min-w-0 cursor-pointer",
           className
@@ -88,9 +97,16 @@ const CraftItem = ({
       >
         <Title
           className="font-sans text-base font-normal flex-1"
-          render={showHeader ? <h3>{title}</h3> : <h2>{title}</h2>}
+          render={
+            showHeader ? (
+              <h3 data-view-transition={`craft-${slug}-title`}>{title}</h3>
+            ) : (
+              <h2 data-view-transition={`craft-${slug}-title`}>{title}</h2>
+            )
+          }
         />
         <p
+          data-view-transition={`craft-${slug}-description`}
           className="text-muted-foreground text-sm font-normal truncate max-w-[60%]"
           title={description}
         >

@@ -23,6 +23,7 @@
   },
   "registries": {
     "@ncdai": "https://chanhdai.com/r/{name}.json",
-    "@bklit": "https://ui.bklit.com/r/{name}.json"
+    "@bklit": "https://ui.bklit.com/r/{name}.json",
+    "@kobra": "https://kobra.systems/r/{name}.json"
   }
 }

@@ -51,7 +51,10 @@ const ProjectLink = ({
 
   if (isGrid) {
     return (
-      <span className="project-link-transition inline-flex">
+      <span
+        className="inline-flex"
+        data-view-transition={`project-${slug}-${label.toLowerCase()}`}
+      >
         <Tooltip>
           <TooltipTrigger
             render={
@@ -81,7 +84,10 @@ const ProjectLink = ({
   }
 
   return (
-    <span className="project-link-transition inline-flex">
+    <span
+      className="inline-flex"
+      data-view-transition={`project-${slug}-${label.toLowerCase()}`}
+    >
       <AppLink
         className={cn(
           "text-muted-foreground min-w-[60px] text-xs font-normal",
@@ -144,6 +150,7 @@ const ProjectItem = ({
 
   return (
     <div
+      data-view-transition={`project-${slug}-item`}
       className={cn(
         "py-4 w-full space-y-1 transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30",
         className
@@ -151,16 +158,24 @@ const ProjectItem = ({
       {...attr}
     >
       {isGrid && image && (
-        <MediaPreview
-          src={image}
-          title={title}
-          className="project-image-transition mb-2 aspect-1200/630"
-        />
+        <div className="mb-2" data-view-transition={`project-${slug}-preview`}>
+          <MediaPreview src={image} title={title} className="aspect-1200/630" />
+        </div>
       )}
       <div className="flex items-center justify-between gap-4">
         <Title
           className="font-sans text-base font-normal"
-          render={showHeader ? <h3>{titleLink}</h3> : <h2>{titleLink}</h2>}
+          render={
+            showHeader ? (
+              <h3 data-view-transition={`project-${slug}-title`}>
+                {titleLink}
+              </h3>
+            ) : (
+              <h2 data-view-transition={`project-${slug}-title`}>
+                {titleLink}
+              </h2>
+            )
+          }
         />
         <div className="flex shrink-0 flex-row items-center justify-start gap-1.5">
           {links.website && (
@@ -189,7 +204,12 @@ const ProjectItem = ({
         </div>
       </div>
 
-      <p className="text-muted-foreground text-sm font-normal">{description}</p>
+      <p
+        data-view-transition={`project-${slug}-description`}
+        className="text-muted-foreground text-sm font-normal"
+      >
+        {description}
+      </p>
     </div>
   );
 };
