@@ -96,7 +96,7 @@ const ProjectLink = ({
         href={href}
         target="_blank"
         external
-        previewSide="bottom"
+        previewProps={{ side: "bottom" }}
         preview={preview}
         eventName="external_link_click"
         eventProperties={{

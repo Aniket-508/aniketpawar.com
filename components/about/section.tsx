@@ -10,25 +10,20 @@ import { Icons } from "@/components/icons";
 import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
+import { prefetchGlimpses } from "@/components/ui/glimpse/server";
 import { LINK } from "@/constants/links";
 import { getGitHubContributions } from "@/lib/github/contributions";
 
-const AboutSection = () => {
+const AboutSection = async () => {
   const contributions = getGitHubContributions();
+  const previews = await prefetchGlimpses([LINK.SHADCN_LABS, LINK.MOTIONVIDEO]);
 
   return (
     <IntroSection>
       <div className="prose text-muted-foreground prose-p:my-2 dark:prose-invert max-w-full text-sm leading-6 font-normal">
         <p>
-          I care deeply about visual craft and obsess over building products
-          that feel fast, polished, and human.
-        </p>
-        <p>
-          I run{" "}
+          I'm a web connoisseur and founder building{" "}
           <AppLink
-            className="inline-flex items-center gap-1 translate-y-0.75"
-            href={LINK.SHADCN_LABS}
-            target="_blank"
             eventName="external_link_click"
             eventProperties={{
               context: "hero",
@@ -36,25 +31,41 @@ const AboutSection = () => {
               title: "shadcn labs",
               url: LINK.SHADCN_LABS,
             }}
-          >
-            <Icons.shadcnlabs className="size-4" /> Shadcn Labs
-          </AppLink>
-          , an open-source org committed to building technologies that push the
-          limits of{" "}
-          <AppLink
-            href={LINK.SHADCN_UI}
+            href={LINK.SHADCN_LABS}
+            preview={previews[LINK.SHADCN_LABS]}
+            previewProps={{
+              delay: 0.1,
+              icon: <Icons.shadcnlabsApp className="size-full" />,
+              side: "bottom",
+              title: "Shadcn Labs",
+            }}
             target="_blank"
+          >
+            Shadcn Labs
+          </AppLink>{" "}
+          and{" "}
+          <AppLink
             eventName="external_link_click"
             eventProperties={{
               context: "hero",
               link_type: "external",
-              title: "shadcn/ui",
-              url: LINK.SHADCN_UI,
+              title: "motionvideo",
+              url: LINK.MOTIONVIDEO,
             }}
+            href={LINK.MOTIONVIDEO}
+            preview={previews[LINK.MOTIONVIDEO]}
+            previewProps={{
+              delay: 0.1,
+              icon: <Icons.motionvideo className="size-full" />,
+              side: "bottom",
+              title: "MotionVideo",
+            }}
+            target="_blank"
           >
-            shadcn/ui
-          </AppLink>{" "}
-          ecosystem.
+            MotionVideo
+          </AppLink>
+          . I care deeply about visual craft and obsess over building products
+          that feel fast, polished, and human.
         </p>
       </div>
       <Callout className="space-y-1 p-1">

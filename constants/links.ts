@@ -18,6 +18,7 @@ export const LINK = {
   GITHUB_REPO: `https://github.com/${GITHUB.user}/${GITHUB.repo}`,
   LICENSE: `${GITHUB_URL}/blob/${GITHUB.branch}/LICENSE`,
   LINKEDIN: "https://www.linkedin.com/in/aniketpawar508",
+  MOTIONVIDEO: "https://motionvideo.xyz/",
   PEERLIST: "https://peerlist.io/aniket_pawar",
   RESUME: "/resume.pdf",
   SHADCN_LABS: "https://shadcn-labs.com",
