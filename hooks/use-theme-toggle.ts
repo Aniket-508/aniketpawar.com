@@ -19,7 +19,15 @@ export const useThemeToggle = () => {
     setTheme(nextResolved);
   };
 
-  useHotkeys("d", () => toggleTheme(), { preventDefault: true });
+  useHotkeys(
+    "d",
+    (event) => {
+      if (!event.repeat) {
+        toggleTheme();
+      }
+    },
+    { enableOnFormTags: ["radio"], preventDefault: true }
+  );
 
   return { resolvedTheme, toggleTheme };
 };

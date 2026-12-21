@@ -57,7 +57,7 @@ const SoftwareSection = () => {
         className={cn(
           "view-transition-list group relative",
           variant === "list" &&
-            "divide-y divide-border [--badge-height:--spacing(6)] [--col-left-width:--spacing(40)]"
+            "divide-y divide-transparent grid-mode:divide-border [--badge-height:--spacing(6)] [--col-left-width:--spacing(40)]"
         )}
       >
         {Object.entries(grouped).map(([category, catItems], index) => (

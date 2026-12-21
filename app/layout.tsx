@@ -10,6 +10,7 @@ import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
+import { GridModeProvider } from "@/providers/grid-mode-provider";
 import { HapticsProvider } from "@/providers/haptics-provider";
 import { QueryProvider } from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -73,8 +74,10 @@ export default function RootLayout({
             <TooltipProvider>
               <SoundEffects>
                 <HapticsProvider>
-                  {children}
-                  <Toaster richColors />
+                  <GridModeProvider>
+                    {children}
+                    <Toaster richColors />
+                  </GridModeProvider>
                 </HapticsProvider>
               </SoundEffects>
             </TooltipProvider>

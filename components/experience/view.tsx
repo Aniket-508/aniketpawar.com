@@ -42,7 +42,7 @@ const ExperiencesView = ({
 
     <div
       className={cn(
-        "group grid grid-cols-1 divide-y divide-border",
+        "group grid grid-cols-1 divide-y divide-transparent grid-mode:divide-border",
         viewClassName
       )}
     >

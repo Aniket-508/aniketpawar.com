@@ -27,7 +27,7 @@ const SponsorsPage = async () => {
         <Title className="text-xl font-medium italic">{"sponsors."}</Title>
         <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
       </header>
-      <Section className="delay-100 flex flex-col gap-4 py-2">
+      <Section className="delay-100 flex flex-col gap-4">
         {sponsors.length > 0 ? (
           <div className="flex flex-col gap-3">
             {sponsors.map((sponsor) => (
