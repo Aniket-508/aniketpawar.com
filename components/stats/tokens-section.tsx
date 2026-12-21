@@ -179,7 +179,10 @@ const TokensSection = async () => {
                 </thead>
                 <tbody>
                   {models.map((model) => (
-                    <tr className="border-t border-border/50" key={model.model}>
+                    <tr
+                      className="border-t border-transparent grid-mode:border-border/50"
+                      key={model.model}
+                    >
                       <td className="py-1.5 font-medium">
                         <span className="flex items-center gap-1.5">
                           <ProviderLogo url={getModelLogoUrl(model.model)} />

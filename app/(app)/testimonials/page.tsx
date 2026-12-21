@@ -20,7 +20,7 @@ const TestimonialsPage = () => (
       <Title className="text-xl font-medium italic">{"testimonials."}</Title>
       <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
     </header>
-    <Section className="delay-100 flex flex-col gap-6 py-2">
+    <Section className="delay-100 flex flex-col gap-6">
       {TESTIMONIALS.map((testimonial, index) => (
         <blockquote
           key={index}

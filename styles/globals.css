@@ -5,6 +5,7 @@
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant grid-mode (&:where([data-grid-mode="true"], [data-grid-mode="true"] *));
 
 @theme inline {
   --breakpoint-xs: 24rem;

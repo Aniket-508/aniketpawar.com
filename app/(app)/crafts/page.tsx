@@ -20,11 +20,11 @@ const CraftsPage = () => {
   return (
     <>
       <BreadcrumbJsonLd items={craftsBreadcrumbs()} />
-      <header className="animate-slide-in space-y-2 px-4 pt-6 pb-2">
+      <header className="animate-slide-in space-y-2 px-4 py-6">
         <Title className="text-xl font-medium italic">{"crafts."}</Title>
         <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
       </header>
-      <Section className="delay-100 flex flex-col py-2">
+      <Section className="delay-100 flex flex-col">
         <CraftsView showHeader={false} defaultVariant="grid" crafts={crafts} />
       </Section>
     </>

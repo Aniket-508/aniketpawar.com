@@ -19,13 +19,13 @@ export const metadata = createMetadata({
 const ContactPage = () => (
   <>
     <BreadcrumbJsonLd items={contactBreadcrumbs()} />
-    <header className="animate-slide-in space-y-2 px-4 pt-6 pb-2">
+    <header className="animate-slide-in space-y-2 px-4 py-6">
       <Title className="text-xl font-medium italic">{"contact."}</Title>
       <p className="text-muted-foreground text-sm">
         You can contact me using the form or via the links below.
       </p>
     </header>
-    <Section className="delay-100 flex flex-col gap-6 py-2">
+    <Section className="delay-100 flex flex-col gap-6">
       <form
         action={`https://formsubmit.co/${LINK.EMAIL}`}
         method="POST"

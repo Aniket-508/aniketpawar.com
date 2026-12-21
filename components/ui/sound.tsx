@@ -290,7 +290,7 @@ const TOGGLE_SLOTS = new Set([
 ]);
 
 const INTERACTIVE =
-  '[data-slot], button, a[href], [role="button"], [role="option"], [role="menuitem"], input[type="checkbox"], input[type="radio"]';
+  '[data-slot], button, a[href], [role="button"], [role="option"], [role="menuitem"], [role="radio"], input[type="checkbox"], input[type="radio"]';
 
 const TEXT_ENTRY =
   'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable]';
@@ -317,7 +317,7 @@ const rowPitch = (el: HTMLElement) => {
 const isToggle = (el: HTMLElement, slot: string) =>
   TOGGLE_SLOTS.has(slot) ||
   el.matches(
-    'input[type="checkbox"], input[type="radio"], [aria-pressed], [role="menuitemcheckbox"], [role="menuitemradio"]'
+    'input[type="checkbox"], input[type="radio"], [aria-pressed], [role="radio"], [role="menuitemcheckbox"], [role="menuitemradio"]'
   );
 
 const isSelectableSlot = (slot: string) =>

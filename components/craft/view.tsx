@@ -62,7 +62,8 @@ const CraftsView = ({
         id={listId}
         className={cn(
           "view-transition-list group grid grid-cols-1",
-          variant === "list" && "divide-y divide-border",
+          variant === "list" &&
+            "divide-y divide-transparent grid-mode:divide-border",
           viewClassName
         )}
       >

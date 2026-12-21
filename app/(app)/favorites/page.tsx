@@ -27,7 +27,7 @@ const FavoritesPage = async () => {
         <Title className="text-xl font-medium italic">{"favorites."}</Title>
         <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
       </header>
-      <Section className="delay-100 flex flex-col gap-4 py-2">
+      <Section className="delay-100 flex flex-col gap-4">
         <FavoritesPageClient previews={previews} />
       </Section>
     </>

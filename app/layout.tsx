@@ -8,6 +8,7 @@ import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
+import { GridModeProvider } from "@/providers/grid-mode-provider";
 import { HapticsProvider } from "@/providers/haptics-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { JsonLdScripts } from "@/seo/json-ld";
@@ -68,7 +69,9 @@ export default function RootLayout({
           <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
           <TooltipProvider>
             <SoundEffects>
-              <HapticsProvider>{children}</HapticsProvider>
+              <HapticsProvider>
+                <GridModeProvider>{children}</GridModeProvider>
+              </HapticsProvider>
             </SoundEffects>
           </TooltipProvider>
         </ThemeProvider>
