@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { CopyLink } from "@/components/copy-link";
 import { Section } from "@/components/ui/section";
@@ -27,6 +27,7 @@ const groupByCategory = (
 
 const SoftwareSection = () => {
   const [variant, setVariant] = useState<Variant>("list");
+  const listId = useId();
   const grouped = groupByCategory(SOFTWARE_ITEMS);
 
   return (
@@ -43,12 +44,18 @@ const SoftwareSection = () => {
           />
         </div>
 
-        <ViewToggle value={variant} onChange={setVariant} section="stack" />
+        <ViewToggle
+          value={variant}
+          onChange={setVariant}
+          section="stack"
+          listId={listId}
+        />
       </div>
 
       <div
+        id={listId}
         className={cn(
-          "group relative",
+          "view-transition-list group relative",
           variant === "list" &&
             "divide-y divide-border [--badge-height:--spacing(6)] [--col-left-width:--spacing(40)]"
         )}

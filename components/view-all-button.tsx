@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 
 import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,6 @@ export const ViewAllButton = ({
     }
   >
     View all
-    <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+    <IconArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
   </Button>
 );

@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
-import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react";
+import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react";
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ const ComboboxTrigger = ({
     {...props}
   >
     {children}
-    <ChevronDownIcon
+    <IconChevronDown
       className={cn(
         "pointer-events-none size-4 text-muted-foreground",
         chevronClassName
@@ -52,7 +52,7 @@ const ComboboxClear = ({
     className={cn(className)}
     {...props}
   >
-    <XIcon className="pointer-events-none" />
+    <IconX className="pointer-events-none" />
   </ComboboxPrimitive.Clear>
 );
 
@@ -157,7 +157,7 @@ const ComboboxItem = ({
         <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
       }
     >
-      <CheckIcon className="pointer-events-none" />
+      <IconCheck className="pointer-events-none" />
     </ComboboxPrimitive.ItemIndicator>
   </ComboboxPrimitive.Item>
 );
@@ -253,7 +253,7 @@ const ComboboxChip = ({
         className="-ml-1 opacity-50 hover:opacity-100"
         data-slot="combobox-chip-remove"
       >
-        <XIcon className="pointer-events-none" />
+        <IconX className="pointer-events-none" />
       </ComboboxPrimitive.ChipRemove>
     )}
   </ComboboxPrimitive.Chip>

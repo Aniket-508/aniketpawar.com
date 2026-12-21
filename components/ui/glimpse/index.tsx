@@ -40,21 +40,3 @@ export const GlimpseDescription = ({
     {...props}
   />
 );
-
-export type GlimpseImageProps = React.ComponentProps<"img">;
-
-export const GlimpseImage = ({
-  className,
-  alt: _alt,
-  ...props
-}: GlimpseImageProps) => (
-  // eslint-disable-next-line next/no-img-element
-  <img
-    alt=""
-    className={cn(
-      "mb-2.5 aspect-[120/63] w-full rounded-md border object-cover",
-      className
-    )}
-    {...props}
-  />
-);

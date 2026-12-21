@@ -18,16 +18,26 @@ const ProjectsViewToolbar = ({
   sourceControl = "combobox",
   className,
 }: ProjectsViewToolbarProps) => {
-  const { source, setSource, variant, setVariant } = useProjectsView();
+  const { source, setSource, variant, setVariant, listId } = useProjectsView();
 
   return (
-    <div className={cn("flex items-center justify-between gap-4", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-between gap-4",
+        className
+      )}
+    >
       {sourceControl === "combobox" ? (
         <ProjectSourceCombobox value={source} onChange={setSource} />
       ) : (
         <ProjectSourceTabs value={source} onChange={setSource} />
       )}
-      <ViewToggle value={variant} onChange={setVariant} section="projects" />
+      <ViewToggle
+        value={variant}
+        onChange={setVariant}
+        section="projects"
+        listId={listId}
+      />
     </div>
   );
 };

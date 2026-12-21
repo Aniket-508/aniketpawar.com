@@ -1,6 +1,6 @@
 "use client";
 
-import { GlobeIcon } from "lucide-react";
+import { IconWorld } from "@tabler/icons-react";
 import Link from "next/link";
 import React from "react";
 
@@ -51,55 +51,65 @@ const ProjectLink = ({
 
   if (isGrid) {
     return (
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="text-muted-foreground"
-              nativeButton={false}
-              render={
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  onClick={handleClick}
-                />
-              }
-            />
-          }
-        >
-          {icon}
-        </TooltipTrigger>
-        <TooltipContent>{label}</TooltipContent>
-      </Tooltip>
+      <span
+        className="inline-flex"
+        data-view-transition={`project-${slug}-${label.toLowerCase()}`}
+      >
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted-foreground"
+                nativeButton={false}
+                render={
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    onClick={handleClick}
+                  />
+                }
+              />
+            }
+          >
+            {icon}
+          </TooltipTrigger>
+          <TooltipContent>{label}</TooltipContent>
+        </Tooltip>
+      </span>
     );
   }
 
   return (
-    <AppLink
-      className={cn(
-        "text-muted-foreground min-w-[60px] text-xs font-normal",
-        listClassName
-      )}
-      href={href}
-      target="_blank"
-      external
-      previewSide="bottom"
-      preview={preview}
-      eventName="external_link_click"
-      eventProperties={{
-        context: "project_item",
-        link_type: label.toLowerCase(),
-        slug,
-        title,
-        url: href,
-      }}
+    <span
+      className="inline-flex"
+      data-view-transition={`project-${slug}-${label.toLowerCase()}`}
     >
-      {label}
-    </AppLink>
+      <AppLink
+        className={cn(
+          "text-muted-foreground min-w-[60px] text-xs font-normal",
+          listClassName
+        )}
+        href={href}
+        target="_blank"
+        external
+        previewProps={{ side: "bottom" }}
+        preview={preview}
+        eventName="external_link_click"
+        eventProperties={{
+          context: "project_item",
+          link_type: label.toLowerCase(),
+          slug,
+          title,
+          url: href,
+        }}
+      >
+        {label}
+      </AppLink>
+    </span>
   );
 };
 
@@ -140,6 +150,7 @@ const ProjectItem = ({
 
   return (
     <div
+      data-view-transition={`project-${slug}-item`}
       className={cn(
         "py-4 w-full space-y-1 transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30",
         className
@@ -147,23 +158,31 @@ const ProjectItem = ({
       {...attr}
     >
       {isGrid && image && (
-        <MediaPreview
-          src={image}
-          title={title}
-          className="mb-2 aspect-1200/630"
-        />
+        <div className="mb-2" data-view-transition={`project-${slug}-preview`}>
+          <MediaPreview src={image} title={title} className="aspect-1200/630" />
+        </div>
       )}
       <div className="flex items-center justify-between gap-4">
         <Title
           className="font-sans text-base font-normal"
-          render={showHeader ? <h3>{titleLink}</h3> : <h2>{titleLink}</h2>}
+          render={
+            showHeader ? (
+              <h3 data-view-transition={`project-${slug}-title`}>
+                {titleLink}
+              </h3>
+            ) : (
+              <h2 data-view-transition={`project-${slug}-title`}>
+                {titleLink}
+              </h2>
+            )
+          }
         />
         <div className="flex shrink-0 flex-row items-center justify-start gap-1.5">
           {links.website && (
             <ProjectLink
               href={links.website}
               label="Website"
-              icon={<GlobeIcon />}
+              icon={<IconWorld />}
               isGrid={isGrid}
               preview={previews?.[links.website]}
               listClassName="min-w-[66px]"
@@ -185,7 +204,12 @@ const ProjectItem = ({
         </div>
       </div>
 
-      <p className="text-muted-foreground text-sm font-normal">{description}</p>
+      <p
+        data-view-transition={`project-${slug}-description`}
+        className="text-muted-foreground text-sm font-normal"
+      >
+        {description}
+      </p>
     </div>
   );
 };

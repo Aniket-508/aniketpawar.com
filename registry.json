@@ -1,30 +1,304 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "aniket-ui",
   "homepage": "https://aniketpawar.com",
   "items": [
     {
-      "name": "link-reveal",
-      "type": "registry:component",
-      "title": "Link Reveal",
+      "categories": ["effects"],
       "description": "Animated link that reveals the website favicon and primary color on hover.",
-      "dependencies": ["motion"],
       "files": [
         {
-          "path": "registry/components/link-reveal/types.ts",
-          "type": "registry:lib"
+          "path": "registry/components/link-reveal/link-reveal.tsx",
+          "target": "@/components/link-reveal.tsx",
+          "type": "registry:component"
         },
         {
           "path": "registry/components/link-reveal/server.ts",
+          "target": "@/lib/link-reveal.ts",
           "type": "registry:lib"
         },
         {
-          "path": "registry/components/link-reveal/link-reveal.tsx",
-          "type": "registry:component",
-          "target": "@/components/link-reveal.tsx"
+          "path": "types/link-reveal.ts",
+          "target": "@/types/link-reveal.ts",
+          "type": "registry:lib"
         }
       ],
-      "categories": ["effects"]
+      "name": "link-reveal",
+      "title": "Link Reveal",
+      "type": "registry:component",
+      "dependencies": ["motion"]
+    },
+    {
+      "categories": ["analytics"],
+      "description": "Microsoft Clarity analytics integration for tracking user behavior and session recordings.",
+      "files": [
+        {
+          "path": "components/animated-number.tsx",
+          "target": "@/components/animated-number.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/animation.ts",
+          "target": "@/components/charts/animation.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/charts/chart-context.tsx",
+          "target": "@/components/charts/chart-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/chart-defs.ts",
+          "target": "@/components/charts/chart-defs.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/charts/chart-reveal-clip.tsx",
+          "target": "@/components/charts/chart-reveal-clip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/grid.tsx",
+          "target": "@/components/charts/grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/line-chart.tsx",
+          "target": "@/components/charts/line-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/line.tsx",
+          "target": "@/components/charts/line.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/time-series-chart-shell.tsx",
+          "target": "@/components/charts/time-series-chart-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/chart-tooltip.tsx",
+          "target": "@/components/charts/tooltip/chart-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/date-ticker.tsx",
+          "target": "@/components/charts/tooltip/date-ticker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/index.ts",
+          "target": "@/components/charts/tooltip/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-box.tsx",
+          "target": "@/components/charts/tooltip/tooltip-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-content.tsx",
+          "target": "@/components/charts/tooltip/tooltip-content.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-dot.tsx",
+          "target": "@/components/charts/tooltip/tooltip-dot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-indicator.tsx",
+          "target": "@/components/charts/tooltip/tooltip-indicator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/use-chart-interaction.ts",
+          "target": "@/components/charts/use-chart-interaction.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/callout.tsx",
+          "target": "@/components/ui/callout.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/metric.tsx",
+          "target": "@/components/ui/metric.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/blocks/clarity-analytics/clarity-analytics.tsx",
+          "target": "@/components/clarity-analytics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "types/clarity.ts",
+          "target": "@/types/clarity.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "name": "clarity-analytics",
+      "title": "Clarity Analytics",
+      "type": "registry:block",
+      "dependencies": [
+        "@number-flow/react",
+        "@visx/curve",
+        "@visx/event",
+        "@visx/grid",
+        "@visx/responsive",
+        "@visx/scale",
+        "@visx/shape",
+        "d3-array",
+        "date-fns",
+        "motion"
+      ]
+    },
+    {
+      "categories": ["analytics"],
+      "description": "Display AI token usage statistics including input/output tokens and cost tracking.",
+      "files": [
+        {
+          "path": "components/animated-number.tsx",
+          "target": "@/components/animated-number.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/animation.ts",
+          "target": "@/components/charts/animation.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/charts/chart-context.tsx",
+          "target": "@/components/charts/chart-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/chart-defs.ts",
+          "target": "@/components/charts/chart-defs.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/charts/chart-reveal-clip.tsx",
+          "target": "@/components/charts/chart-reveal-clip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/grid.tsx",
+          "target": "@/components/charts/grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/line-chart.tsx",
+          "target": "@/components/charts/line-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/line.tsx",
+          "target": "@/components/charts/line.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/time-series-chart-shell.tsx",
+          "target": "@/components/charts/time-series-chart-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/chart-tooltip.tsx",
+          "target": "@/components/charts/tooltip/chart-tooltip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/date-ticker.tsx",
+          "target": "@/components/charts/tooltip/date-ticker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/index.ts",
+          "target": "@/components/charts/tooltip/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-box.tsx",
+          "target": "@/components/charts/tooltip/tooltip-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-content.tsx",
+          "target": "@/components/charts/tooltip/tooltip-content.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-dot.tsx",
+          "target": "@/components/charts/tooltip/tooltip-dot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/tooltip/tooltip-indicator.tsx",
+          "target": "@/components/charts/tooltip/tooltip-indicator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/charts/use-chart-interaction.ts",
+          "target": "@/components/charts/use-chart-interaction.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/stats/provider-logo.tsx",
+          "target": "@/components/stats/provider-logo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/stats/tokens-chart.tsx",
+          "target": "@/components/stats/tokens-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/callout.tsx",
+          "target": "@/components/ui/callout.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/metric.tsx",
+          "target": "@/components/ui/metric.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/format.ts",
+          "target": "@/lib/format.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/models.ts",
+          "target": "@/lib/models.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/blocks/token-usage/token-usage.tsx",
+          "target": "@/components/token-usage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "types/tokscale.ts",
+          "target": "@/types/tokscale.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "name": "token-usage",
+      "title": "Token Usage",
+      "type": "registry:block",
+      "dependencies": [
+        "@number-flow/react",
+        "@visx/curve",
+        "@visx/event",
+        "@visx/grid",
+        "@visx/responsive",
+        "@visx/scale",
+        "@visx/shape",
+        "d3-array",
+        "date-fns",
+        "motion"
+      ]
     }
-  ]
+  ],
+  "name": "aniket-ui"
 }

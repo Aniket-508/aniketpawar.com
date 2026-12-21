@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useId,
   useMemo,
   useState,
 } from "react";
@@ -18,6 +19,7 @@ interface ProjectsViewContextValue {
   setSource: (source: ProjectSource) => void;
   variant: Variant;
   setVariant: (variant: Variant) => void;
+  listId: string;
 }
 
 const ProjectsViewContext = createContext<ProjectsViewContextValue | null>(
@@ -37,6 +39,7 @@ const ProjectsViewProvider = ({
 }: ProjectsViewProviderProps) => {
   const [source, setSourceState] = useState<ProjectSource>(defaultSource);
   const [variant, setVariantState] = useState<Variant>(defaultVariant);
+  const listId = useId();
 
   const setSource = useCallback((nextSource: ProjectSource) => {
     setSourceState(nextSource);
@@ -48,12 +51,13 @@ const ProjectsViewProvider = ({
 
   const value = useMemo(
     () => ({
+      listId,
       setSource,
       setVariant,
       source,
       variant,
     }),
-    [setSource, setVariant, source, variant]
+    [listId, setSource, setVariant, source, variant]
   );
 
   return (

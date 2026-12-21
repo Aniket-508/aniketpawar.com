@@ -1,6 +1,6 @@
 "use client";
 
-import { GlobeIcon } from "lucide-react";
+import { IconWorld } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { Icons } from "@/components/icons";
@@ -41,7 +41,7 @@ const TrackedExperienceLinks = ({
   if (links.website) {
     linkItems.push({
       href: links.website,
-      icon: <GlobeIcon />,
+      icon: <IconWorld />,
       label: "Website",
       linkType: "website",
     });

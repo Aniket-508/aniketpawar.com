@@ -1,6 +1,8 @@
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
+import type { RegistryKind } from "@/lib/registry-items";
+import { REGISTRY_KINDS } from "@/lib/registry-items";
 import { absoluteUrl } from "@/lib/utils";
 import { getOgImageUrl } from "@/seo/metadata";
 
@@ -179,6 +181,15 @@ const testimonialsBreadcrumbs = (
   ...(current ? [current] : []),
 ];
 
+const registryBreadcrumbs = (
+  kind: RegistryKind,
+  current?: BreadcrumbItem
+): BreadcrumbItem[] => [
+  HOME_BREADCRUMB,
+  { name: REGISTRY_KINDS[kind].label, path: REGISTRY_KINDS[kind].route },
+  ...(current ? [current] : []),
+];
+
 const usesBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
   HOME_BREADCRUMB,
   { name: "Uses", path: ROUTES.USES },
@@ -217,6 +228,7 @@ export {
   favoritesBreadcrumbs,
   JsonLdScripts,
   projectsBreadcrumbs,
+  registryBreadcrumbs,
   sponsorsBreadcrumbs,
   testimonialsBreadcrumbs,
   usesBreadcrumbs,

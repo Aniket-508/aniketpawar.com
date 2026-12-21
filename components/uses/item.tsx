@@ -37,6 +37,7 @@ const TechStackItem = ({
 
   return (
     <div
+      data-view-transition={`${categoryId}-item`}
       className={cn(
         "transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30 grid items-start gap-y-2 py-4 sm:grid-cols-[var(--col-left-width)_1fr]",
         className
@@ -45,6 +46,7 @@ const TechStackItem = ({
     >
       <div
         id={categoryId}
+        data-view-transition={`${categoryId}-title`}
         className="text-sm/(--badge-height) text-muted-foreground"
       >
         <span
@@ -61,7 +63,11 @@ const TechStackItem = ({
         className="flex flex-wrap gap-1.5 sm:pl-4"
       >
         {items.map((item) => (
-          <li key={item.key} className="flex">
+          <li
+            key={item.key}
+            className="flex"
+            data-view-transition={`${categoryId}-${item.key}-link`}
+          >
             <AppLink href={item.href} target="_blank">
               {isGrid ? (
                 <div className="rounded-md border p-1">

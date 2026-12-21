@@ -1,6 +1,6 @@
 "use client";
 
-import { LinkIcon } from "lucide-react";
+import { IconLink } from "@tabler/icons-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ export const CopyLink = ({
         />
       }
     >
-      <LinkIcon className="size-4" />
+      <IconLink className="size-4" />
     </Button>
   );
 };
