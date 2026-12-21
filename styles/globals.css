@@ -8,7 +8,7 @@
 
 @theme inline {
   --breakpoint-xs: 24rem;
-  --font-heading: var(--font-instrument-serif);
+  --font-heading: var(--font-plus-jakarta-sans);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --color-ring: var(--ring);

@@ -1,6 +1,6 @@
 "use client";
 
-import { GlobeIcon } from "lucide-react";
+import { IconWorld } from "@tabler/icons-react";
 import Link from "next/link";
 import React from "react";
 
@@ -182,7 +182,7 @@ const ProjectItem = ({
             <ProjectLink
               href={links.website}
               label="Website"
-              icon={<GlobeIcon />}
+              icon={<IconWorld />}
               isGrid={isGrid}
               preview={previews?.[links.website]}
               listClassName="min-w-[66px]"

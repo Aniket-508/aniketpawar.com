@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, SparklesIcon, TerminalIcon } from "lucide-react";
+import { IconCheck, IconSparkles, IconTerminal } from "@tabler/icons-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -21,12 +21,12 @@ const CopyButton = ({ text, variant }: CopyButtonProps) => {
 
   const getIcon = () => {
     if (copied) {
-      return <CheckIcon />;
+      return <IconCheck />;
     }
     if (variant === "command") {
-      return <TerminalIcon />;
+      return <IconTerminal />;
     }
-    return <SparklesIcon />;
+    return <IconSparkles />;
   };
 
   const getLabel = () => {

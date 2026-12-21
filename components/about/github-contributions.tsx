@@ -31,51 +31,49 @@ export const GitHubContributions = ({
   const data = use(contributions);
 
   return (
-    <div className={cn("rounded-sm bg-background", className)}>
-      <ContributionGraph
-        className="px-2 py-3"
-        data={data}
-        blockSize={11}
-        blockMargin={3}
-        blockRadius={2}
+    <ContributionGraph
+      className={cn("w-full", className)}
+      data={data}
+      blockSize={11}
+      blockMargin={3}
+      blockRadius={2}
+    >
+      <ContributionGraphCalendar
+        className="no-scrollbar"
+        title="GitHub Contributions"
       >
-        <ContributionGraphCalendar
-          className="no-scrollbar px-2"
-          title="GitHub Contributions"
-        >
-          {({ activity, dayIndex, weekIndex }) => (
-            <Tooltip>
-              <TooltipTrigger render={<g />}>
-                <ContributionGraphBlock
-                  activity={activity}
-                  dayIndex={dayIndex}
-                  weekIndex={weekIndex}
-                />
-              </TooltipTrigger>
-              <TooltipContent className="font-sans">
-                <p>
-                  {activity.count} contribution
-                  {activity.count > 1 ? "s" : null} on{" "}
-                  {format(new Date(activity.date), "dd.MM.yyyy")}
-                </p>
-              </TooltipContent>
-            </Tooltip>
+        {({ activity, dayIndex, weekIndex }) => (
+          <Tooltip>
+            <TooltipTrigger render={<g />}>
+              <ContributionGraphBlock
+                activity={activity}
+                dayIndex={dayIndex}
+                weekIndex={weekIndex}
+              />
+            </TooltipTrigger>
+            <TooltipContent className="font-sans">
+              <p>
+                {activity.count} contribution
+                {activity.count > 1 ? "s" : null} on{" "}
+                {format(new Date(activity.date), "dd.MM.yyyy")}
+              </p>
+            </TooltipContent>
+          </Tooltip>
+        )}
+      </ContributionGraphCalendar>
+
+      <ContributionGraphFooter>
+        <ContributionGraphTotalCount>
+          {({ totalCount, year }) => (
+            <div className="text-muted-foreground">
+              {totalCount.toLocaleString("en")} contributions in {year}
+            </div>
           )}
-        </ContributionGraphCalendar>
+        </ContributionGraphTotalCount>
 
-        <ContributionGraphFooter className="px-2">
-          <ContributionGraphTotalCount>
-            {({ totalCount, year }) => (
-              <div className="text-muted-foreground">
-                {totalCount.toLocaleString("en")} contributions in {year}
-              </div>
-            )}
-          </ContributionGraphTotalCount>
-
-          <ContributionGraphLegend />
-        </ContributionGraphFooter>
-      </ContributionGraph>
-    </div>
+        <ContributionGraphLegend />
+      </ContributionGraphFooter>
+    </ContributionGraph>
   );
 };
 
