@@ -1,5 +1,6 @@
 import { Section } from "@/components/ui/section";
 import { Title } from "@/components/ui/title";
+import { COLOPHON_ITEMS } from "@/constants/colophon";
 import { ROUTES } from "@/constants/routes";
 import { BreadcrumbJsonLd, colophonBreadcrumbs } from "@/seo/json-ld";
 import { createMetadata } from "@/seo/metadata";
@@ -12,29 +13,6 @@ export const metadata = createMetadata({
   description: DESCRIPTION,
   title: "Colophon",
 });
-
-const COLOPHON_ITEMS = [
-  {
-    category: "Framework",
-    items: ["Next.js", "React", "TypeScript"],
-  },
-  {
-    category: "Styling",
-    items: ["Tailwind CSS", "shadcn/ui", "Framer Motion"],
-  },
-  {
-    category: "Content",
-    items: ["fuma-content", "MDX", "Shiki"],
-  },
-  {
-    category: "Infrastructure",
-    items: ["Vercel", "GitHub", "pnpm"],
-  },
-  {
-    category: "Typography",
-    items: ["Geist", "Geist Mono", "Plus Jakarta Sans"],
-  },
-] as const;
 
 const ColophonPage = () => (
   <>
