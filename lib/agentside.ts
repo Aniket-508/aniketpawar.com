@@ -685,6 +685,26 @@ const renderAboutMarkdown = (): string => {
     .join("\n");
 };
 
+const renderGuestbookMarkdown = (): string =>
+  [
+    "# guestbook.",
+    "",
+    "Leave a note or handwritten signature on the guestbook.",
+    "",
+    `- Sign the guestbook: ${SITE.URL}${ROUTES.GUESTBOOK}`,
+    `- Signature wall: ${ROUTES.WALL}.md`,
+  ].join("\n");
+
+const renderWallMarkdown = (): string =>
+  [
+    "# wall.",
+    "",
+    "Interactive canvas wall of handwritten visitor signatures.",
+    "",
+    `- View the signature wall: ${SITE.URL}${ROUTES.WALL}`,
+    `- Leave a signature: ${ROUTES.GUESTBOOK}.md`,
+  ].join("\n");
+
 const ALL_PATHS: string[] = [
   ROUTES.HOME,
   ROUTES.ABOUT,
@@ -697,6 +717,8 @@ const ALL_PATHS: string[] = [
   ROUTES.USES,
   ROUTES.CONTACT,
   ROUTES.FAVORITES,
+  ROUTES.GUESTBOOK,
+  ROUTES.WALL,
   ROUTES.TESTIMONIALS,
   ROUTES.COLOPHON,
   ROUTES.SPONSORS,
@@ -763,6 +785,8 @@ export const agentsideConfig: AgentsideConfig = {
       ROUTES.USES,
       ROUTES.CONTACT,
       ROUTES.FAVORITES,
+      ROUTES.GUESTBOOK,
+      ROUTES.WALL,
       ROUTES.TESTIMONIALS,
       ROUTES.COLOPHON,
       ROUTES.SPONSORS,
@@ -803,6 +827,8 @@ export const agentsideConfig: AgentsideConfig = {
     [ROUTES.USES]: () => renderUsesMarkdown(),
     [ROUTES.CONTACT]: () => renderContactMarkdown(),
     [ROUTES.FAVORITES]: () => renderFavoritesMarkdown(),
+    [ROUTES.GUESTBOOK]: () => renderGuestbookMarkdown(),
+    [ROUTES.WALL]: () => renderWallMarkdown(),
     [ROUTES.TESTIMONIALS]: () => renderTestimonialsMarkdown(),
     [ROUTES.COLOPHON]: () => renderColophonMarkdown(),
     [ROUTES.SPONSORS]: () => renderSponsorsMarkdown(),

@@ -8,6 +8,7 @@ export const ROUTES = {
   CRAFTS: "/crafts",
   EXPERIENCES: "/experiences",
   FAVORITES: "/favorites",
+  GUESTBOOK: "/guestbook",
   HOME: "/",
   LLMS: "/llms.txt",
   LLMS_FULL: "/llms-full.txt",
@@ -19,5 +20,6 @@ export const ROUTES = {
   TESTIMONIALS: "/testimonials",
   USES: "/uses",
   VCARD: "/vcard",
+  WALL: "/wall",
   WRITING: "/writing",
 } as const;
