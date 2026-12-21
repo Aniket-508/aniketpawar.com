@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchIcon } from "lucide-react";
+import { IconSearch } from "@tabler/icons-react";
 import { useId, useState, useMemo } from "react";
 
 import { FavoriteCategoryCombobox } from "@/components/favorites/category-combobox";
@@ -59,7 +59,7 @@ const FavoritesPageClient = ({
             className="flex-1"
           />
           <InputGroupAddon>
-            <SearchIcon />
+            <IconSearch />
           </InputGroupAddon>
         </InputGroup>
 

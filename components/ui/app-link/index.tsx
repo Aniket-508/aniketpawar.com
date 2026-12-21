@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, GlobeIcon } from "lucide-react";
+import { IconArrowUpRight, IconWorld } from "@tabler/icons-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -112,7 +112,7 @@ const PreviewCard = ({
                 (favicon ? (
                   <Favicon src={favicon} />
                 ) : (
-                  <GlobeIcon className="size-4" />
+                  <IconWorld className="size-4" />
                 ))}
             </span>
             <GlimpseTitle className="text-sm">
@@ -177,7 +177,7 @@ const AppLink = ({
   const triggerChildren = (
     <>
       <span>{children}</span>
-      {external ? <ArrowUpRight className="h-4 w-4" /> : null}
+      {external ? <IconArrowUpRight className="h-4 w-4" /> : null}
     </>
   );
 

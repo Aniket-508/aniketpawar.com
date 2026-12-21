@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "lucide-react";
+import { IconMoon, IconSun } from "@tabler/icons-react";
 
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
@@ -35,8 +35,8 @@ export const ModeToggle = () => {
         }
         onClick={handleToggle}
       >
-        <SunIcon className="scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90 motion-reduce:transition-none" />
-        <MoonIcon className="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0 motion-reduce:transition-none" />
+        <IconSun className="scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90 motion-reduce:transition-none" />
+        <IconMoon className="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0 motion-reduce:transition-none" />
       </TooltipTrigger>
       <TooltipContent>
         {resolvedTheme === "dark" ? "Delight" : "Go Dark"}

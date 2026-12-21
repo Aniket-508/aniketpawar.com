@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -36,12 +36,12 @@ const InstallCommand = ({ command, className }: InstallCommandProps) => {
       >
         {copied ? (
           <>
-            <CheckIcon className="size-3" />
+            <IconCheck className="size-3" />
             Copied
           </>
         ) : (
           <>
-            <CopyIcon className="size-3" />
+            <IconCopy className="size-3" />
             Copy
           </>
         )}

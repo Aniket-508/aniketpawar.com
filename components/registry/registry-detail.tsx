@@ -1,4 +1,4 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -49,7 +49,7 @@ const RegistryDetail = ({ kind, slug }: RegistryDetailProps) => {
             href={config.route}
             className="hover:text-foreground transition-colors inline-flex items-center gap-1"
           >
-            <ArrowLeftIcon className="size-3" />
+            <IconArrowLeft className="size-3" />
             {config.label}
           </Link>
           <span>/</span>

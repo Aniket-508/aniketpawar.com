@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGridIcon, TextAlignJustifyIcon } from "lucide-react";
+import { IconAlignJustified, IconLayoutGrid } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -93,7 +93,7 @@ const ViewToggle = ({ value, onChange, section, listId }: ViewToggleProps) => {
               />
             }
           >
-            <TextAlignJustifyIcon />
+            <IconAlignJustified />
           </TooltipTrigger>
           <TooltipContent sideOffset={8}>List</TooltipContent>
         </Tooltip>
@@ -108,7 +108,7 @@ const ViewToggle = ({ value, onChange, section, listId }: ViewToggleProps) => {
               />
             }
           >
-            <LayoutGridIcon />
+            <IconLayoutGrid />
           </TooltipTrigger>
           <TooltipContent sideOffset={8}>Showcase</TooltipContent>
         </Tooltip>

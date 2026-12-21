@@ -1,4 +1,4 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ const NotFound = () => (
         nativeButton={false}
         render={<Link href={ROUTES.HOME} />}
       >
-        <ArrowLeftIcon /> Back to home
+        <IconArrowLeft /> Back to home
       </Button>
     </EmptyContent>
   </Empty>

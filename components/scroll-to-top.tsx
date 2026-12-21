@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpIcon } from "lucide-react";
+import { IconArrowUp } from "@tabler/icons-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 
@@ -42,7 +42,7 @@ export const ScrollToTop = ({
       onClick={() => window.scrollTo({ behavior: "smooth", top: 0 })}
       {...props}
     >
-      <ArrowUpIcon />
+      <IconArrowUp />
     </Button>
   );
 };

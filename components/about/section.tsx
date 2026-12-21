@@ -1,21 +1,13 @@
-import { CalendarDaysIcon, MailIcon } from "lucide-react";
-import { Suspense } from "react";
+import { IconCalendarEvent, IconMail } from "@tabler/icons-react";
 
-import {
-  GitHubContributions,
-  GitHubContributionsFallback,
-} from "@/components/about/github-contributions";
 import { IntroSection } from "@/components/about/intro-section";
 import { Icons } from "@/components/icons";
 import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
-import { Callout } from "@/components/ui/callout";
 import { prefetchGlimpses } from "@/components/ui/glimpse/server";
 import { LINK } from "@/constants/links";
-import { getGitHubContributions } from "@/lib/github/contributions";
 
 const AboutSection = async () => {
-  const contributions = getGitHubContributions();
   const previews = await prefetchGlimpses([LINK.SHADCN_LABS, LINK.MOTIONVIDEO]);
 
   return (
@@ -68,55 +60,35 @@ const AboutSection = async () => {
           that feel fast, polished, and human.
         </p>
       </div>
-      <Callout className="space-y-1 p-1">
-        <Suspense fallback={<GitHubContributionsFallback />}>
-          <GitHubContributions contributions={contributions} />
-        </Suspense>
-        <div className="flex flex-col gap-3 p-2">
-          <p>
-            Interested in working together? Check out my{" "}
+      <div className="flex flex-row items-center gap-2">
+        <Button
+          nativeButton={false}
+          render={
             <AppLink
-              href={LINK.RESUME}
+              href={LINK.CALENDLY}
               target="_blank"
-              className="text-muted-foreground text-sm font-medium inline-flex min-w-17.25"
-              external
-              eventName="resume_click"
-              eventProperties={{ location: "work_together" }}
-            >
-              Resume
-            </AppLink>
-          </p>
-          <div className="flex flex-row items-center gap-2">
-            <Button
-              nativeButton={false}
-              render={
-                <AppLink
-                  href={LINK.CALENDLY}
-                  target="_blank"
-                  eventName="schedule_meet_click"
-                />
-              }
-            >
-              <CalendarDaysIcon />
-              Book an intro call
-            </Button>
-            <Button
-              variant="outline"
-              nativeButton={false}
-              render={
-                <AppLink
-                  href={`mailto:${LINK.EMAIL}`}
-                  target="_blank"
-                  eventName="send_email_click"
-                />
-              }
-            >
-              <MailIcon />
-              Send an email
-            </Button>
-          </div>
-        </div>
-      </Callout>
+              eventName="schedule_meet_click"
+            />
+          }
+        >
+          <IconCalendarEvent />
+          Book a call
+        </Button>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={
+            <AppLink
+              href={`mailto:${LINK.EMAIL}`}
+              target="_blank"
+              eventName="send_email_click"
+            />
+          }
+        >
+          <IconMail />
+          Send an email
+        </Button>
+      </div>
     </IntroSection>
   );
 };

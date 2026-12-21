@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTextIcon, GlobeIcon } from "lucide-react";
+import { IconFileText, IconWorld } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { Icons } from "@/components/icons";
@@ -41,7 +41,7 @@ const TrackedProjectLinks = ({
   if (links.website) {
     linkItems.push({
       href: links.website,
-      icon: <GlobeIcon />,
+      icon: <IconWorld />,
       label: "Website",
       linkType: "website",
     });
@@ -59,7 +59,7 @@ const TrackedProjectLinks = ({
   if (links.post) {
     linkItems.push({
       href: links.post,
-      icon: <FileTextIcon />,
+      icon: <IconFileText />,
       label: "Post",
       linkType: "post",
     });
