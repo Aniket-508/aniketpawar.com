@@ -11,7 +11,7 @@ import {
 import { isGuestbookConfigured } from "@/lib/guestbook-config";
 
 const VERCEL_BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
-const SIGNATURE_FILE_PATTERN = /^[A-Za-z0-9_-]+\.png$/u;
+const SIGNATURE_FILE_PATTERN = /^[0-2]\.png$/u;
 
 const isAllowedSignatureUrl = (rawUrl: string, userId: string): boolean => {
   try {

@@ -60,6 +60,8 @@ interface SignaturePadProps {
 
 const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
   const linesRef = useRef<Line[]>([]);
   const currentLineRef = useRef<Line>([]);
   const isDrawingRef = useRef(false);
@@ -120,6 +122,10 @@ const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
       canvas.width = nextWidth;
       canvas.height = nextHeight;
       redraw();
+
+      if (linesRef.current.length > 0) {
+        onChangeRef.current(canvas.toDataURL());
+      }
     }
 
     return true;

@@ -1,5 +1,4 @@
-import { list, put } from "@vercel/blob";
-import { nanoid } from "nanoid";
+import { BlobError, put } from "@vercel/blob";
 import sharp from "sharp";
 
 import { auth } from "@/lib/auth";
@@ -125,29 +124,36 @@ export const POST = async (request: Request) => {
 
   try {
     const userPrefix = `signatures/${session.user.id}/`;
-    const { blobs } = await list({
-      limit: MAX_UPLOADS_PER_USER,
-      prefix: userPrefix,
-    });
 
-    if (blobs.length >= MAX_UPLOADS_PER_USER) {
-      return Response.json(
-        {
-          error: "TOO_MANY_UPLOADS",
-          message: "Maximum signature upload limit reached",
-        },
-        { status: 429 }
-      );
+    for (let slot = 0; slot < MAX_UPLOADS_PER_USER; slot += 1) {
+      try {
+        const blob = await put(`${userPrefix}${slot}.png`, buffer, {
+          access: "public",
+          addRandomSuffix: false,
+          allowOverwrite: false,
+          contentType: "image/png",
+        });
+
+        return Response.json({ url: blob.url });
+      } catch (error) {
+        if (
+          error instanceof BlobError &&
+          error.message.toLowerCase().includes("already exists")
+        ) {
+          continue;
+        }
+
+        throw error;
+      }
     }
 
-    const blob = await put(`${userPrefix}${nanoid()}.png`, buffer, {
-      access: "public",
-      addRandomSuffix: false,
-      allowOverwrite: false,
-      contentType: "image/png",
-    });
-
-    return Response.json({ url: blob.url });
+    return Response.json(
+      {
+        error: "TOO_MANY_UPLOADS",
+        message: "Maximum signature upload limit reached",
+      },
+      { status: 429 }
+    );
   } catch {
     return Response.json(
       { error: "UPLOAD_FAILED", message: "Failed to upload signature" },
