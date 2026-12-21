@@ -77,7 +77,8 @@ const FavoritesView = ({
           "view-transition-list group grid grid-cols-1",
           variant === "grid" &&
             "sm:grid-cols-2 sm:[&>*:nth-child(2n+1)]:pr-4 sm:[&>*:nth-child(2n+2)]:pl-4 [&>*:nth-child(2n+1)]:pb-4 [&>*:nth-child(2n+2)]:pb-4",
-          variant === "list" && "divide-y divide-border",
+          variant === "list" &&
+            "divide-y divide-transparent grid-mode:divide-border",
           viewClassName
         )}
       >

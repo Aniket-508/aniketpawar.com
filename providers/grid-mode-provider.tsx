@@ -1,9 +1,16 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 const GridModeContext = createContext<{
   enabled: boolean;
+  setEnabled: (enabled: boolean) => void;
   toggleGridMode: () => void;
 } | null>(null);
 
@@ -12,12 +19,16 @@ export const GridModeProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
 
   const toggleGridMode = useCallback(() => setEnabled((prev) => !prev), []);
 
+  useEffect(() => {
+    document.documentElement.dataset.gridMode = enabled ? "true" : "false";
+  }, [enabled]);
+
   return (
-    <GridModeContext.Provider value={{ enabled, toggleGridMode }}>
+    <GridModeContext.Provider value={{ enabled, setEnabled, toggleGridMode }}>
       {children}
     </GridModeContext.Provider>
   );

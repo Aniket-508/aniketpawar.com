@@ -11,7 +11,7 @@ const GRID_OPTIONS = [
 ] as const;
 
 export const GridModeSwitcher = () => {
-  const { enabled, toggleGridMode } = useGridMode();
+  const { enabled, setEnabled } = useGridMode();
 
   return (
     <div
@@ -34,7 +34,7 @@ export const GridModeSwitcher = () => {
             role="radio"
             aria-checked={isActive}
             aria-label={`Grid mode ${option.label}`}
-            onClick={toggleGridMode}
+            onClick={() => setEnabled(option.value)}
           >
             <Icon />
           </button>
