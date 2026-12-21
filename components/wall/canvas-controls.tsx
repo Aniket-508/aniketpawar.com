@@ -1,6 +1,12 @@
 "use client";
 
-import { Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
+import {
+  IconMaximize,
+  IconMinimize,
+  IconMinus,
+  IconPlus,
+  IconRotate,
+} from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -77,23 +83,23 @@ const CanvasControls = ({
         onClick={toggleFullscreen}
         title={`${fullscreenLabel} (F)`}
       >
-        {isFullscreen ? <Minimize size={15} /> : <Maximize size={15} />}
+        {isFullscreen ? <IconMinimize size={15} /> : <IconMaximize size={15} />}
       </ControlButton>
       <ControlButton
         label="Zoom to fit"
         onClick={onZoomToFit}
         title="Zoom to fit"
       >
-        <RotateCcw size={15} />
+        <IconRotate size={15} />
       </ControlButton>
       <ControlButton label="Zoom in" onClick={onZoomIn} title="Zoom in">
-        <Plus size={15} />
+        <IconPlus size={15} />
       </ControlButton>
       <span aria-live="polite" className="sr-only">
         {zoomPercent}%
       </span>
       <ControlButton label="Zoom out" onClick={onZoomOut} title="Zoom out">
-        <Minus size={15} />
+        <IconMinus size={15} />
       </ControlButton>
     </div>
   );

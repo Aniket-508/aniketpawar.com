@@ -1,4 +1,8 @@
 export const ROUTES = {
+  BLOCKS: "/blocks",
+  BLOG: "/blog",
+  COLOPHON: "/colophon",
+  COMPONENTS: "/components",
   CONTACT: "/contact",
   CRAFTS: "/crafts",
   EXPERIENCES: "/experiences",
@@ -9,8 +13,11 @@ export const ROUTES = {
   LLMS_FULL: "/llms-full.txt",
   PROJECTS: "/projects",
   RESUME: "/resume.pdf",
-  SOCIALS: "/socials",
-  STACK: "/stack",
+  SPONSORS: "/sponsors",
+  STATS: "/stats",
+  TESTIMONIALS: "/testimonials",
+  USES: "/uses",
   VCARD: "/vcard",
   WALL: "/wall",
+  WRITING: "/writing",
 } as const;

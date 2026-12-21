@@ -1,7 +1,7 @@
 import { GuestbookActions } from "@/components/guestbook/guestbook-actions";
 import { PostsList } from "@/components/guestbook/posts-list";
-import { Section } from "@/components/layout/section";
 import { Callout } from "@/components/ui/callout";
+import { Section } from "@/components/ui/section";
 import { getSession } from "@/lib/auth-server";
 import { getGuestbookPosts } from "@/lib/data/guestbook";
 import { isGuestbookConfigured } from "@/lib/guestbook-config";

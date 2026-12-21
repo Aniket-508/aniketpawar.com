@@ -1,4 +1,4 @@
-import type { NavItem } from "@/types/nav";
+import type { NavGroup, NavItem } from "@/types/nav";
 
 import { ROUTES } from "./routes";
 import { getBaseUrl } from "./url";
@@ -31,8 +31,6 @@ export const SITE = {
     "Portfolio",
   ],
   NAME,
-  OG_IMAGE:
-    "https://ik.imagekit.io/2oajjadqkz/portfolio-image.png?updatedAt=1708090929752",
   URL: baseUrl,
 } as const;
 
@@ -45,45 +43,81 @@ export const UTM_PARAMS = {
   utm_source: new URL(baseUrl).hostname,
 };
 
-export const NAV_ITEMS: NavItem[] = [
+export const NAV_STANDALONE: NavItem[] = [
   {
     href: ROUTES.HOME,
     id: "home",
     label: "home",
   },
   {
-    href: ROUTES.PROJECTS,
-    id: "projects",
-    label: "projects",
-  },
-  {
-    href: ROUTES.CRAFTS,
-    id: "crafts",
-    label: "crafts",
-  },
-  {
-    href: ROUTES.EXPERIENCES,
-    id: "experiences",
-    label: "experience",
-  },
-  {
     href: ROUTES.CONTACT,
     id: "contact",
     label: "contact",
   },
+];
+
+export const NAV_GROUPS: NavGroup[] = [
   {
-    href: ROUTES.STACK,
-    id: "stack",
-    label: "stack",
+    id: "work",
+    items: [
+      {
+        href: ROUTES.USES,
+        id: "uses",
+        label: "uses",
+      },
+      {
+        href: ROUTES.PROJECTS,
+        id: "projects",
+        label: "projects",
+      },
+      {
+        href: ROUTES.CRAFTS,
+        id: "crafts",
+        label: "crafts",
+      },
+      {
+        href: ROUTES.EXPERIENCES,
+        id: "experiences",
+        label: "experience",
+      },
+    ],
+    label: "work",
   },
   {
-    href: ROUTES.FAVORITES,
-    id: "favorites",
-    label: "favorites",
+    id: "ui",
+    items: [
+      {
+        href: ROUTES.COMPONENTS,
+        id: "components",
+        label: "components",
+      },
+      {
+        href: ROUTES.BLOCKS,
+        id: "blocks",
+        label: "blocks",
+      },
+    ],
+    label: "ui",
   },
   {
-    href: ROUTES.GUESTBOOK,
-    id: "guestbook",
-    label: "guestbook",
+    id: "extras",
+    items: [
+      {
+        href: ROUTES.STATS,
+        id: "stats",
+        label: "stats",
+      },
+      {
+        href: ROUTES.FAVORITES,
+        id: "favorites",
+        label: "favorites",
+      },
+      {
+        href: ROUTES.GUESTBOOK,
+        id: "guestbook",
+        label: "guestbook",
+      },
+    ],
+    label: "extras",
   },
 ];

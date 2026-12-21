@@ -1,6 +1,6 @@
 "use client";
 
-import { Github } from "lucide-react";
+import { IconBrandGithub } from "@tabler/icons-react";
 
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
@@ -18,7 +18,7 @@ const SignInButton = ({ className }: SignInButtonProps) => (
     }
     type="button"
   >
-    <Github />
+    <IconBrandGithub />
     Sign in with GitHub
   </Button>
 );

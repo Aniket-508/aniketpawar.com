@@ -1,34 +1,45 @@
 "use client";
 
-import { Volume2Icon, VolumeXIcon } from "lucide-react";
+import { useRef } from "react";
+import { useHotkeys } from "react-hotkeys-hook";
 
-import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
+import {
+  SoundToggle as SoundToggleButton,
+  useSoundMuted,
+} from "@/components/ui/sound";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useSoundToggle } from "@/hooks/use-sound-toggle";
 import { trackSoundToggle } from "@/lib/events";
 
 export const SoundToggle = () => {
-  const { enabled, toggleSound } = useSoundToggle();
+  const muted = useSoundMuted();
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const handleToggle = () => {
-    toggleSound();
-    trackSoundToggle(!enabled);
-  };
+  useHotkeys(
+    "s",
+    (event) => {
+      if (!event.repeat) {
+        buttonRef.current?.click();
+      }
+    },
+    { preventDefault: true }
+  );
 
   return (
     <Tooltip>
       <TooltipTrigger
         render={
-          <Button variant="ghost" size="icon-sm" onClick={handleToggle} />
+          <SoundToggleButton
+            ref={buttonRef}
+            aria-keyshortcuts="S"
+            onClick={() => trackSoundToggle(muted)}
+          />
         }
-      >
-        {enabled ? <Volume2Icon /> : <VolumeXIcon />}
-      </TooltipTrigger>
+      />
       <TooltipContent>
         Toggle Sound
         <Kbd>S</Kbd>

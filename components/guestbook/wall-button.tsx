@@ -1,4 +1,4 @@
-import { PenLine } from "lucide-react";
+import { IconPencil } from "@tabler/icons-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -10,7 +10,7 @@ const WallButton = () => (
     className={cn(buttonVariants({ variant: "outline" }), "gap-1.5")}
     href={ROUTES.WALL}
   >
-    <PenLine />
+    <IconPencil />
     See the Wall
   </Link>
 );

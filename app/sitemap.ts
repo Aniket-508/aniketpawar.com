@@ -5,63 +5,74 @@ import { SITE } from "@/constants/site";
 import { getCraftSlugs } from "@/lib/crafts";
 import { getExperienceSlugs } from "@/lib/experiences";
 import { getProjectSlugs } from "@/lib/projects";
+import { getRegistryEntrySlugs, REGISTRY_KINDS } from "@/lib/registry-items";
 import { absoluteUrl } from "@/lib/utils";
+import { getWritingSlugs } from "@/lib/writings";
+
+const PRIORITY = {
+  HOME: 1,
+  INDEX: 0.9,
+  PRIMARY: 0.8,
+  SECONDARY: 0.7,
+} as const;
+
+type Priority = (typeof PRIORITY)[keyof typeof PRIORITY];
+
+type SitemapEntry = MetadataRoute.Sitemap[number];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectEntries = getProjectSlugs().map((slug) => ({
-    changeFrequency: "monthly" as const,
-    lastModified: new Date(),
-    priority: 0.8,
-    url: absoluteUrl(`${ROUTES.PROJECTS}/${slug}`),
-  }));
+  const lastModified = new Date();
 
-  const craftEntries = getCraftSlugs().map((slug) => ({
-    changeFrequency: "monthly" as const,
-    lastModified: new Date(),
-    priority: 0.7,
-    url: absoluteUrl(`${ROUTES.CRAFTS}/${slug}`),
-  }));
+  const entry = (url: string, priority: Priority): SitemapEntry => ({
+    changeFrequency: "monthly",
+    lastModified,
+    priority,
+    url,
+  });
 
-  const experienceEntries = getExperienceSlugs().map((slug) => ({
-    changeFrequency: "monthly" as const,
-    lastModified: new Date(),
-    priority: 0.7,
-    url: absoluteUrl(`${ROUTES.EXPERIENCES}/${slug}`),
-  }));
+  const routeEntry = (route: string, priority: Priority): SitemapEntry =>
+    entry(absoluteUrl(route), priority);
+
+  const collectionEntries = (
+    route: string,
+    slugs: string[],
+    priority: Priority
+  ): SitemapEntry[] =>
+    slugs.map((slug) => routeEntry(`${route}/${slug}`, priority));
 
   return [
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 1,
-      url: SITE.URL,
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.9,
-      url: absoluteUrl(ROUTES.PROJECTS),
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.9,
-      url: absoluteUrl(ROUTES.CRAFTS),
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.9,
-      url: absoluteUrl(ROUTES.EXPERIENCES),
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.9,
-      url: absoluteUrl(ROUTES.STACK),
-    },
-    ...projectEntries,
-    ...craftEntries,
-    ...experienceEntries,
+    entry(SITE.URL, PRIORITY.HOME),
+
+    routeEntry(ROUTES.PROJECTS, PRIORITY.INDEX),
+    routeEntry(ROUTES.CRAFTS, PRIORITY.INDEX),
+    routeEntry(ROUTES.EXPERIENCES, PRIORITY.INDEX),
+    routeEntry(ROUTES.WRITING, PRIORITY.INDEX),
+    routeEntry(ROUTES.USES, PRIORITY.INDEX),
+    routeEntry(ROUTES.COMPONENTS, PRIORITY.INDEX),
+    routeEntry(ROUTES.BLOCKS, PRIORITY.INDEX),
+
+    routeEntry(ROUTES.TESTIMONIALS, PRIORITY.PRIMARY),
+
+    routeEntry(ROUTES.SPONSORS, PRIORITY.SECONDARY),
+    routeEntry(ROUTES.COLOPHON, PRIORITY.SECONDARY),
+
+    ...collectionEntries(ROUTES.PROJECTS, getProjectSlugs(), PRIORITY.PRIMARY),
+    ...collectionEntries(ROUTES.CRAFTS, getCraftSlugs(), PRIORITY.SECONDARY),
+    ...collectionEntries(
+      ROUTES.EXPERIENCES,
+      getExperienceSlugs(),
+      PRIORITY.SECONDARY
+    ),
+    ...collectionEntries(ROUTES.WRITING, getWritingSlugs(), PRIORITY.SECONDARY),
+    ...collectionEntries(
+      REGISTRY_KINDS.component.route,
+      getRegistryEntrySlugs("component"),
+      PRIORITY.PRIMARY
+    ),
+    ...collectionEntries(
+      REGISTRY_KINDS.block.route,
+      getRegistryEntrySlugs("block"),
+      PRIORITY.PRIMARY
+    ),
   ];
 }

@@ -1,7 +1,7 @@
 "use client";
 
+import { IconExternalLink } from "@tabler/icons-react";
 import { format } from "date-fns";
-import { ExternalLink } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { GuestbookSignature } from "@/types/guestbook";
@@ -44,7 +44,7 @@ const SignatureDialog = ({ onClose, signature }: SignatureDialogProps) => {
             target="_blank"
           >
             @{signature.username}
-            <ExternalLink className="size-3" />
+            <IconExternalLink className="size-3" />
           </a>
         </div>
 

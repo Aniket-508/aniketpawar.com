@@ -46,6 +46,7 @@ const FavoriteItem = ({
   if (isGrid) {
     return (
       <Link
+        data-view-transition={`favorite-${slug}-item`}
         href={url}
         target="_blank"
         rel="noopener noreferrer"
@@ -56,19 +57,31 @@ const FavoriteItem = ({
         )}
       >
         {preview?.image && (
-          <MediaPreview
-            src={preview.image}
-            title={title}
-            className="mb-2 aspect-1200/630"
-          />
+          <div
+            className="mb-2"
+            data-view-transition={`favorite-${slug}-preview`}
+          >
+            <MediaPreview
+              src={preview.image}
+              title={title}
+              className="aspect-1200/630"
+            />
+          </div>
         )}
-        <div className="flex items-center justify-between gap-4">
-          <Title
-            className="font-sans text-base font-normal"
-            render={showHeader ? <h3>{title}</h3> : <h2>{title}</h2>}
-          />
-        </div>
-        <p className="text-muted-foreground text-sm font-normal">
+        <Title
+          className="font-sans text-base font-normal"
+          render={
+            showHeader ? (
+              <h3 data-view-transition={`favorite-${slug}-title`}>{title}</h3>
+            ) : (
+              <h2 data-view-transition={`favorite-${slug}-title`}>{title}</h2>
+            )
+          }
+        />
+        <p
+          data-view-transition={`favorite-${slug}-description`}
+          className="text-muted-foreground text-sm font-normal"
+        >
           {description}
         </p>
       </Link>
@@ -78,6 +91,7 @@ const FavoriteItem = ({
   return (
     <Glimpse>
       <GlimpseTrigger
+        data-view-transition={`favorite-${slug}-item`}
         className={cn(
           "py-4 w-full transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30 flex items-center justify-between gap-2 min-w-0 cursor-pointer",
           className
@@ -89,9 +103,16 @@ const FavoriteItem = ({
       >
         <Title
           className="font-sans text-base font-normal flex-1"
-          render={showHeader ? <h3>{title}</h3> : <h2>{title}</h2>}
+          render={
+            showHeader ? (
+              <h3 data-view-transition={`favorite-${slug}-title`}>{title}</h3>
+            ) : (
+              <h2 data-view-transition={`favorite-${slug}-title`}>{title}</h2>
+            )
+          }
         />
         <p
+          data-view-transition={`favorite-${slug}-description`}
           className="text-muted-foreground text-sm font-normal truncate max-w-[60%]"
           title={description}
         >

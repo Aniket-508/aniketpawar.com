@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import { IconLogout } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ const SignOutButton = ({ className }: SignOutButtonProps) => {
       type="button"
       variant="outline"
     >
-      <LogOut />
+      <IconLogout />
       Sign out
     </Button>
   );

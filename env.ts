@@ -25,6 +25,7 @@ export const env = createEnv({
     GITHUB_CLIENT_ID: z.string().optional(),
     GITHUB_CLIENT_SECRET: z.string().optional(),
     GITHUB_CONTRIBUTIONS_API_URL: z.url().optional(),
+    GITHUB_TOKEN: z.string().optional(),
     TURSO_AUTH_TOKEN: z.string().optional(),
     TURSO_DATABASE_URL: z.string().optional(),
   },

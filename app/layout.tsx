@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import "@/styles/globals.css";
 
 import { Toaster } from "sonner";
 
 import { Analytics } from "@/components/analytics";
+import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
 import { HapticsProvider } from "@/providers/haptics-provider";
 import { QueryProvider } from "@/providers/query-provider";
-import { SoundProvider } from "@/providers/sound-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { JsonLdScripts } from "@/seo/json-ld";
 import { baseMetadata } from "@/seo/metadata";
@@ -27,10 +27,10 @@ const geist_mono = Geist_Mono({
   weight: ["400"],
 });
 
-const instrument_serif = Instrument_Serif({
+const plus_jakarta_sans = Plus_Jakarta_Sans({
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  weight: ["400"],
+  variable: "--font-plus-jakarta-sans",
 });
 
 export const viewport: Viewport = {
@@ -65,18 +65,18 @@ export default function RootLayout({
         <meta name="theme-color" content={META_THEME_COLORS.light} />
       </head>
       <body
-        className={`overscroll-none font-sans flex flex-col min-h-screen ${geist.variable} ${geist_mono.variable} ${instrument_serif.variable}`}
+        className={`overscroll-none font-sans flex flex-col min-h-screen ${geist.variable} ${geist_mono.variable} ${plus_jakarta_sans.variable}`}
       >
         <ThemeProvider>
           <QueryProvider>
             <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
             <TooltipProvider>
-              <SoundProvider>
+              <SoundEffects>
                 <HapticsProvider>
                   {children}
                   <Toaster richColors />
                 </HapticsProvider>
-              </SoundProvider>
+              </SoundEffects>
             </TooltipProvider>
           </QueryProvider>
         </ThemeProvider>

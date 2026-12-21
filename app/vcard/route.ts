@@ -56,7 +56,7 @@ export const GET = async () => {
     .addCompany({ name: USER.company })
     .addJobtitle(USER.jobTitle);
 
-  const photo = await getVCardPhoto(USER.avatar);
+  const photo = await getVCardPhoto(new URL(USER.avatar, USER.website).href);
   if (photo) {
     card.addPhoto({ image: photo.image, mime: "JPEG" });
   }

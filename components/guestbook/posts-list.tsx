@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { IconLoader2 } from "@tabler/icons-react";
 import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 
@@ -33,7 +33,7 @@ const PostsList = ({ initialPosts }: PostsListProps) => {
   if (guestbookPosts.status === "pending") {
     return (
       <div className="flex justify-center py-8">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+        <IconLoader2 className="size-6 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -71,7 +71,7 @@ const PostsList = ({ initialPosts }: PostsListProps) => {
           <Button disabled={isFetchingNextPage} type="button">
             {isFetchingNextPage ? (
               <>
-                <Loader2 className="mr-2 size-4 animate-spin" />
+                <IconLoader2 className="mr-2 size-4 animate-spin" />
                 Loading…
               </>
             ) : (
