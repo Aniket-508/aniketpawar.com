@@ -22,7 +22,9 @@ import {
   getExperiences,
   getExperienceSlugs,
 } from "@/lib/experiences";
+import { formatCompactNumber, formatUsd } from "@/lib/format";
 import { getSponsors } from "@/lib/github/sponsors";
+import { getClarityInsights } from "@/lib/insights";
 import {
   filterProjectsBySource,
   formatProjectDate,
@@ -40,6 +42,7 @@ import {
   registryPromptText,
 } from "@/lib/registry-items";
 import type { RegistryKind } from "@/lib/registry-items";
+import { getTokscaleInsights } from "@/lib/tokscale";
 import {
   formatWritingDate,
   getWritingBySlug,
@@ -567,16 +570,73 @@ const renderSponsorsMarkdown = async (): Promise<string> => {
   return lines.join("\n");
 };
 
-const renderStatsMarkdown = (): string =>
-  [
+const renderStatsMarkdown = async (): Promise<string> => {
+  const lines: string[] = [
     "# stats.",
     "",
     "Metrics across my code, projects, socials, and this website.",
+  ];
+
+  const [clarity, tokscale] = await Promise.all([
+    getClarityInsights().catch(() => null),
+    getTokscaleInsights().catch(() => null),
+  ]);
+
+  if (clarity) {
+    lines.push(
+      "",
+      "## Site Traffic",
+      "",
+      `Synced from [Microsoft Clarity](${LINK.CLARITY}) (${clarity.startDate} to ${clarity.endDate}).`,
+      "",
+      `- Unique Visitors: ${clarity.summary.uniqueVisitors.toLocaleString("en-US")}`,
+      `- Sessions: ${clarity.summary.totalSessions.toLocaleString("en-US")}`,
+      `- Pages / Session: ${clarity.summary.pagesPerSession.toFixed(2)}`,
+      `- Top Country: ${clarity.topCountry}`
+    );
+  }
+
+  if (tokscale) {
+    const { stats, models, biggestDay } = tokscale;
+    lines.push(
+      "",
+      "## AI Token Usage",
+      "",
+      `Synced from [Tokscale](${LINK.TOKSCALE}) (${tokscale.startDate} to ${tokscale.endDate}).`,
+      "",
+      `- Total Tokens: ${formatCompactNumber(stats.totalTokens)}`,
+      `- Input Tokens: ${formatCompactNumber(stats.inputTokens)}`,
+      `- Output Tokens: ${formatCompactNumber(stats.outputTokens)}`,
+      `- Total Cost: ${formatUsd(stats.totalCost)}`,
+      `- Active Days: ${stats.activeDays}`
+    );
+    if (biggestDay) {
+      lines.push(
+        `- Biggest Day: ${formatUsd(biggestDay.cost)} (${biggestDay.date})`
+      );
+    }
+    if (models.length > 0) {
+      lines.push("", "### Top Models", "");
+      for (const model of models) {
+        lines.push(
+          `- **${model.model}**: ${formatCompactNumber(model.tokens)} tokens (${formatUsd(model.cost)})`
+        );
+      }
+    }
+  }
+
+  lines.push(
     "",
+    "## Links",
+    "",
+    `- Interactive Charts: ${SITE.URL}${ROUTES.STATS}`,
     `- GitHub: ${LINK.GITHUB}`,
     `- Projects: ${ROUTES.PROJECTS}.md`,
-    `- Writing: ${ROUTES.WRITING}.md`,
-  ].join("\n");
+    `- Writing: ${ROUTES.WRITING}.md`
+  );
+
+  return lines.join("\n");
+};
 
 const ALL_PATHS: string[] = [
   ROUTES.HOME,
