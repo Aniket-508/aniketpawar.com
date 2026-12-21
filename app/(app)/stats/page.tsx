@@ -17,7 +17,7 @@ export const metadata = createMetadata({
 const StatsPage = () => (
   <>
     <BreadcrumbJsonLd items={[{ name: "Stats", path: ROUTES.STATS }]} />
-    <header className="animate-slide-in space-y-2 px-4 pt-6 pb-4">
+    <header className="animate-slide-in space-y-2 px-4 py-6">
       <Title className="text-xl font-medium italic">{"stats."}</Title>
       <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
     </header>

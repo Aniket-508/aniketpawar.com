@@ -35,7 +35,7 @@ const ProjectsPage = async ({
         <Title className="text-xl font-medium italic">{"projects."}</Title>
         <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
       </header>
-      <Section className="delay-100 flex flex-col gap-4 py-2">
+      <Section className="delay-100 flex flex-col gap-4">
         <ProjectsView
           showHeader={false}
           showToolbar={true}

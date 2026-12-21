@@ -31,7 +31,7 @@ const ContactSection = async ({ className }: { className?: string }) => {
           className="hidden group-hover/social:inline-flex"
         />
       </span>
-      <Section className="group grid grid-cols-1 sm:grid-cols-2 justify-start p-0">
+      <div className="group grid grid-cols-1 sm:grid-cols-2 justify-start">
         {contacts.map((contact, contactIndex) => (
           <ContactItem
             {...contact}
@@ -39,7 +39,7 @@ const ContactSection = async ({ className }: { className?: string }) => {
             preview={previews[contact.link?.url]}
           />
         ))}
-      </Section>
+      </div>
     </Section>
   );
 };
