@@ -7,6 +7,7 @@ import type { AgentsideConfig } from "@usenotra/agentside";
 
 import { COLOPHON_ITEMS } from "@/constants/colophon";
 import { CONTACTS } from "@/constants/contacts";
+import { EXPERIENCES } from "@/constants/experiences";
 import { FAVORITES } from "@/constants/favorites";
 import { HARDWARE_ITEMS } from "@/constants/hardware";
 import { LINK } from "@/constants/links";
@@ -638,8 +639,75 @@ const renderStatsMarkdown = async (): Promise<string> => {
   return lines.join("\n");
 };
 
+const renderAboutMarkdown = (): string => {
+  const pod = EXPERIENCES.find((item) => item.slug === "pod");
+  const harmoney = EXPERIENCES.find((item) => item.slug === "harmoney");
+  const hirequotient = EXPERIENCES.find((item) => item.slug === "hirequotient");
+
+  return [
+    "# about.",
+    "",
+    "I'm Aniket Pawar, a frontend engineer based in Mumbai, India. I care deeply about visual craft and obsess over building products that feel fast, polished, and human.",
+    "",
+    pod
+      ? `Most recently, I worked as a Senior Software Engineer at [${pod.experienceOrg.name}](${pod.experienceOrg.link}), rebuilding the marketing site, mobile bet tracker, Capacitor native apps, and V2 dashboard.`
+      : "",
+    "",
+    harmoney
+      ? `Before that, I worked as a Frontend Engineer at [${harmoney.experienceOrg.name}](${harmoney.experienceOrg.link}), where I built institutional-grade trading infrastructure — dashboards, real-time market data, and AI-assisted workflows.`
+      : "",
+    "",
+    hirequotient
+      ? `Previously, I was an SDE-2 at [${hirequotient.experienceOrg.name}](${hirequotient.experienceOrg.link}), where I built recruitment automation tools, React Native apps, and contributed to two ProductHunt launches.`
+      : "",
+    "",
+    `I run [Shadcn Labs](${LINK.SHADCN_LABS}), an open-source organization committed to building technologies that push the limits of the [shadcn/ui](${LINK.SHADCN_UI}) ecosystem. I also maintain a [shadcn/ui component registry](${LINK.GITHUB_REPO}) with reusable, production-ready components.`,
+    "",
+    "## What I Do",
+    "",
+    "- Frontend engineering with React, Next.js, Vue.js, and TypeScript",
+    "- Design system development and component library architecture",
+    "- Open-source tooling for the shadcn/ui ecosystem",
+    "- Performance optimization and developer experience improvement",
+    "- UI/UX design with a focus on accessibility and craft",
+    "",
+    "## Tech Stack",
+    "",
+    "My primary tools include React, Next.js, TypeScript, Tailwind CSS, Vue.js, Nuxt.js, Node.js, and various cloud platforms (AWS, GCP, Vercel). I'm passionate about building design systems, micro-frontends, and performant web applications.",
+    "",
+    "## Get in Touch",
+    "",
+    `- Email: mailto:${LINK.EMAIL}`,
+    `- Cal.com: ${LINK.CALENDLY}`,
+    `- LinkedIn: ${LINK.LINKEDIN}`,
+  ]
+    .filter((line, index, arr) => !(line === "" && arr[index - 1] === ""))
+    .join("\n");
+};
+
+const renderGuestbookMarkdown = (): string =>
+  [
+    "# guestbook.",
+    "",
+    "Leave a note or handwritten signature on the guestbook.",
+    "",
+    `- Sign the guestbook: ${SITE.URL}${ROUTES.GUESTBOOK}`,
+    `- Signature wall: ${ROUTES.WALL}.md`,
+  ].join("\n");
+
+const renderWallMarkdown = (): string =>
+  [
+    "# wall.",
+    "",
+    "Interactive canvas wall of handwritten visitor signatures.",
+    "",
+    `- View the signature wall: ${SITE.URL}${ROUTES.WALL}`,
+    `- Leave a signature: ${ROUTES.GUESTBOOK}.md`,
+  ].join("\n");
+
 const ALL_PATHS: string[] = [
   ROUTES.HOME,
+  ROUTES.ABOUT,
   ROUTES.PROJECTS,
   ROUTES.EXPERIENCES,
   ROUTES.WRITING,
@@ -649,6 +717,8 @@ const ALL_PATHS: string[] = [
   ROUTES.USES,
   ROUTES.CONTACT,
   ROUTES.FAVORITES,
+  ROUTES.GUESTBOOK,
+  ROUTES.WALL,
   ROUTES.TESTIMONIALS,
   ROUTES.COLOPHON,
   ROUTES.SPONSORS,
@@ -705,6 +775,7 @@ export const agentsideConfig: AgentsideConfig = {
     },
     order: [
       ROUTES.HOME,
+      ROUTES.ABOUT,
       ROUTES.PROJECTS,
       ROUTES.EXPERIENCES,
       ROUTES.WRITING,
@@ -714,6 +785,8 @@ export const agentsideConfig: AgentsideConfig = {
       ROUTES.USES,
       ROUTES.CONTACT,
       ROUTES.FAVORITES,
+      ROUTES.GUESTBOOK,
+      ROUTES.WALL,
       ROUTES.TESTIMONIALS,
       ROUTES.COLOPHON,
       ROUTES.SPONSORS,
@@ -732,6 +805,7 @@ export const agentsideConfig: AgentsideConfig = {
   },
   routes: {
     [ROUTES.HOME]: () => renderHomeMarkdown(),
+    [ROUTES.ABOUT]: () => renderAboutMarkdown(),
     [ROUTES.PROJECTS]: () => renderProjectsMarkdown(),
     [`${ROUTES.PROJECTS}/[slug]`]: ({ params }) =>
       renderProjectDetailMarkdown(params.slug),
@@ -753,11 +827,14 @@ export const agentsideConfig: AgentsideConfig = {
     [ROUTES.USES]: () => renderUsesMarkdown(),
     [ROUTES.CONTACT]: () => renderContactMarkdown(),
     [ROUTES.FAVORITES]: () => renderFavoritesMarkdown(),
+    [ROUTES.GUESTBOOK]: () => renderGuestbookMarkdown(),
+    [ROUTES.WALL]: () => renderWallMarkdown(),
     [ROUTES.TESTIMONIALS]: () => renderTestimonialsMarkdown(),
     [ROUTES.COLOPHON]: () => renderColophonMarkdown(),
     [ROUTES.SPONSORS]: () => renderSponsorsMarkdown(),
     [ROUTES.STATS]: () => renderStatsMarkdown(),
   },
+  siteUrl: SITE.URL,
   skip: ["/api", "/og", "/vcard", "/r"],
 };
 

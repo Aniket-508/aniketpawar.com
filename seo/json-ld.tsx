@@ -38,15 +38,30 @@ const WebsiteJsonLd = () => {
 const OrganizationJsonLd = () => {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    founder: {
-      "@type": "Person",
-      name: SITE.AUTHOR.NAME,
-      url: SITE.URL,
+    "@type": "Person",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "IN",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
     },
-    logo: getOgImageUrl(),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "personal",
+      email: LINK.EMAIL,
+      url: `${SITE.URL}/contact`,
+    },
+    description: SITE.DESCRIPTION.LONG,
+    image: getOgImageUrl(),
+    jobTitle: "Frontend Engineer",
     name: SITE.NAME,
-    sameAs: [LINK.GITHUB, LINK.TWITTER],
+    sameAs: [
+      LINK.GITHUB,
+      LINK.TWITTER,
+      LINK.LINKEDIN,
+      LINK.YOUTUBE,
+      LINK.BLUESKY,
+    ],
     url: SITE.URL,
   };
 
