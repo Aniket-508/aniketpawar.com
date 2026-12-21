@@ -23,7 +23,7 @@ const NavItemResume = () => (
             <AppLink
               href={LINK.RESUME}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               eventName="resume_click"
               eventProperties={{ location: "site_header" }}
             />
