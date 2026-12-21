@@ -52,13 +52,8 @@ const OrganizationJsonLd = () => {
       url: `${SITE.URL}/contact`,
     },
     description: SITE.DESCRIPTION.LONG,
-    founder: {
-      "@type": "Person",
-      name: SITE.AUTHOR.NAME,
-      url: SITE.URL,
-    },
+    image: getOgImageUrl(),
     jobTitle: "Frontend Engineer",
-    logo: getOgImageUrl(),
     name: SITE.NAME,
     sameAs: [
       LINK.GITHUB,

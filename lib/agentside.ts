@@ -640,19 +640,25 @@ const renderStatsMarkdown = async (): Promise<string> => {
 };
 
 const renderAboutMarkdown = (): string => {
-  const [currentRole, previousRole] = EXPERIENCES;
+  const pod = EXPERIENCES.find((item) => item.slug === "pod");
+  const harmoney = EXPERIENCES.find((item) => item.slug === "harmoney");
+  const hirequotient = EXPERIENCES.find((item) => item.slug === "hirequotient");
 
   return [
     "# about.",
     "",
     "I'm Aniket Pawar, a frontend engineer based in Mumbai, India. I care deeply about visual craft and obsess over building products that feel fast, polished, and human.",
     "",
-    currentRole
-      ? `I currently work as a Frontend Engineer at [${currentRole.experienceOrg.name}](${currentRole.experienceOrg.link}), where I build institutional-grade trading infrastructure — dashboards, real-time market data, and AI-assisted workflows.`
+    pod
+      ? `Most recently, I worked as a Senior Software Engineer at [${pod.experienceOrg.name}](${pod.experienceOrg.link}), rebuilding the marketing site, mobile bet tracker, Capacitor native apps, and V2 dashboard.`
       : "",
     "",
-    previousRole
-      ? `Previously, I was an SDE-2 at [${previousRole.experienceOrg.name}](${previousRole.experienceOrg.link}), where I built recruitment automation tools, React Native apps, and contributed to two ProductHunt launches.`
+    harmoney
+      ? `Before that, I worked as a Frontend Engineer at [${harmoney.experienceOrg.name}](${harmoney.experienceOrg.link}), where I built institutional-grade trading infrastructure — dashboards, real-time market data, and AI-assisted workflows.`
+      : "",
+    "",
+    hirequotient
+      ? `Previously, I was an SDE-2 at [${hirequotient.experienceOrg.name}](${hirequotient.experienceOrg.link}), where I built recruitment automation tools, React Native apps, and contributed to two ProductHunt launches.`
       : "",
     "",
     `I run [Shadcn Labs](${LINK.SHADCN_LABS}), an open-source organization committed to building technologies that push the limits of the [shadcn/ui](${LINK.SHADCN_UI}) ecosystem. I also maintain a [shadcn/ui component registry](${LINK.GITHUB_REPO}) with reusable, production-ready components.`,
@@ -802,6 +808,7 @@ export const agentsideConfig: AgentsideConfig = {
     [ROUTES.SPONSORS]: () => renderSponsorsMarkdown(),
     [ROUTES.STATS]: () => renderStatsMarkdown(),
   },
+  siteUrl: SITE.URL,
   skip: ["/api", "/og", "/vcard", "/r"],
 };
 

@@ -14,6 +14,12 @@ export const metadata = createMetadata({
   title: "About",
 });
 
+const podExperience = EXPERIENCES.find((item) => item.slug === "pod");
+const harmoneyExperience = EXPERIENCES.find((item) => item.slug === "harmoney");
+const hirequotientExperience = EXPERIENCES.find(
+  (item) => item.slug === "hirequotient"
+);
+
 const AboutPage = () => (
   <>
     <BreadcrumbJsonLd
@@ -31,34 +37,72 @@ const AboutPage = () => (
         care deeply about visual craft and obsess over building products that
         feel fast, polished, and human.
       </p>
-      <p>
-        I currently work as a Frontend Engineer at{" "}
-        <AppLink href={EXPERIENCES[0].experienceOrg.link} target="_blank">
-          {EXPERIENCES[0].experienceOrg.name}
-        </AppLink>
-        , where I build institutional-grade trading infrastructure — dashboards,
-        real-time market data, and AI-assisted workflows.
-      </p>
-      <p>
-        Previously, I was an SDE-2 at{" "}
-        <AppLink href={EXPERIENCES[1].experienceOrg.link} target="_blank">
-          {EXPERIENCES[1].experienceOrg.name}
-        </AppLink>
-        , where I built recruitment automation tools, React Native apps, and
-        contributed to two ProductHunt launches.
-      </p>
+      {podExperience && (
+        <p>
+          Most recently, I worked as a Senior Software Engineer at{" "}
+          <AppLink
+            href={podExperience.experienceOrg.link}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {podExperience.experienceOrg.name}
+          </AppLink>
+          , rebuilding the marketing site, mobile bet tracker, Capacitor native
+          apps, and V2 dashboard.
+        </p>
+      )}
+      {harmoneyExperience && (
+        <p>
+          Before that, I worked as a Frontend Engineer at{" "}
+          <AppLink
+            href={harmoneyExperience.experienceOrg.link}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {harmoneyExperience.experienceOrg.name}
+          </AppLink>
+          , where I built institutional-grade trading infrastructure —
+          dashboards, real-time market data, and AI-assisted workflows.
+        </p>
+      )}
+      {hirequotientExperience && (
+        <p>
+          Previously, I was an SDE-2 at{" "}
+          <AppLink
+            href={hirequotientExperience.experienceOrg.link}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {hirequotientExperience.experienceOrg.name}
+          </AppLink>
+          , where I built recruitment automation tools, React Native apps, and
+          contributed to two ProductHunt launches.
+        </p>
+      )}
       <p>
         I run{" "}
-        <AppLink href={LINK.SHADCN_LABS} target="_blank">
+        <AppLink
+          href={LINK.SHADCN_LABS}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           Shadcn Labs
         </AppLink>
         , an open-source organization committed to building technologies that
         push the limits of the{" "}
-        <AppLink href={LINK.SHADCN_UI} target="_blank">
+        <AppLink
+          href={LINK.SHADCN_UI}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           shadcn/ui
         </AppLink>{" "}
         ecosystem. I also maintain a{" "}
-        <AppLink href={LINK.GITHUB_REPO} target="_blank">
+        <AppLink
+          href={LINK.GITHUB_REPO}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           shadcn/ui component registry
         </AppLink>{" "}
         with reusable, production-ready components.
@@ -85,11 +129,11 @@ const AboutPage = () => (
         Interested in working together? Reach out via{" "}
         <AppLink href={`mailto:${LINK.EMAIL}`}>email</AppLink>, schedule a call
         on{" "}
-        <AppLink href={LINK.CALENDLY} target="_blank">
+        <AppLink href={LINK.CALENDLY} rel="noopener noreferrer" target="_blank">
           Cal.com
         </AppLink>
         , or connect with me on{" "}
-        <AppLink href={LINK.LINKEDIN} target="_blank">
+        <AppLink href={LINK.LINKEDIN} rel="noopener noreferrer" target="_blank">
           LinkedIn
         </AppLink>
         .
