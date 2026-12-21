@@ -8,28 +8,34 @@ import {
   createPost,
   getPostWithUser,
 } from "@/lib/data/guestbook";
-import { isGuestbookConfigured } from "@/lib/guestbook-config";
+import {
+  getSignatureBlobPathname,
+  isGuestbookConfigured,
+  MAX_SIGNATURE_UPLOAD_SLOTS,
+} from "@/lib/guestbook-config";
 
 const VERCEL_BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
-const SIGNATURE_FILE_PATTERN = /^[0-2]\.png$/u;
 
 const isAllowedSignatureUrl = (rawUrl: string, userId: string): boolean => {
   try {
     const parsed = new URL(rawUrl);
-    const expectedPrefix = `/signatures/${userId}/`;
 
     if (
       parsed.protocol !== "https:" ||
       !parsed.hostname.endsWith(VERCEL_BLOB_HOST_SUFFIX) ||
-      !parsed.pathname.startsWith(expectedPrefix) ||
       parsed.search !== "" ||
       parsed.hash !== ""
     ) {
       return false;
     }
 
-    const fileName = parsed.pathname.slice(expectedPrefix.length);
-    return SIGNATURE_FILE_PATTERN.test(fileName);
+    for (let slot = 0; slot < MAX_SIGNATURE_UPLOAD_SLOTS; slot += 1) {
+      if (parsed.pathname === `/${getSignatureBlobPathname(userId, slot)}`) {
+        return true;
+      }
+    }
+
+    return false;
   } catch {
     return false;
   }

@@ -3,7 +3,11 @@ import sharp from "sharp";
 
 import { auth } from "@/lib/auth";
 import { checkUserHasPost } from "@/lib/data/guestbook";
-import { isGuestbookConfigured } from "@/lib/guestbook-config";
+import {
+  getSignatureBlobPathname,
+  isGuestbookConfigured,
+  MAX_SIGNATURE_UPLOAD_SLOTS,
+} from "@/lib/guestbook-config";
 
 const PNG_DATA_URL_PREFIX = "data:image/png;base64,";
 const BASE64_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/u;
@@ -12,7 +16,6 @@ const PNG_MAGIC_BYTES = Buffer.from([
 ]);
 const MAX_SIGNATURE_BYTES = 512 * 1024;
 const MAX_SIGNATURE_DIMENSION = 4096;
-const MAX_UPLOADS_PER_USER = 3;
 
 const isValidPngBuffer = async (buffer: Buffer): Promise<boolean> => {
   if (
@@ -123,16 +126,18 @@ export const POST = async (request: Request) => {
   }
 
   try {
-    const userPrefix = `signatures/${session.user.id}/`;
-
-    for (let slot = 0; slot < MAX_UPLOADS_PER_USER; slot += 1) {
+    for (let slot = 0; slot < MAX_SIGNATURE_UPLOAD_SLOTS; slot += 1) {
       try {
-        const blob = await put(`${userPrefix}${slot}.png`, buffer, {
-          access: "public",
-          addRandomSuffix: false,
-          allowOverwrite: false,
-          contentType: "image/png",
-        });
+        const blob = await put(
+          getSignatureBlobPathname(session.user.id, slot),
+          buffer,
+          {
+            access: "public",
+            addRandomSuffix: false,
+            allowOverwrite: false,
+            contentType: "image/png",
+          }
+        );
 
         return Response.json({ url: blob.url });
       } catch (error) {
