@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry(SITE.URL, PRIORITY.HOME),
 
+    routeEntry(ROUTES.ABOUT, PRIORITY.INDEX),
     routeEntry(ROUTES.PROJECTS, PRIORITY.INDEX),
     routeEntry(ROUTES.CRAFTS, PRIORITY.INDEX),
     routeEntry(ROUTES.EXPERIENCES, PRIORITY.INDEX),
