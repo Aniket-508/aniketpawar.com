@@ -9,10 +9,10 @@ const SiteHeader = () => (
     <MainNav />
 
     <div className="flex items-center gap-0.5">
-      <SoundToggle />
-      <ModeToggle />
       <NavItemGitHub />
       <NavItemResume />
+      <SoundToggle />
+      <ModeToggle />
     </div>
   </header>
 );
