@@ -1,14 +1,16 @@
 export type SectionId =
+  | "blocks"
+  | "components"
   | "contact"
   | "crafts"
   | "experiences"
   | "favorites"
   | "home"
   | "projects"
-  | "stats"
-  | "uses";
+  | "uses"
+  | "stats";
 
-export type NavGroupId = "extras" | "work";
+export type NavGroupId = "extras" | "ui" | "work";
 
 export interface NavItem {
   href: string;

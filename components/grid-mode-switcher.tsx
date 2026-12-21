@@ -1,13 +1,13 @@
 "use client";
 
-import { SquareMenuIcon, Table2Icon } from "lucide-react";
+import { IconLayoutList, IconTable } from "@tabler/icons-react";
 
 import { cn } from "@/lib/utils";
 import { useGridMode } from "@/providers/grid-mode-provider";
 
 const GRID_OPTIONS = [
-  { icon: SquareMenuIcon, label: "off", value: false },
-  { icon: Table2Icon, label: "on", value: true },
+  { icon: IconLayoutList, label: "off", value: false },
+  { icon: IconTable, label: "on", value: true },
 ] as const;
 
 export const GridModeSwitcher = () => {

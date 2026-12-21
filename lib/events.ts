@@ -8,7 +8,6 @@ const eventNames = [
   "craft_detail_click",
   "experience_detail_click",
   "external_link_click",
-  "haptics_toggle",
   "internal_link_click",
   "navbar_home_click",
   "navbar_section_click",
@@ -104,12 +103,6 @@ export const trackExternalLinkClick = (properties: {
       title: properties.title ?? "",
       url: properties.url,
     },
-  });
-
-export const trackHapticsToggle = (enabled: boolean) =>
-  trackEvent({
-    name: "haptics_toggle",
-    properties: { enabled },
   });
 
 export const trackProjectDetailClick = (

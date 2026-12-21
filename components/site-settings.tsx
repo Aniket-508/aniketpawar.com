@@ -1,7 +1,8 @@
 "use client";
 
-import { SettingsIcon } from "lucide-react";
+import { IconSettings } from "@tabler/icons-react";
 import { useState } from "react";
+import { useHotkeys } from "react-hotkeys-hook";
 
 import { GridModeSwitcher } from "@/components/grid-mode-switcher";
 import { ModeSwitcher } from "@/components/mode-switcher";
@@ -22,18 +23,29 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { setSoundMuted, useSoundMuted } from "@/components/ui/sound";
 import { useGridModeToggle } from "@/hooks/use-grid-mode-toggle";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useSoundToggle } from "@/hooks/use-sound-toggle";
 import { useThemeToggle } from "@/hooks/use-theme-toggle";
+import { trackSoundToggle } from "@/lib/events";
 
 export const SiteSettings = () => {
   const [isOpen, setIsOpen] = useState(false);
   const isMobile = useIsMobile();
+  const muted = useSoundMuted();
 
   useThemeToggle();
-  useSoundToggle();
   useGridModeToggle();
+  useHotkeys(
+    "s",
+    (event) => {
+      if (!event.repeat) {
+        setSoundMuted(!muted);
+        trackSoundToggle(muted);
+      }
+    },
+    { preventDefault: true }
+  );
 
   const trigger = (
     <Button
@@ -42,7 +54,7 @@ export const SiteSettings = () => {
       className="group/settings"
       aria-label="Settings"
     >
-      <SettingsIcon />
+      <IconSettings />
     </Button>
   );
 

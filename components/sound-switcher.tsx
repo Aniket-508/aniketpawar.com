@@ -1,18 +1,20 @@
 "use client";
 
-import { Volume2, VolumeX } from "lucide-react";
+import { IconVolume, IconVolumeOff } from "@tabler/icons-react";
 
+import { setSoundMuted, useSoundMuted } from "@/components/ui/sound";
 import { useMounted } from "@/hooks/use-mounted";
+import { trackSoundToggle } from "@/lib/events";
 import { cn } from "@/lib/utils";
-import { useSoundEnabled } from "@/providers/sound-provider";
 
 const SOUND_OPTIONS = [
-  { icon: Volume2, label: "on", value: true },
-  { icon: VolumeX, label: "off", value: false },
+  { icon: IconVolume, label: "on", value: true },
+  { icon: IconVolumeOff, label: "off", value: false },
 ] as const;
 
 export const SoundSwitcher = () => {
-  const { enabled, setEnabled } = useSoundEnabled();
+  const muted = useSoundMuted();
+  const enabled = !muted;
   const isMounted = useMounted();
 
   if (!isMounted) {
@@ -40,7 +42,10 @@ export const SoundSwitcher = () => {
             role="radio"
             aria-checked={isActive}
             aria-label={`Switch sound ${option.label}`}
-            onClick={() => setEnabled(option.value)}
+            onClick={() => {
+              setSoundMuted(!option.value);
+              trackSoundToggle(option.value);
+            }}
           >
             <Icon />
           </button>

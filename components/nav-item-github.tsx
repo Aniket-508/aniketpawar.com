@@ -19,6 +19,7 @@ const NavItemGitHub = async () => {
           <Button
             size="icon-sm"
             variant="ghost"
+            className="transition-none"
             nativeButton={false}
             render={
               <AppLink
@@ -35,7 +36,7 @@ const NavItemGitHub = async () => {
               />
             }
           >
-            <Icons.github />
+            <Icons.github className="transition-none" />
           </Button>
         }
       />

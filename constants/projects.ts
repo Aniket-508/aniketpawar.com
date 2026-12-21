@@ -173,6 +173,20 @@ export const PROJECTS = [
     title: "startercn",
   },
   {
+    category: "Tool",
+    date: {
+      month: "July",
+      year: 2026,
+    },
+    description: "Agent skills for shadcn registries and more.",
+    links: {
+      website: "https://www.skills.sh/shadcn-labs/skills",
+    },
+    slug: "skills",
+    source: "shadcn-labs",
+    title: "skills",
+  },
+  {
     category: "Open Source",
     date: {
       month: "March",
@@ -269,5 +283,93 @@ export const PROJECTS = [
     slug: "pdfcn",
     source: "shadcn-labs",
     title: "pdfcn",
+  },
+  {
+    category: "Open Source",
+    date: {
+      month: "July",
+      year: 2026,
+    },
+    description: "CSS-in-JS port of shadcn/ui, built on StyleX.",
+    links: {
+      website: "https://shadcn-cssinjs.com",
+    },
+    slug: "shadcn-cssinjs",
+    source: "shadcn-labs",
+    title: "shadcn-cssinjs",
+  },
+  {
+    category: "Open Source",
+    date: {
+      month: "July",
+      year: 2026,
+    },
+    description:
+      "ChatGPT, Claude and MCP app UI components for React, built on Base UI.",
+    links: {
+      website: "https://mcpcn.dev",
+    },
+    slug: "mcpcn",
+    source: "shadcn-labs",
+    title: "mcpcn",
+  },
+  {
+    category: "Open Source",
+    date: {
+      month: "September",
+      year: 2026,
+    },
+    description: "Shader components for React, built on vgpu and TypeGPU.",
+    links: {
+      website: "https://shadercn.run",
+    },
+    slug: "shadercn",
+    source: "shadcn-labs",
+    title: "shadercn",
+  },
+  {
+    category: "Open Source",
+    date: {
+      month: "December",
+      year: 2026,
+    },
+    description: "shadcn/ui port for Remix 3.",
+    links: {
+      website: "https://www.shadcn-remix.com/",
+    },
+    slug: "shadcn-remix",
+    source: "shadcn-labs",
+    title: "shadcn-remix",
+  },
+  {
+    category: "Open Source",
+    date: {
+      month: "November",
+      year: 2026,
+    },
+    description:
+      "An unofficial community-led Effect UI port of shadcn/ui, styled with Tailwind CSS.",
+    links: {
+      github: "https://github.com/shadcn-labs/shadcn-effect",
+      website: "https://www.shadcn-effect.com/",
+    },
+    slug: "shadcn-effect",
+    source: "shadcn-labs",
+    title: "shadcn-effect",
+  },
+  {
+    category: "Open Source",
+    date: {
+      month: "December",
+      year: 2026,
+    },
+    description:
+      "UI transition components for React, built on the View Transitions API.",
+    links: {
+      website: "https://transition-kit.space/",
+    },
+    slug: "transition-kit",
+    source: "shadcn-labs",
+    title: "transition-kit",
   },
 ] satisfies readonly Project[];

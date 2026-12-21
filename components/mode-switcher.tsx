@@ -1,15 +1,15 @@
 "use client";
 
-import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 
 import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
 
 const THEME_OPTIONS = [
-  { icon: MonitorIcon, value: "system" },
-  { icon: SunIcon, value: "light" },
-  { icon: MoonIcon, value: "dark" },
+  { icon: IconDeviceDesktop, value: "system" },
+  { icon: IconSun, value: "light" },
+  { icon: IconMoon, value: "dark" },
 ] as const;
 
 export const ModeSwitcher = () => {
