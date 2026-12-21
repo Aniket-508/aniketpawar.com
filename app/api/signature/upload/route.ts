@@ -1,4 +1,5 @@
-import { put } from "@vercel/blob";
+import { list, put } from "@vercel/blob";
+import { nanoid } from "nanoid";
 import sharp from "sharp";
 
 import { auth } from "@/lib/auth";
@@ -12,6 +13,7 @@ const PNG_MAGIC_BYTES = Buffer.from([
 ]);
 const MAX_SIGNATURE_BYTES = 512 * 1024;
 const MAX_SIGNATURE_DIMENSION = 4096;
+const MAX_UPLOADS_PER_USER = 3;
 
 const isValidPngBuffer = async (buffer: Buffer): Promise<boolean> => {
   if (
@@ -122,10 +124,26 @@ export const POST = async (request: Request) => {
   }
 
   try {
-    const blob = await put(`signatures/${session.user.id}.png`, buffer, {
+    const userPrefix = `signatures/${session.user.id}/`;
+    const { blobs } = await list({
+      limit: MAX_UPLOADS_PER_USER,
+      prefix: userPrefix,
+    });
+
+    if (blobs.length >= MAX_UPLOADS_PER_USER) {
+      return Response.json(
+        {
+          error: "TOO_MANY_UPLOADS",
+          message: "Maximum signature upload limit reached",
+        },
+        { status: 429 }
+      );
+    }
+
+    const blob = await put(`${userPrefix}${nanoid()}.png`, buffer, {
       access: "public",
       addRandomSuffix: false,
-      allowOverwrite: true,
+      allowOverwrite: false,
       contentType: "image/png",
     });
 

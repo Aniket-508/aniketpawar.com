@@ -11,18 +11,25 @@ import {
 import { isGuestbookConfigured } from "@/lib/guestbook-config";
 
 const VERCEL_BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
+const SIGNATURE_FILE_PATTERN = /^[A-Za-z0-9_-]+\.png$/u;
 
 const isAllowedSignatureUrl = (rawUrl: string, userId: string): boolean => {
   try {
     const parsed = new URL(rawUrl);
+    const expectedPrefix = `/signatures/${userId}/`;
 
-    return (
-      parsed.protocol === "https:" &&
-      parsed.hostname.endsWith(VERCEL_BLOB_HOST_SUFFIX) &&
-      parsed.pathname === `/signatures/${userId}.png` &&
-      parsed.search === "" &&
-      parsed.hash === ""
-    );
+    if (
+      parsed.protocol !== "https:" ||
+      !parsed.hostname.endsWith(VERCEL_BLOB_HOST_SUFFIX) ||
+      !parsed.pathname.startsWith(expectedPrefix) ||
+      parsed.search !== "" ||
+      parsed.hash !== ""
+    ) {
+      return false;
+    }
+
+    const fileName = parsed.pathname.slice(expectedPrefix.length);
+    return SIGNATURE_FILE_PATTERN.test(fileName);
   } catch {
     return false;
   }

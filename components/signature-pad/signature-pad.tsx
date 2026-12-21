@@ -102,6 +102,21 @@ const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
     const nextHeight = Math.round(clientHeight * DPI);
 
     if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+      const previousWidth = canvas.width;
+      const previousHeight = canvas.height;
+
+      if (previousWidth > 0 && previousHeight > 0) {
+        const scaleX = nextWidth / previousWidth;
+        const scaleY = nextHeight / previousHeight;
+
+        linesRef.current = linesRef.current.map((line) =>
+          line.map((point) => new Point(point.x * scaleX, point.y * scaleY))
+        );
+        currentLineRef.current = currentLineRef.current.map(
+          (point) => new Point(point.x * scaleX, point.y * scaleY)
+        );
+      }
+
       canvas.width = nextWidth;
       canvas.height = nextHeight;
       redraw();
