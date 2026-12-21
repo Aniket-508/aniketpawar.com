@@ -32,7 +32,7 @@ const COLOPHON_ITEMS = [
   },
   {
     category: "Typography",
-    items: ["Geist", "Geist Mono", "Instrument Serif"],
+    items: ["Geist", "Geist Mono", "Plus Jakarta Sans"],
   },
 ] as const;
 
