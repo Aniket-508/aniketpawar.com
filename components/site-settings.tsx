@@ -44,7 +44,7 @@ export const SiteSettings = () => {
         trackSoundToggle(muted);
       }
     },
-    { preventDefault: true }
+    { enableOnFormTags: ["radio"], preventDefault: true }
   );
 
   const trigger = (
