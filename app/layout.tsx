@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import "@/styles/globals.css";
 
+import { Toaster } from "sonner";
+
 import { Analytics } from "@/components/analytics";
 import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,6 +12,7 @@ import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
 import { GridModeProvider } from "@/providers/grid-mode-provider";
 import { HapticsProvider } from "@/providers/haptics-provider";
+import { QueryProvider } from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { JsonLdScripts } from "@/seo/json-ld";
 import { baseMetadata } from "@/seo/metadata";
@@ -66,14 +69,19 @@ export default function RootLayout({
         className={`overscroll-none font-sans flex flex-col min-h-screen ${geist.variable} ${geist_mono.variable} ${plus_jakarta_sans.variable}`}
       >
         <ThemeProvider>
-          <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
-          <TooltipProvider>
-            <SoundEffects>
-              <HapticsProvider>
-                <GridModeProvider>{children}</GridModeProvider>
-              </HapticsProvider>
-            </SoundEffects>
-          </TooltipProvider>
+          <QueryProvider>
+            <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
+            <TooltipProvider>
+              <SoundEffects>
+                <HapticsProvider>
+                  <GridModeProvider>
+                    {children}
+                    <Toaster richColors />
+                  </GridModeProvider>
+                </HapticsProvider>
+              </SoundEffects>
+            </TooltipProvider>
+          </QueryProvider>
         </ThemeProvider>
       </body>
     </html>

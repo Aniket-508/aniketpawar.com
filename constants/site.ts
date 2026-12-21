@@ -112,6 +112,11 @@ export const NAV_GROUPS: NavGroup[] = [
         id: "favorites",
         label: "favorites",
       },
+      {
+        href: ROUTES.GUESTBOOK,
+        id: "guestbook",
+        label: "guestbook",
+      },
     ],
     label: "extras",
   },
