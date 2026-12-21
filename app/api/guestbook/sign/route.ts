@@ -1,3 +1,7 @@
+import { head } from "@vercel/blob";
+import { revalidatePath } from "next/cache";
+
+import { ROUTES } from "@/constants/routes";
 import { auth } from "@/lib/auth";
 import {
   checkUserHasPost,
@@ -5,6 +9,24 @@ import {
   getPostWithUser,
 } from "@/lib/data/guestbook";
 import { isGuestbookConfigured } from "@/lib/guestbook-config";
+
+const VERCEL_BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
+
+const isAllowedSignatureUrl = (rawUrl: string, userId: string): boolean => {
+  try {
+    const parsed = new URL(rawUrl);
+
+    return (
+      parsed.protocol === "https:" &&
+      parsed.hostname.endsWith(VERCEL_BLOB_HOST_SUFFIX) &&
+      parsed.pathname === `/signatures/${userId}.png` &&
+      parsed.search === "" &&
+      parsed.hash === ""
+    );
+  } catch {
+    return false;
+  }
+};
 
 export const POST = async (request: Request) => {
   if (!isGuestbookConfigured() || !auth) {
@@ -66,15 +88,44 @@ export const POST = async (request: Request) => {
   if (
     signature !== null &&
     signature !== undefined &&
-    (typeof signature !== "string" || signature.length === 0)
+    (typeof signature !== "string" ||
+      !isAllowedSignatureUrl(signature, session.user.id))
   ) {
     return Response.json(
       {
         error: "INVALID_INPUT",
-        message: "Signature must be a non-empty string or null",
+        message: "Signature must be a valid uploaded signature URL or null",
       },
       { status: 400 }
     );
+  }
+
+  let verifiedSignatureUrl: string | null = null;
+
+  if (typeof signature === "string") {
+    try {
+      const blob = await head(signature);
+
+      if (blob.contentType !== "image/png") {
+        return Response.json(
+          {
+            error: "INVALID_INPUT",
+            message: "Signature must be a valid PNG upload",
+          },
+          { status: 400 }
+        );
+      }
+
+      verifiedSignatureUrl = blob.url;
+    } catch {
+      return Response.json(
+        {
+          error: "INVALID_INPUT",
+          message: "Signature upload could not be verified",
+        },
+        { status: 400 }
+      );
+    }
   }
 
   try {
@@ -92,9 +143,12 @@ export const POST = async (request: Request) => {
 
     const postId = await createPost({
       message: trimmedMessage,
-      signature: typeof signature === "string" ? signature : null,
+      signature: verifiedSignatureUrl,
       userId: session.user.id,
     });
+
+    revalidatePath(ROUTES.GUESTBOOK);
+    revalidatePath(ROUTES.WALL);
 
     const post = await getPostWithUser(postId);
 

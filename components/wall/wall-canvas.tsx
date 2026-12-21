@@ -40,7 +40,6 @@ const WallCanvas = ({ positions, revealOrder }: WallCanvasProps) => {
     isViewportReady,
     onPointerDown,
     onPointerMove,
-    onWheel,
     pan,
     scale,
     wasDragging,
@@ -48,7 +47,7 @@ const WallCanvas = ({ positions, revealOrder }: WallCanvasProps) => {
     zoomOut,
     zoomPercent,
     zoomToFit,
-  } = useCanvasViewport();
+  } = useCanvasViewport(positions);
 
   const visiblePositions = useViewportCulling({
     pan,
@@ -90,7 +89,6 @@ const WallCanvas = ({ positions, revealOrder }: WallCanvasProps) => {
         className="absolute inset-0 touch-none select-none will-change-transform"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onWheel={onWheel}
         ref={canvasRef}
         style={{ transformOrigin: "0 0" }}
       >

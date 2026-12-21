@@ -12,7 +12,10 @@ const GuestbookActions = ({ user }: GuestbookActionsProps) => {
   if (user) {
     return (
       <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <SignDialog user={user} />
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <SignDialog user={user} />
+          <WallButton />
+        </div>
         <SignOutButton />
       </div>
     );

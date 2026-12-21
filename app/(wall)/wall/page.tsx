@@ -6,6 +6,8 @@ import { getAllSignatures } from "@/lib/data/wall";
 import { isGuestbookConfigured } from "@/lib/guestbook-config";
 import { createMetadata } from "@/seo/metadata";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = createMetadata({
   canonical: ROUTES.WALL,
   description: "A canvas of all guestbook signatures.",

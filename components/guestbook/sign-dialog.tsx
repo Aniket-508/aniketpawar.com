@@ -22,6 +22,7 @@ interface SignDialogProps {
 const SignDialog = ({ user }: SignDialogProps) => {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [showMessageError, setShowMessageError] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -43,11 +44,15 @@ const SignDialog = ({ user }: SignDialogProps) => {
   };
 
   const openDialog = () => {
+    setIsOpen(true);
     dialogRef.current?.showModal();
   };
 
   const closeDialog = () => {
-    dialogRef.current?.close();
+    if (dialogRef.current?.open) {
+      dialogRef.current.close();
+    }
+    setIsOpen(false);
     setMessage("");
     signatureRef.current = null;
     setShowMessageError(false);
@@ -142,12 +147,14 @@ const SignDialog = ({ user }: SignDialogProps) => {
 
             <div className="space-y-2">
               <p className="font-medium text-sm">Sign here</p>
-              <SignaturePad
-                className="mt-2 aspect-video h-40 w-full rounded-lg border border-border bg-transparent"
-                onChange={(value) => {
-                  signatureRef.current = value;
-                }}
-              />
+              {isOpen ? (
+                <SignaturePad
+                  className="mt-2 aspect-video h-40 w-full rounded-lg border border-border bg-transparent"
+                  onChange={(value) => {
+                    signatureRef.current = value;
+                  }}
+                />
+              ) : null}
             </div>
           </div>
 

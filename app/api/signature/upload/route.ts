@@ -1,10 +1,43 @@
 import { put } from "@vercel/blob";
+import sharp from "sharp";
 
 import { auth } from "@/lib/auth";
+import { checkUserHasPost } from "@/lib/data/guestbook";
 import { isGuestbookConfigured } from "@/lib/guestbook-config";
 
-const pngDataUrlPrefix = "data:image/png;base64,";
-const base64Pattern = /^[A-Za-z0-9+/]+={0,2}$/u;
+const PNG_DATA_URL_PREFIX = "data:image/png;base64,";
+const BASE64_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/u;
+const PNG_MAGIC_BYTES = Buffer.from([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+]);
+const MAX_SIGNATURE_BYTES = 512 * 1024;
+const MAX_SIGNATURE_DIMENSION = 4096;
+
+const isValidPngBuffer = async (buffer: Buffer): Promise<boolean> => {
+  if (
+    buffer.length < PNG_MAGIC_BYTES.length ||
+    buffer.length > MAX_SIGNATURE_BYTES ||
+    !buffer.subarray(0, PNG_MAGIC_BYTES.length).equals(PNG_MAGIC_BYTES)
+  ) {
+    return false;
+  }
+
+  try {
+    const metadata = await sharp(buffer).metadata();
+
+    return (
+      metadata.format === "png" &&
+      typeof metadata.width === "number" &&
+      typeof metadata.height === "number" &&
+      metadata.width > 0 &&
+      metadata.height > 0 &&
+      metadata.width <= MAX_SIGNATURE_DIMENSION &&
+      metadata.height <= MAX_SIGNATURE_DIMENSION
+    );
+  } catch {
+    return false;
+  }
+};
 
 export const POST = async (request: Request) => {
   if (!isGuestbookConfigured() || !auth) {
@@ -23,6 +56,25 @@ export const POST = async (request: Request) => {
     );
   }
 
+  const hasPost = await checkUserHasPost(session.user.id).catch(() => null);
+
+  if (hasPost === null) {
+    return Response.json(
+      { error: "UPLOAD_FAILED", message: "Failed to verify guestbook status" },
+      { status: 500 }
+    );
+  }
+
+  if (hasPost) {
+    return Response.json(
+      {
+        error: "ALREADY_SIGNED",
+        message: "You have already signed the guestbook",
+      },
+      { status: 409 }
+    );
+  }
+
   const body = await request.json().catch(() => null);
 
   if (typeof body !== "object" || body === null) {
@@ -36,7 +88,7 @@ export const POST = async (request: Request) => {
 
   if (
     typeof signature !== "string" ||
-    !signature.startsWith(pngDataUrlPrefix)
+    !signature.startsWith(PNG_DATA_URL_PREFIX)
   ) {
     return Response.json(
       { error: "INVALID_INPUT", message: "Signature must be a PNG data URL" },
@@ -44,12 +96,12 @@ export const POST = async (request: Request) => {
     );
   }
 
-  const base64Data = signature.slice(pngDataUrlPrefix.length);
+  const base64Data = signature.slice(PNG_DATA_URL_PREFIX.length);
 
   if (
     base64Data.length === 0 ||
     base64Data.length % 4 !== 0 ||
-    !base64Pattern.test(base64Data)
+    !BASE64_PATTERN.test(base64Data)
   ) {
     return Response.json(
       { error: "INVALID_INPUT", message: "Signature must be valid PNG data" },
@@ -57,16 +109,25 @@ export const POST = async (request: Request) => {
     );
   }
 
-  try {
-    const buffer = Buffer.from(base64Data, "base64");
-    const blob = await put(
-      `signatures/${session.user.id}-${Date.now()}.png`,
-      buffer,
+  const buffer = Buffer.from(base64Data, "base64");
+
+  if (!(await isValidPngBuffer(buffer))) {
+    return Response.json(
       {
-        access: "public",
-        contentType: "image/png",
-      }
+        error: "INVALID_INPUT",
+        message: "Signature must be a valid PNG image",
+      },
+      { status: 400 }
     );
+  }
+
+  try {
+    const blob = await put(`signatures/${session.user.id}.png`, buffer, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "image/png",
+    });
 
     return Response.json({ url: blob.url });
   } catch {

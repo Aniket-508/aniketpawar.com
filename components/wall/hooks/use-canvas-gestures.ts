@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from "react";
 import type {
   Dispatch,
   PointerEvent as ReactPointerEvent,
-  WheelEvent as ReactWheelEvent,
+  RefObject,
   SetStateAction,
 } from "react";
 
@@ -17,6 +17,7 @@ interface PointerState {
   target: PointerTarget;
   startX: number;
   startY: number;
+  suppressedClick: boolean;
 }
 
 interface PanDragState {
@@ -43,6 +44,7 @@ interface IdleGestureState {
 type GestureState = IdleGestureState | PanDragState | PinchGestureState;
 
 interface UseCanvasGesturesOptions {
+  canvasRef: RefObject<HTMLDivElement | null>;
   panRef: { current: Point };
   scaleRef: { current: number };
   setPan: Dispatch<SetStateAction<Point>>;
@@ -62,6 +64,7 @@ function assertUnknownGesture(gesture: never): never {
 }
 
 export function useCanvasGestures({
+  canvasRef,
   panRef,
   scaleRef,
   setPan,
@@ -122,6 +125,43 @@ export function useCanvasGestures({
     gestureRef.current = { type: "idle" };
   }, []);
 
+  const startPinchIfReady = useCallback(() => {
+    if (
+      activePointersRef.current.size !== 2 ||
+      gestureRef.current.type === "pinch"
+    ) {
+      return false;
+    }
+
+    const [firstPointer, secondPointer] = [
+      ...activePointersRef.current.entries(),
+    ];
+    if (!firstPointer || !secondPointer) {
+      return false;
+    }
+
+    const [primaryPointerId, primaryPointer] = firstPointer;
+    const [secondaryPointerId, secondaryPointer] = secondPointer;
+
+    primaryPointer.target = "canvas";
+    primaryPointer.suppressedClick = true;
+    secondaryPointer.target = "canvas";
+    secondaryPointer.suppressedClick = true;
+
+    const deltaX = secondaryPointer.x - primaryPointer.x;
+    const deltaY = secondaryPointer.y - primaryPointer.y;
+
+    gestureRef.current = {
+      primaryPointerId,
+      secondaryPointerId,
+      startDist: Math.hypot(deltaX, deltaY) || 1,
+      startScale: scaleRef.current,
+      type: "pinch",
+    };
+
+    return true;
+  }, [scaleRef]);
+
   const handleCanvasPointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const target: PointerTarget = isElementTarget(event.target)
@@ -131,10 +171,16 @@ export function useCanvasGestures({
       activePointersRef.current.set(event.pointerId, {
         startX: event.clientX,
         startY: event.clientY,
+        suppressedClick: false,
         target,
         x: event.clientX,
         y: event.clientY,
       });
+
+      if (startPinchIfReady()) {
+        event.preventDefault();
+        return;
+      }
 
       if (target === "canvas") {
         startPanGesture(event.pointerId, event.clientX, event.clientY);
@@ -142,7 +188,7 @@ export function useCanvasGestures({
         event.currentTarget.setPointerCapture(event.pointerId);
       }
     },
-    [isElementTarget, startPanGesture]
+    [isElementTarget, startPanGesture, startPinchIfReady]
   );
 
   const handleCanvasPointerMove = useCallback(
@@ -155,7 +201,8 @@ export function useCanvasGestures({
 
         if (
           pointerState.target === "element" &&
-          gestureRef.current.type === "idle"
+          gestureRef.current.type === "idle" &&
+          activePointersRef.current.size === 1
         ) {
           const dx = event.clientX - pointerState.startX;
           const dy = event.clientY - pointerState.startY;
@@ -163,6 +210,7 @@ export function useCanvasGestures({
 
           if (distance > DRAG_THRESHOLD) {
             pointerState.target = "canvas";
+            pointerState.suppressedClick = true;
             startPanGesture(
               event.pointerId,
               pointerState.startX,
@@ -173,47 +221,19 @@ export function useCanvasGestures({
         }
       }
 
-      if (
-        activePointersRef.current.size !== 2 ||
-        gestureRef.current.type === "pinch"
-      ) {
-        return;
-      }
-
-      const [firstPointer, secondPointer] = [
-        ...activePointersRef.current.entries(),
-      ];
-      if (!firstPointer || !secondPointer) {
-        return;
-      }
-
-      const [primaryPointerId, primaryPointer] = firstPointer;
-      const [secondaryPointerId, secondaryPointer] = secondPointer;
-
-      if (
-        primaryPointer.target === "element" ||
-        secondaryPointer.target === "element"
-      ) {
-        return;
-      }
-
-      const deltaX = secondaryPointer.x - primaryPointer.x;
-      const deltaY = secondaryPointer.y - primaryPointer.y;
-
-      gestureRef.current = {
-        primaryPointerId,
-        secondaryPointerId,
-        startDist: Math.hypot(deltaX, deltaY) || 1,
-        startScale: scaleRef.current,
-        type: "pinch",
-      };
+      startPinchIfReady();
     },
-    [scaleRef, startPanGesture]
+    [startPanGesture, startPinchIfReady]
   );
 
-  const handleCanvasWheel = useCallback(
-    (event: ReactWheelEvent<HTMLDivElement>) => {
-      const canvasElement = event.currentTarget;
+  useEffect(() => {
+    const canvasElement = canvasRef.current;
+
+    if (!canvasElement) {
+      return;
+    }
+
+    const handleCanvasWheel = (event: WheelEvent) => {
       const bounds = canvasElement.getBoundingClientRect();
 
       const isInsideCanvas =
@@ -242,12 +262,26 @@ export function useCanvasGestures({
           y: panRef.current.y - event.deltaY,
         });
       }
-    },
-    [panRef, scaleRef, setScaleAtPoint, schedulePanUpdate]
-  );
+    };
+
+    canvasElement.addEventListener("wheel", handleCanvasWheel, {
+      passive: false,
+    });
+
+    return () => {
+      canvasElement.removeEventListener("wheel", handleCanvasWheel);
+    };
+  }, [canvasRef, panRef, scaleRef, setScaleAtPoint, schedulePanUpdate]);
 
   useEffect(() => {
     const handlePointerMove = (event: PointerEvent) => {
+      const pointerState = activePointersRef.current.get(event.pointerId);
+
+      if (pointerState) {
+        pointerState.x = event.clientX;
+        pointerState.y = event.clientY;
+      }
+
       const gesture = gestureRef.current;
 
       switch (gesture.type) {
@@ -255,6 +289,10 @@ export function useCanvasGestures({
           return;
         }
         case "pan": {
+          if (event.pointerId !== gesture.pointerId) {
+            return;
+          }
+
           const deltaX = event.clientX - gesture.startClientX;
           const deltaY = event.clientY - gesture.startClientY;
 
@@ -291,7 +329,12 @@ export function useCanvasGestures({
     };
 
     const handlePointerUp = (event: PointerEvent) => {
+      const pointerState = activePointersRef.current.get(event.pointerId);
       activePointersRef.current.delete(event.pointerId);
+
+      if (pointerState?.suppressedClick) {
+        lastDragEndRef.current = Date.now();
+      }
 
       const gesture = gestureRef.current;
 
@@ -349,7 +392,6 @@ export function useCanvasGestures({
   return {
     onPointerDown: handleCanvasPointerDown,
     onPointerMove: handleCanvasPointerMove,
-    onWheel: handleCanvasWheel,
     wasDragging,
   };
 }

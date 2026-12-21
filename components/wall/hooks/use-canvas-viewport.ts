@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
+import type { SignaturePosition } from "@/components/wall/lib/signature-layout";
+
 import { useCanvasGestures } from "./use-canvas-gestures";
 import { useCanvasPanState } from "./use-canvas-pan-state";
 import { useCanvasScaleControls } from "./use-canvas-scale-controls";
 
 const INITIAL_SCALE = 0.8;
 
-const useCanvasViewport = () => {
+const useCanvasViewport = (positions: SignaturePosition[]) => {
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const [isViewportReady, setIsViewportReady] = useState(false);
 
@@ -25,16 +27,17 @@ const useCanvasViewport = () => {
     canvasRef,
     initialScale: INITIAL_SCALE,
     panRef,
+    positions,
     setPan,
   });
 
-  const { onPointerDown, onPointerMove, onWheel, wasDragging } =
-    useCanvasGestures({
-      panRef,
-      scaleRef,
-      setPan,
-      setScaleAtPoint,
-    });
+  const { onPointerDown, onPointerMove, wasDragging } = useCanvasGestures({
+    canvasRef,
+    panRef,
+    scaleRef,
+    setPan,
+    setScaleAtPoint,
+  });
 
   useEffect(() => {
     centerPan();
@@ -46,7 +49,6 @@ const useCanvasViewport = () => {
     isViewportReady,
     onPointerDown,
     onPointerMove,
-    onWheel,
     pan,
     scale,
     wasDragging,

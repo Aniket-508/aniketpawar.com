@@ -2,6 +2,7 @@
 
 import { IconExternalLink } from "@tabler/icons-react";
 import { format } from "date-fns";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { GuestbookSignature } from "@/types/guestbook";
@@ -12,15 +13,43 @@ interface SignatureDialogProps {
 }
 
 const SignatureDialog = ({ onClose, signature }: SignatureDialogProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const githubUrl = `https://github.com/${signature.username}`;
   const displayName = signature.name ?? signature.username;
   const formattedDate = format(new Date(signature.created_at), "MMM d, yyyy");
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) {
+      return;
+    }
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const handleBackdropClick = (event: MouseEvent) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    };
+
+    dialog.addEventListener("click", handleBackdropClick);
+
+    return () => {
+      dialog.removeEventListener("click", handleBackdropClick);
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+  }, []);
 
   return (
     <dialog
       className="fixed inset-0 z-50 m-auto w-[calc(100%-2rem)] max-w-sm rounded-lg border border-border bg-background p-0 shadow-lg backdrop:bg-black/50 open:animate-in open:fade-in-0 open:zoom-in-95"
       onClose={onClose}
-      open
+      ref={dialogRef}
     >
       <div className="space-y-4 px-4 py-4">
         <h2 className="font-medium text-base">{displayName}</h2>
@@ -49,7 +78,12 @@ const SignatureDialog = ({ onClose, signature }: SignatureDialogProps) => {
         </div>
 
         <div className="flex justify-end">
-          <Button onClick={onClose} type="button">
+          <Button
+            onClick={() => {
+              dialogRef.current?.close();
+            }}
+            type="button"
+          >
             Close
           </Button>
         </div>

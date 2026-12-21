@@ -3,7 +3,7 @@
 import type { StrokeOptions } from "perfect-freehand";
 import { getStroke } from "perfect-freehand";
 import type { PointerEvent } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { getSvgPathFromStroke } from "@/components/signature-pad/helper";
 import { Point } from "@/components/signature-pad/point";
@@ -65,10 +65,10 @@ const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
   const isDrawingRef = useRef(false);
   const [lineCount, setLineCount] = useState(0);
 
-  const redraw = (previewLine?: Line) => {
+  const redraw = useCallback((previewLine?: Line) => {
     const canvas = canvasRef.current;
 
-    if (!canvas) {
+    if (!canvas || canvas.width === 0 || canvas.height === 0) {
       return;
     }
 
@@ -83,13 +83,46 @@ const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
     if (previewLine) {
       drawLine(context, canvas, previewLine);
     }
-  };
+  }, []);
+
+  const syncCanvasSize = useCallback(() => {
+    const canvas = canvasRef.current;
+
+    if (!canvas) {
+      return false;
+    }
+
+    const { clientHeight, clientWidth } = canvas;
+
+    if (clientWidth === 0 || clientHeight === 0) {
+      return false;
+    }
+
+    const nextWidth = Math.round(clientWidth * DPI);
+    const nextHeight = Math.round(clientHeight * DPI);
+
+    if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+      canvas.width = nextWidth;
+      canvas.height = nextHeight;
+      redraw();
+    }
+
+    return true;
+  }, [redraw]);
 
   const publishChange = () => {
     const canvas = canvasRef.current;
 
     if (!canvas) {
       return;
+    }
+
+    if (canvas.width === 0 || canvas.height === 0) {
+      if (!syncCanvasSize()) {
+        onChange(null);
+        return;
+      }
+      redraw();
     }
 
     onChange(linesRef.current.length === 0 ? null : canvas.toDataURL());
@@ -100,6 +133,7 @@ const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
       event.preventDefault();
     }
 
+    syncCanvasSize();
     isDrawingRef.current = true;
     currentLineRef.current = [Point.fromPointerEvent(event, DPI)];
   };
@@ -203,11 +237,24 @@ const SignaturePad = ({ className, onChange }: SignaturePadProps) => {
   };
 
   useEffect(() => {
-    if (canvasRef.current) {
-      canvasRef.current.width = canvasRef.current.clientWidth * DPI;
-      canvasRef.current.height = canvasRef.current.clientHeight * DPI;
+    const canvas = canvasRef.current;
+
+    if (!canvas) {
+      return;
     }
-  }, []);
+
+    syncCanvasSize();
+
+    const observer = new ResizeObserver(() => {
+      syncCanvasSize();
+    });
+
+    observer.observe(canvas);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [syncCanvasSize]);
 
   return (
     <div className="relative block">

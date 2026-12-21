@@ -1,6 +1,11 @@
 import { useCallback, useRef, useState } from "react";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
+import {
+  ELEMENT_HEIGHT,
+  ELEMENT_WIDTH,
+} from "@/components/wall/lib/signature-layout";
+import type { SignaturePosition } from "@/components/wall/lib/signature-layout";
 import { clamp } from "@/utils/math";
 
 import type { Point } from "./use-canvas-pan-state";
@@ -8,6 +13,9 @@ import type { Point } from "./use-canvas-pan-state";
 const MIN_SCALE = 0.25;
 const MAX_SCALE = 3;
 const ZOOM_STEP = 0.06;
+const FIT_PADDING_X = 32;
+const FIT_PADDING_Y = 80;
+const MAX_FIT_SCALE = 1;
 
 const getCanvasElement = (canvasRef: RefObject<HTMLDivElement | null>) => {
   const canvasElement = canvasRef.current;
@@ -23,6 +31,7 @@ interface UseCanvasScaleControlsOptions {
   canvasRef: RefObject<HTMLDivElement | null>;
   initialScale: number;
   panRef: { current: Point };
+  positions: SignaturePosition[];
   setPan: Dispatch<SetStateAction<Point>>;
 }
 
@@ -30,6 +39,7 @@ export const useCanvasScaleControls = ({
   canvasRef,
   initialScale,
   panRef,
+  positions,
   setPan,
 }: UseCanvasScaleControlsOptions) => {
   const initial = clamp(initialScale, MIN_SCALE, MAX_SCALE);
@@ -107,11 +117,60 @@ export const useCanvasScaleControls = ({
   }, [getViewportCenter, scaleByAtPoint]);
 
   const zoomToFit = useCallback(() => {
-    const nextPan = getViewportCenter();
+    if (positions.length === 0) {
+      const nextPan = getViewportCenter();
 
-    setScale(initial);
-    setPan(nextPan);
-  }, [getViewportCenter, initial, setPan, setScale]);
+      setScale(initial);
+      setPan(nextPan);
+      return;
+    }
+
+    let minX = Number.POSITIVE_INFINITY;
+    let minY = Number.POSITIVE_INFINITY;
+    let maxX = Number.NEGATIVE_INFINITY;
+    let maxY = Number.NEGATIVE_INFINITY;
+
+    for (const position of positions) {
+      minX = Math.min(minX, position.x);
+      minY = Math.min(minY, position.y);
+      maxX = Math.max(maxX, position.x + ELEMENT_WIDTH);
+      maxY = Math.max(maxY, position.y + ELEMENT_HEIGHT);
+    }
+
+    const bounds = canvasRef.current?.getBoundingClientRect();
+    const viewportWidth = bounds?.width || window.innerWidth;
+    const viewportHeight = bounds?.height || window.innerHeight;
+
+    const contentWidth = Math.max(maxX - minX, 1);
+    const contentHeight = Math.max(maxY - minY, 1);
+    const availableWidth = Math.max(viewportWidth - FIT_PADDING_X * 2, 1);
+    const availableHeight = Math.max(viewportHeight - FIT_PADDING_Y * 2, 1);
+
+    const fitScale = clampScale(
+      Math.min(
+        availableWidth / contentWidth,
+        availableHeight / contentHeight,
+        MAX_FIT_SCALE
+      )
+    );
+
+    const centerX = (minX + maxX) / 2;
+    const centerY = (minY + maxY) / 2;
+
+    setScale(fitScale);
+    setPan({
+      x: viewportWidth / 2 - centerX * fitScale,
+      y: viewportHeight / 2 - centerY * fitScale,
+    });
+  }, [
+    canvasRef,
+    clampScale,
+    getViewportCenter,
+    initial,
+    positions,
+    setPan,
+    setScale,
+  ]);
 
   const centerPan = useCallback(() => {
     const nextPan = getViewportCenter();
