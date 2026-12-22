@@ -2,7 +2,6 @@
 
 import {
   IconBook,
-  IconBriefcase,
   IconBuilding,
   IconChartBar,
   IconComponents,
@@ -10,7 +9,6 @@ import {
   IconFolder,
   IconHeart,
   IconInfoCircle,
-  IconLayoutGrid,
   IconMail,
   IconPalette,
   IconPencil,
@@ -42,7 +40,6 @@ const findGroup = (id: NavGroupId, label: string): NavGroup =>
 const workGroup = findGroup("work", "work");
 const extrasGroup = findGroup("extras", "extras");
 
-const groupIcons = { extras: IconLayoutGrid, work: IconBriefcase };
 const itemIcons: Partial<Record<SectionId, TablerIcon>> = {
   colophon: IconInfoCircle,
   crafts: IconPalette,
@@ -74,7 +71,7 @@ const NavGroupLinks = ({ activeSection, group }: NavGroupLinksProps) =>
     const Icon = itemIcons[item.id];
     return (
       <NavigationMenuLink
-        className={cn(navLinkClass(item.id === activeSection), "py-1.5")}
+        className={navLinkClass(item.id === activeSection)}
         href={item.href}
         key={item.id}
       >
@@ -88,31 +85,23 @@ const NavGroupMenu = ({
   activeSection,
   group,
   triggerClassName,
-}: NavGroupLinksProps & { triggerClassName?: string }) => {
-  const Icon = groupIcons[group.id];
-  return (
-    <NavigationMenuItem>
-      <NavigationMenuTrigger
-        className={cn(
-          navLinkClass(isNavGroupActive(group.items, activeSection)),
-          "max-xs:px-1",
-          triggerClassName
-        )}
-      >
-        <Icon
-          className="mr-1.5 size-4 max-xs:mr-1 max-xs:size-3.5"
-          aria-hidden="true"
-        />
-        {group.label}
-      </NavigationMenuTrigger>
-      <NavigationMenuContent>
-        <div className="flex flex-col p-1 w-fit">
-          <NavGroupLinks activeSection={activeSection} group={group} />
-        </div>
-      </NavigationMenuContent>
-    </NavigationMenuItem>
-  );
-};
+}: NavGroupLinksProps & { triggerClassName?: string }) => (
+  <NavigationMenuItem>
+    <NavigationMenuTrigger
+      className={cn(
+        navLinkClass(isNavGroupActive(group.items, activeSection)),
+        triggerClassName
+      )}
+    >
+      {group.label}
+    </NavigationMenuTrigger>
+    <NavigationMenuContent>
+      <div className="flex flex-col p-1 w-fit">
+        <NavGroupLinks activeSection={activeSection} group={group} />
+      </div>
+    </NavigationMenuContent>
+  </NavigationMenuItem>
+);
 
 const MainNav = () => {
   const pathname = usePathname();
@@ -128,7 +117,7 @@ const MainNav = () => {
               <NavigationMenuLink
                 className={cn(
                   navLinkClass(homeItem.id === activeSection),
-                  "-ml-2.5 max-xs:pr-1"
+                  "-ml-2.5"
                 )}
                 href={homeItem.href}
               >
@@ -166,13 +155,9 @@ const MainNav = () => {
                     activeSection === "contact" ||
                       isNavGroupActive(extrasGroup.items, activeSection)
                   ),
-                  "max-xs:px-1 sm:hidden"
+                  "sm:hidden"
                 )}
               >
-                <IconLayoutGrid
-                  className="mr-1.5 size-4 max-xs:mr-1 max-xs:size-3.5"
-                  aria-hidden="true"
-                />
                 more
               </NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -186,10 +171,7 @@ const MainNav = () => {
                   />
                   <div className="-mx-1 my-1 h-px bg-border" />
                   <NavigationMenuLink
-                    className={cn(
-                      navLinkClass(activeSection === "contact"),
-                      "py-1.5"
-                    )}
+                    className={navLinkClass(activeSection === "contact")}
                     href={ROUTES.CONTACT}
                   >
                     <IconMail aria-hidden="true" />

@@ -61,19 +61,9 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "work",
     items: [
       {
-        href: ROUTES.USES,
-        id: "uses",
-        label: "uses",
-      },
-      {
         href: ROUTES.PROJECTS,
         id: "projects",
         label: "projects",
-      },
-      {
-        href: ROUTES.CRAFTS,
-        id: "crafts",
-        label: "crafts",
       },
       {
         href: ROUTES.EXPERIENCES,
@@ -86,9 +76,19 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "writing",
       },
       {
+        href: ROUTES.CRAFTS,
+        id: "crafts",
+        label: "crafts",
+      },
+      {
         href: ROUTES.REGISTRY,
         id: "registry",
         label: "registry",
+      },
+      {
+        href: ROUTES.USES,
+        id: "uses",
+        label: "uses",
       },
     ],
     label: "work",
@@ -97,19 +97,9 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "extras",
     items: [
       {
-        href: ROUTES.STATS,
-        id: "stats",
-        label: "stats",
-      },
-      {
-        href: ROUTES.FAVORITES,
-        id: "favorites",
-        label: "favorites",
-      },
-      {
-        href: ROUTES.GUESTBOOK,
-        id: "guestbook",
-        label: "guestbook",
+        href: ROUTES.TESTIMONIALS,
+        id: "testimonials",
+        label: "testimonials",
       },
       {
         href: ROUTES.SPONSORS,
@@ -117,9 +107,19 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "sponsors",
       },
       {
-        href: ROUTES.TESTIMONIALS,
-        id: "testimonials",
-        label: "testimonials",
+        href: ROUTES.GUESTBOOK,
+        id: "guestbook",
+        label: "guestbook",
+      },
+      {
+        href: ROUTES.FAVORITES,
+        id: "favorites",
+        label: "favorites",
+      },
+      {
+        href: ROUTES.STATS,
+        id: "stats",
+        label: "stats",
       },
       {
         href: ROUTES.COLOPHON,
