@@ -69,7 +69,7 @@ const FavoriteItem = ({
           </div>
         )}
         <Title
-          className="font-sans text-base font-normal"
+          className="font-sans font-normal"
           render={
             showHeader ? (
               <h3 data-view-transition={`favorite-${slug}-title`}>{title}</h3>
@@ -102,7 +102,7 @@ const FavoriteItem = ({
         onClick={handleLinkClick}
       >
         <Title
-          className="font-sans text-base font-normal flex-1"
+          className="font-sans font-normal flex-1"
           render={
             showHeader ? (
               <h3 data-view-transition={`favorite-${slug}-title`}>{title}</h3>

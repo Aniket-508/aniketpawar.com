@@ -78,13 +78,13 @@ const RegistryDetail = ({ kind, slug }: RegistryDetailProps) => {
 
         <Section className="delay-200 space-y-4 py-4">
           <div className="space-y-2">
-            <h3 className="text-sm font-medium">Installation</h3>
+            <h3 className="font-medium">Installation</h3>
             <InstallCommand command={installCommand} />
           </div>
 
           {entry.dependencies.length > 0 && (
             <div className="space-y-2">
-              <h3 className="text-sm font-medium">Dependencies</h3>
+              <h3 className="font-medium">Dependencies</h3>
               <div className="flex flex-wrap gap-1">
                 {entry.dependencies.map((dep) => (
                   <Badge key={dep} variant="secondary" className="text-xs">

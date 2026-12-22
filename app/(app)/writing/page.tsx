@@ -56,7 +56,7 @@ const WritingPage = () => {
                   </>
                 )}
               </div>
-              <h2 className="font-sans text-base font-semibold group-hover:text-primary transition-colors">
+              <h2 className="font-sans font-semibold group-hover:text-primary transition-colors">
                 {writing.title}
               </h2>
               <p className="text-muted-foreground text-sm">

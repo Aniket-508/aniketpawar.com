@@ -113,6 +113,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  h2 {
+    @apply text-lg;
+  }
+  h3 {
+    @apply text-base;
+  }
 }
 
 @utility view-container {
@@ -126,10 +132,6 @@
 
 html {
   view-transition-name: none;
-}
-
-.prose h2 {
-  font-size: var(--text-base);
 }
 
 .view-transition-list {

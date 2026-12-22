@@ -64,7 +64,7 @@ const CraftItem = ({
           <MediaPreview src={links.preview} title={title} type="video" />
         </div>
         <Title
-          className="font-sans text-base font-normal flex-1"
+          className="font-sans font-normal flex-1"
           render={
             showHeader ? (
               <h3 data-view-transition={`craft-${slug}-title`}>{titleLink}</h3>
@@ -96,7 +96,7 @@ const CraftItem = ({
         onClick={trackClick}
       >
         <Title
-          className="font-sans text-base font-normal flex-1"
+          className="font-sans font-normal flex-1"
           render={
             showHeader ? (
               <h3 data-view-transition={`craft-${slug}-title`}>{title}</h3>

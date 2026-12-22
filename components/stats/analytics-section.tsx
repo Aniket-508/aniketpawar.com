@@ -26,7 +26,7 @@ const AnalyticsSection = async () => {
       <div className="space-y-1.5">
         <span className="group/analytics flex items-center gap-1">
           <Title
-            className="font-sans text-base font-normal"
+            className="font-sans font-normal"
             render={<h2>Site Traffic</h2>}
           />
           <CopyLink

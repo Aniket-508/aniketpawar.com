@@ -164,7 +164,7 @@ const ProjectItem = ({
       )}
       <div className="flex items-center justify-between gap-4">
         <Title
-          className="font-sans text-base font-normal"
+          className="font-sans font-normal"
           render={
             showHeader ? (
               <h3 data-view-transition={`project-${slug}-title`}>

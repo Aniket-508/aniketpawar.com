@@ -59,7 +59,7 @@ const ExperienceItem = ({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <Title
-            className="font-sans text-base font-normal"
+            className="font-sans font-normal"
             render={showHeader ? <h3>{titleLink}</h3> : <h2>{titleLink}</h2>}
           />
           <div className="flex items-center justify-start gap-1.5 text-sm">
