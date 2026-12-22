@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routeEntry(ROUTES.EXPERIENCES, PRIORITY.INDEX),
     routeEntry(ROUTES.WRITING, PRIORITY.INDEX),
     routeEntry(ROUTES.USES, PRIORITY.INDEX),
+    routeEntry(ROUTES.REGISTRY, PRIORITY.INDEX),
     routeEntry(ROUTES.COMPONENTS, PRIORITY.INDEX),
     routeEntry(ROUTES.BLOCKS, PRIORITY.INDEX),
 

@@ -22,15 +22,12 @@ const findGroup = (id: NavGroupId, label: string): NavGroup =>
   NAV_GROUPS.find((group) => group.id === id) ?? { id, items: [], label };
 
 const workGroup = findGroup("work", "work");
-// const uiGroup = findGroup("ui", "ui");
 const extrasGroup = findGroup("extras", "extras");
 
-const navLinkClass = (id: string, activeSection: SectionId | null) =>
+const navLinkClass = (active: boolean) =>
   cn(
     "text-sm transition-colors",
-    activeSection === id
-      ? "text-foreground"
-      : "text-muted-foreground hover:text-foreground"
+    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
   );
 
 interface NavGroupMenuProps {
@@ -47,10 +44,8 @@ const NavGroupMenu = ({
   <NavigationMenuItem>
     <NavigationMenuTrigger
       className={cn(
-        navLinkClass(group.id, activeSection),
-        triggerClassName,
-        isNavGroupActive(group.items, activeSection) &&
-          "data-open:text-foreground"
+        navLinkClass(isNavGroupActive(group.items, activeSection)),
+        triggerClassName
       )}
     >
       {group.label}
@@ -59,7 +54,7 @@ const NavGroupMenu = ({
       <div className="flex flex-col p-1 w-fit">
         {group.items.map((item) => (
           <NavigationMenuLink
-            className={navLinkClass(item.id, activeSection)}
+            className={navLinkClass(item.id === activeSection)}
             href={item.href}
             key={item.id}
           >
@@ -84,7 +79,7 @@ const MainNav = () => {
             <NavigationMenuItem>
               <NavigationMenuLink
                 className={cn(
-                  navLinkClass(homeItem.id, activeSection),
+                  navLinkClass(homeItem.id === activeSection),
                   "-ml-2.5"
                 )}
                 href={homeItem.href}
@@ -93,11 +88,7 @@ const MainNav = () => {
               </NavigationMenuLink>
             </NavigationMenuItem>
 
-            {/* Work — trigger on sm+, link on mobile */}
             <NavGroupMenu activeSection={activeSection} group={workGroup} />
-
-            {/* UI — registry components and blocks */}
-            {/* <NavGroupMenu activeSection={activeSection} group={uiGroup} /> */}
 
             {/* Extras — trigger on sm+, inside more on mobile/tablet */}
             <NavGroupMenu
@@ -110,7 +101,7 @@ const MainNav = () => {
             <NavigationMenuItem>
               <NavigationMenuLink
                 className={cn(
-                  navLinkClass("contact", activeSection),
+                  navLinkClass(activeSection === "contact"),
                   "hidden sm:inline-flex"
                 )}
                 href={ROUTES.CONTACT}
@@ -121,7 +112,15 @@ const MainNav = () => {
 
             {/* More — visible below sm, contains extras/contact */}
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="text-sm text-muted-foreground transition-colors hover:text-foreground sm:hidden">
+              <NavigationMenuTrigger
+                className={cn(
+                  navLinkClass(
+                    activeSection === "contact" ||
+                      isNavGroupActive(extrasGroup.items, activeSection)
+                  ),
+                  "sm:hidden"
+                )}
+              >
                 more
               </NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -131,7 +130,7 @@ const MainNav = () => {
                   </span>
                   {extrasGroup.items.map((item) => (
                     <NavigationMenuLink
-                      className={navLinkClass(item.id, activeSection)}
+                      className={navLinkClass(item.id === activeSection)}
                       href={item.href}
                       key={item.id}
                     >
@@ -140,7 +139,7 @@ const MainNav = () => {
                   ))}
                   <div className="-mx-1 my-1 h-px bg-border" />
                   <NavigationMenuLink
-                    className={navLinkClass("contact", activeSection)}
+                    className={navLinkClass(activeSection === "contact")}
                     href={ROUTES.CONTACT}
                   >
                     contact

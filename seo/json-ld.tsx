@@ -177,11 +177,14 @@ const testimonialsBreadcrumbs = (
 ];
 
 const registryBreadcrumbs = (
-  kind: RegistryKind,
+  kind?: RegistryKind,
   current?: BreadcrumbItem
 ): BreadcrumbItem[] => [
   HOME_BREADCRUMB,
-  { name: REGISTRY_KINDS[kind].label, path: REGISTRY_KINDS[kind].route },
+  { name: "UI Registry", path: ROUTES.REGISTRY },
+  ...(kind
+    ? [{ name: REGISTRY_KINDS[kind].label, path: REGISTRY_KINDS[kind].route }]
+    : []),
   ...(current ? [current] : []),
 ];
 

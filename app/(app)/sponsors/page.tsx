@@ -28,7 +28,7 @@ const SponsorsPage = async () => {
         <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
       </header>
       <Section className="delay-100 flex flex-col gap-4">
-        {sponsors.length > 0 ? (
+        {sponsors.length > 0 && (
           <div className="flex flex-col gap-3">
             {sponsors.map((sponsor) => (
               <Link
@@ -56,20 +56,17 @@ const SponsorsPage = async () => {
               </Link>
             ))}
           </div>
-        ) : (
-          <p className="text-muted-foreground text-sm">
-            No sponsors yet.{" "}
-            <Link
-              href={LINK.SPONSOR}
-              target="_blank"
-              rel="noopener"
-              className="text-primary underline underline-offset-4"
-            >
-              Become the first
-            </Link>
-            .
-          </p>
         )}
+        <p className="text-sm">
+          <Link
+            href={LINK.SPONSOR}
+            target="_blank"
+            rel="noopener"
+            className="text-primary underline underline-offset-4"
+          >
+            Sponsor my work on GitHub
+          </Link>
+        </p>
       </Section>
     </>
   );

@@ -13,7 +13,8 @@ const Title = ({
     props: mergeProps<"h1">(
       {
         className: cn(
-          "font-heading text-primary text-2xl leading-snug font-semibold",
+          "font-heading text-primary leading-snug font-semibold",
+          !render && "text-2xl",
           className
         ),
       },

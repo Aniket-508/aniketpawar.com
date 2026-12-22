@@ -86,10 +86,7 @@ const ProjectsViewHeader = ({
     )}
   >
     <div className="group/projects flex flex-1 items-center gap-1">
-      <Title
-        className="text-xl font-medium italic"
-        render={<h2>{"projects."}</h2>}
-      />
+      <Title className="font-medium italic" render={<h2>{"projects."}</h2>} />
       <CopyLink
         title={"Projects"}
         className="hidden group-hover/projects:inline-flex"

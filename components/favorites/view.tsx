@@ -53,7 +53,7 @@ const FavoritesView = ({
         >
           <div className="group/favorites flex-1 flex items-center gap-1">
             <Title
-              className="text-xl font-medium italic"
+              className="font-medium italic"
               render={<h2>{"favorites."}</h2>}
             />
             <CopyLink

@@ -5,6 +5,11 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
+        hostname: "avatars.githubusercontent.com",
+        pathname: "/u/**",
+        protocol: "https",
+      },
+      {
         hostname: "ik.imagekit.io",
         protocol: "https",
       },

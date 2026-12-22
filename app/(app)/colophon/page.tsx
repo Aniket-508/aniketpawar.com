@@ -24,9 +24,7 @@ const ColophonPage = () => (
     <Section className="delay-100 flex flex-col gap-6">
       {COLOPHON_ITEMS.map((group) => (
         <div key={group.category} className="flex flex-col gap-2">
-          <h2 className="text-sm font-semibold text-primary">
-            {group.category}
-          </h2>
+          <h2 className="font-semibold text-primary">{group.category}</h2>
           <div className="flex flex-wrap gap-2">
             {group.items.map((item) => (
               <span

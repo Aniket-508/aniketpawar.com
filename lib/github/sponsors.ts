@@ -12,30 +12,13 @@ interface GitHubSponsor {
   websiteUrl: string | null;
 }
 
+type SponsorEntity = Omit<GitHubSponsor, "name"> & { name: string | null };
+
 interface SponsorsResponse {
   data: {
     user: {
-      sponsorsListing: {
-        sponsors: {
-          nodes: (
-            | {
-                __typename: "User";
-                login: string;
-                name: string | null;
-                avatarUrl: string;
-                url: string;
-                websiteUrl: string | null;
-              }
-            | {
-                __typename: "Organization";
-                login: string;
-                name: string | null;
-                avatarUrl: string;
-                url: string;
-                websiteUrl: string | null;
-              }
-          )[];
-        };
+      sponsorshipsAsMaintainer: {
+        nodes: ({ sponsorEntity: SponsorEntity | null } | null)[];
       };
     };
   };
@@ -44,11 +27,10 @@ interface SponsorsResponse {
 const SPONSORS_QUERY = `
   query GetSponsors($login: String!) {
     user(login: $login) {
-      sponsorsListing {
-        sponsors(first: 100) {
-          nodes {
+      sponsorshipsAsMaintainer(first: 100, includePrivate: false) {
+        nodes {
+          sponsorEntity {
             ... on User {
-              __typename
               login
               name
               avatarUrl
@@ -56,7 +38,6 @@ const SPONSORS_QUERY = `
               websiteUrl
             }
             ... on Organization {
-              __typename
               login
               name
               avatarUrl
@@ -69,6 +50,17 @@ const SPONSORS_QUERY = `
     }
   }
 `;
+
+const sponsorWebsite = (website: string | null): string | null => {
+  if (!website) {
+    return null;
+  }
+
+  const url = URL.parse(website) ?? URL.parse(`https://${website}`);
+  return url?.protocol === "https:" || url?.protocol === "http:"
+    ? url.href
+    : null;
+};
 
 const fetchSponsors = async (): Promise<GitHubSponsor[]> => {
   if (!env.GITHUB_TOKEN) {
@@ -93,15 +85,19 @@ const fetchSponsors = async (): Promise<GitHubSponsor[]> => {
     }
 
     const json = (await response.json()) as SponsorsResponse;
-    const nodes = json.data?.user?.sponsorsListing?.sponsors?.nodes ?? [];
-
-    return nodes.map((node) => ({
-      avatarUrl: node.avatarUrl,
-      login: node.login,
-      name: node.name ?? node.login,
-      url: node.url,
-      websiteUrl: node.websiteUrl,
-    }));
+    const nodes = json.data?.user?.sponsorshipsAsMaintainer?.nodes ?? [];
+    const sponsors: GitHubSponsor[] = [];
+    for (const node of nodes) {
+      const sponsor = node?.sponsorEntity;
+      if (sponsor) {
+        sponsors.push({
+          ...sponsor,
+          name: sponsor.name ?? sponsor.login,
+          websiteUrl: sponsorWebsite(sponsor.websiteUrl),
+        });
+      }
+    }
+    return sponsors;
   } catch {
     return [];
   }

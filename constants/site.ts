@@ -80,24 +80,18 @@ export const NAV_GROUPS: NavGroup[] = [
         id: "experiences",
         label: "experience",
       },
+      {
+        href: ROUTES.WRITING,
+        id: "writing",
+        label: "writing",
+      },
+      {
+        href: ROUTES.REGISTRY,
+        id: "registry",
+        label: "registry",
+      },
     ],
     label: "work",
-  },
-  {
-    id: "ui",
-    items: [
-      {
-        href: ROUTES.COMPONENTS,
-        id: "components",
-        label: "components",
-      },
-      {
-        href: ROUTES.BLOCKS,
-        id: "blocks",
-        label: "blocks",
-      },
-    ],
-    label: "ui",
   },
   {
     id: "extras",
@@ -116,6 +110,21 @@ export const NAV_GROUPS: NavGroup[] = [
         href: ROUTES.GUESTBOOK,
         id: "guestbook",
         label: "guestbook",
+      },
+      {
+        href: ROUTES.SPONSORS,
+        id: "sponsors",
+        label: "sponsors",
+      },
+      {
+        href: ROUTES.TESTIMONIALS,
+        id: "testimonials",
+        label: "testimonials",
+      },
+      {
+        href: ROUTES.COLOPHON,
+        id: "colophon",
+        label: "colophon",
       },
     ],
     label: "extras",
