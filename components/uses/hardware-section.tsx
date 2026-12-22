@@ -134,7 +134,7 @@ const HardwareSection = ({ previews }: HardwareSectionProps) => {
       <div className="flex items-center justify-between gap-4">
         <div className="group/hardware flex flex-1 items-center gap-1">
           <Title
-            className="text-xl font-medium italic"
+            className="font-medium italic"
             render={<h2>{"hardware."}</h2>}
           />
           <CopyLink

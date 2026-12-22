@@ -22,10 +22,7 @@ const ContactSection = async ({ className }: { className?: string }) => {
       id="socials"
     >
       <span className="group/social flex items-center gap-1">
-        <Title
-          className="text-xl font-medium italic"
-          render={<h2>{"socials."}</h2>}
-        />
+        <Title className="font-medium italic" render={<h2>{"socials."}</h2>} />
         <CopyLink
           title={"Socials"}
           className="hidden group-hover/social:inline-flex"

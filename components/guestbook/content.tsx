@@ -32,16 +32,12 @@ const GuestbookContent = async () => {
       <Section className="delay-100 space-y-4 py-2">
         {user ? (
           <div className="space-y-4">
-            <h2 className="font-medium text-lg text-balance">
-              Hello, {user.name}!
-            </h2>
+            <h2 className="font-medium text-balance">Hello, {user.name}!</h2>
             <GuestbookActions user={user} />
           </div>
         ) : (
           <div className="space-y-4">
-            <h2 className="font-medium text-lg text-balance">
-              Sign my guestbook
-            </h2>
+            <h2 className="font-medium text-balance">Sign my guestbook</h2>
             <GuestbookActions user={null} />
           </div>
         )}

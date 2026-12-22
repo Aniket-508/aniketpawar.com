@@ -1,5 +1,21 @@
 "use client";
 
+import {
+  IconBook,
+  IconBuilding,
+  IconChartBar,
+  IconComponents,
+  IconDevices,
+  IconFolder,
+  IconHeart,
+  IconInfoCircle,
+  IconMail,
+  IconPalette,
+  IconPencil,
+  IconQuote,
+  IconStar,
+} from "@tabler/icons-react";
+import type { TablerIcon } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 
 import {
@@ -22,50 +38,66 @@ const findGroup = (id: NavGroupId, label: string): NavGroup =>
   NAV_GROUPS.find((group) => group.id === id) ?? { id, items: [], label };
 
 const workGroup = findGroup("work", "work");
-// const uiGroup = findGroup("ui", "ui");
 const extrasGroup = findGroup("extras", "extras");
 
-const navLinkClass = (id: string, activeSection: SectionId | null) =>
+const itemIcons: Partial<Record<SectionId, TablerIcon>> = {
+  colophon: IconInfoCircle,
+  crafts: IconPalette,
+  experiences: IconBuilding,
+  favorites: IconStar,
+  guestbook: IconBook,
+  projects: IconFolder,
+  registry: IconComponents,
+  sponsors: IconHeart,
+  stats: IconChartBar,
+  testimonials: IconQuote,
+  uses: IconDevices,
+  writing: IconPencil,
+};
+
+const navLinkClass = (active: boolean) =>
   cn(
     "text-sm transition-colors",
-    activeSection === id
-      ? "text-foreground"
-      : "text-muted-foreground hover:text-foreground"
+    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
   );
 
-interface NavGroupMenuProps {
+interface NavGroupLinksProps {
   group: NavGroup;
   activeSection: SectionId | null;
-  triggerClassName?: string;
 }
+
+const NavGroupLinks = ({ activeSection, group }: NavGroupLinksProps) =>
+  group.items.map((item) => {
+    const Icon = itemIcons[item.id];
+    return (
+      <NavigationMenuLink
+        className={navLinkClass(item.id === activeSection)}
+        href={item.href}
+        key={item.id}
+      >
+        {Icon && <Icon aria-hidden="true" />}
+        {item.label}
+      </NavigationMenuLink>
+    );
+  });
 
 const NavGroupMenu = ({
   activeSection,
   group,
   triggerClassName,
-}: NavGroupMenuProps) => (
+}: NavGroupLinksProps & { triggerClassName?: string }) => (
   <NavigationMenuItem>
     <NavigationMenuTrigger
       className={cn(
-        navLinkClass(group.id, activeSection),
-        triggerClassName,
-        isNavGroupActive(group.items, activeSection) &&
-          "data-open:text-foreground"
+        navLinkClass(isNavGroupActive(group.items, activeSection)),
+        triggerClassName
       )}
     >
       {group.label}
     </NavigationMenuTrigger>
     <NavigationMenuContent>
       <div className="flex flex-col p-1 w-fit">
-        {group.items.map((item) => (
-          <NavigationMenuLink
-            className={navLinkClass(item.id, activeSection)}
-            href={item.href}
-            key={item.id}
-          >
-            {item.label}
-          </NavigationMenuLink>
-        ))}
+        <NavGroupLinks activeSection={activeSection} group={group} />
       </div>
     </NavigationMenuContent>
   </NavigationMenuItem>
@@ -84,7 +116,7 @@ const MainNav = () => {
             <NavigationMenuItem>
               <NavigationMenuLink
                 className={cn(
-                  navLinkClass(homeItem.id, activeSection),
+                  navLinkClass(homeItem.id === activeSection),
                   "-ml-2.5"
                 )}
                 href={homeItem.href}
@@ -93,11 +125,7 @@ const MainNav = () => {
               </NavigationMenuLink>
             </NavigationMenuItem>
 
-            {/* Work — trigger on sm+, link on mobile */}
             <NavGroupMenu activeSection={activeSection} group={workGroup} />
-
-            {/* UI — registry components and blocks */}
-            {/* <NavGroupMenu activeSection={activeSection} group={uiGroup} /> */}
 
             {/* Extras — trigger on sm+, inside more on mobile/tablet */}
             <NavGroupMenu
@@ -110,7 +138,7 @@ const MainNav = () => {
             <NavigationMenuItem>
               <NavigationMenuLink
                 className={cn(
-                  navLinkClass("contact", activeSection),
+                  navLinkClass(activeSection === "contact"),
                   "hidden sm:inline-flex"
                 )}
                 href={ROUTES.CONTACT}
@@ -121,7 +149,15 @@ const MainNav = () => {
 
             {/* More — visible below sm, contains extras/contact */}
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="text-sm text-muted-foreground transition-colors hover:text-foreground sm:hidden">
+              <NavigationMenuTrigger
+                className={cn(
+                  navLinkClass(
+                    activeSection === "contact" ||
+                      isNavGroupActive(extrasGroup.items, activeSection)
+                  ),
+                  "sm:hidden"
+                )}
+              >
                 more
               </NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -129,20 +165,16 @@ const MainNav = () => {
                   <span className="px-1.5 py-1 text-xs font-medium text-muted-foreground">
                     {extrasGroup.label}
                   </span>
-                  {extrasGroup.items.map((item) => (
-                    <NavigationMenuLink
-                      className={navLinkClass(item.id, activeSection)}
-                      href={item.href}
-                      key={item.id}
-                    >
-                      {item.label}
-                    </NavigationMenuLink>
-                  ))}
+                  <NavGroupLinks
+                    activeSection={activeSection}
+                    group={extrasGroup}
+                  />
                   <div className="-mx-1 my-1 h-px bg-border" />
                   <NavigationMenuLink
-                    className={navLinkClass("contact", activeSection)}
+                    className={navLinkClass(activeSection === "contact")}
                     href={ROUTES.CONTACT}
                   >
+                    <IconMail aria-hidden="true" />
                     contact
                   </NavigationMenuLink>
                 </div>

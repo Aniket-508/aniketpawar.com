@@ -31,7 +31,7 @@ const AboutPage = () => (
     <header className="animate-slide-in space-y-2 px-4 pt-6 pb-2">
       <Title className="text-xl font-medium italic">{"about."}</Title>
     </header>
-    <Section className="delay-100 prose text-muted-foreground prose-p:my-2 dark:prose-invert max-w-full px-4 text-sm leading-6 font-normal">
+    <Section className="delay-100 prose text-muted-foreground prose-h2:text-lg prose-p:my-2 dark:prose-invert max-w-full px-4 text-sm leading-6 font-normal">
       <p>
         I&apos;m Aniket Pawar, a frontend engineer based in Mumbai, India. I
         care deeply about visual craft and obsess over building products that

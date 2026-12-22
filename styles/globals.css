@@ -113,6 +113,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  h2 {
+    @apply text-lg;
+  }
+  h3 {
+    @apply text-base;
+  }
 }
 
 @utility view-container {

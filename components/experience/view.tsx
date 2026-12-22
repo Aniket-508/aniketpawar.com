@@ -30,7 +30,7 @@ const ExperiencesView = ({
         )}
       >
         <Title
-          className="text-xl font-medium italic"
+          className="font-medium italic"
           render={<h2>{"experience."}</h2>}
         />
         <CopyLink

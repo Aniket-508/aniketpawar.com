@@ -40,7 +40,7 @@ const CraftsView = ({
         >
           <div className="group/projects flex-1 flex items-center gap-1">
             <Title
-              className="text-xl font-medium italic"
+              className="font-medium italic"
               render={<h2>{"crafts."}</h2>}
             />
             <CopyLink

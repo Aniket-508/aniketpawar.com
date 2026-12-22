@@ -196,7 +196,7 @@ export const Line = ({
   );
 
   const isHovering = tooltipData !== null || selection?.active === true;
-  const showClipPath = animate && data.length > 1;
+  const showClipPath = animate && !isLoaded && data.length > 1;
 
   return (
     <>

@@ -14,6 +14,7 @@ export const ROUTES = {
   LLMS_FULL: "/llms-full.txt",
   LLMS_MDX: "/llms.mdx",
   PROJECTS: "/projects",
+  REGISTRY: "/ui",
   RESUME: "/resume.pdf",
   SPONSORS: "/sponsors",
   STATS: "/stats",

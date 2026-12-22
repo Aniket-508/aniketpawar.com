@@ -115,7 +115,7 @@ const SignDialog = ({ user }: SignDialogProps) => {
       >
         <form className="flex flex-col" onSubmit={handleSubmit}>
           <div className="space-y-1 border-border border-b px-4 py-3">
-            <h2 className="font-medium text-base">Sign my guestbook</h2>
+            <h2 className="font-medium">Sign my guestbook</h2>
             <p className="text-muted-foreground text-sm">
               Signed in as {user.name ?? user.username}
             </p>

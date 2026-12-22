@@ -17,7 +17,7 @@ const PerformanceSection = () => {
     <Section className={cn("delay-200 flex flex-col gap-4")} id="performance">
       <div className="group/performance flex items-center gap-1">
         <Title
-          className="text-xl font-medium italic"
+          className="font-medium italic"
           render={<h2>{"performance."}</h2>}
         />
         <CopyLink

@@ -712,6 +712,7 @@ const ALL_PATHS: string[] = [
   ROUTES.EXPERIENCES,
   ROUTES.WRITING,
   ROUTES.CRAFTS,
+  ROUTES.REGISTRY,
   ROUTES.COMPONENTS,
   ROUTES.BLOCKS,
   ROUTES.USES,
@@ -780,6 +781,7 @@ export const agentsideConfig: AgentsideConfig = {
       ROUTES.EXPERIENCES,
       ROUTES.WRITING,
       ROUTES.CRAFTS,
+      ROUTES.REGISTRY,
       ROUTES.COMPONENTS,
       ROUTES.BLOCKS,
       ROUTES.USES,
@@ -818,6 +820,13 @@ export const agentsideConfig: AgentsideConfig = {
     [ROUTES.WRITING]: () => renderWritingMarkdown(),
     [`${ROUTES.WRITING}/[slug]`]: ({ params }) =>
       renderWritingDetailMarkdown(params.slug),
+    [ROUTES.REGISTRY]: () =>
+      [
+        "# UI Registry",
+        "",
+        `- [Components](${ROUTES.COMPONENTS}.md)`,
+        `- [Blocks](${ROUTES.BLOCKS}.md)`,
+      ].join("\n"),
     [ROUTES.COMPONENTS]: () => renderRegistryIndexMarkdown("component"),
     [`${ROUTES.COMPONENTS}/[slug]`]: ({ params }) =>
       renderRegistryDetailMarkdown("component", params.slug),

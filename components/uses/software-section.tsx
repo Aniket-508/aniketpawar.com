@@ -35,7 +35,7 @@ const SoftwareSection = () => {
       <div className="flex items-center justify-between gap-4">
         <div className="group/stack flex flex-1 items-center gap-1">
           <Title
-            className="text-xl font-medium italic"
+            className="font-medium italic"
             render={<h2>{"software."}</h2>}
           />
           <CopyLink

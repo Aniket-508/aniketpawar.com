@@ -52,7 +52,7 @@ const SignatureDialog = ({ onClose, signature }: SignatureDialogProps) => {
       ref={dialogRef}
     >
       <div className="space-y-4 px-4 py-4">
-        <h2 className="font-medium text-base">{displayName}</h2>
+        <h2 className="font-medium">{displayName}</h2>
 
         <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-accent">
           {/* eslint-disable-next-line @next/next/no-img-element */}

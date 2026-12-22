@@ -61,14 +61,19 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "work",
     items: [
       {
-        href: ROUTES.USES,
-        id: "uses",
-        label: "uses",
-      },
-      {
         href: ROUTES.PROJECTS,
         id: "projects",
         label: "projects",
+      },
+      {
+        href: ROUTES.EXPERIENCES,
+        id: "experiences",
+        label: "experience",
+      },
+      {
+        href: ROUTES.WRITING,
+        id: "writing",
+        label: "writing",
       },
       {
         href: ROUTES.CRAFTS,
@@ -76,36 +81,35 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "crafts",
       },
       {
-        href: ROUTES.EXPERIENCES,
-        id: "experiences",
-        label: "experience",
+        href: ROUTES.REGISTRY,
+        id: "registry",
+        label: "registry",
+      },
+      {
+        href: ROUTES.USES,
+        id: "uses",
+        label: "uses",
       },
     ],
     label: "work",
   },
   {
-    id: "ui",
-    items: [
-      {
-        href: ROUTES.COMPONENTS,
-        id: "components",
-        label: "components",
-      },
-      {
-        href: ROUTES.BLOCKS,
-        id: "blocks",
-        label: "blocks",
-      },
-    ],
-    label: "ui",
-  },
-  {
     id: "extras",
     items: [
       {
-        href: ROUTES.STATS,
-        id: "stats",
-        label: "stats",
+        href: ROUTES.TESTIMONIALS,
+        id: "testimonials",
+        label: "testimonials",
+      },
+      {
+        href: ROUTES.SPONSORS,
+        id: "sponsors",
+        label: "sponsors",
+      },
+      {
+        href: ROUTES.GUESTBOOK,
+        id: "guestbook",
+        label: "guestbook",
       },
       {
         href: ROUTES.FAVORITES,
@@ -113,9 +117,14 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "favorites",
       },
       {
-        href: ROUTES.GUESTBOOK,
-        id: "guestbook",
-        label: "guestbook",
+        href: ROUTES.STATS,
+        id: "stats",
+        label: "stats",
+      },
+      {
+        href: ROUTES.COLOPHON,
+        id: "colophon",
+        label: "colophon",
       },
     ],
     label: "extras",
