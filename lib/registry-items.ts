@@ -88,4 +88,4 @@ export const registryInstallCommand = (slug: string): string =>
   `npx shadcn@latest add "https://aniketpawar.com/r/${slug}.json"`;
 
 export const registryPromptText = (slug: string): string =>
-  `Add the @aniketui/${slug} component to my project.`;
+  `Install this registry item in my project by running \`${registryInstallCommand(slug)}\`.`;
