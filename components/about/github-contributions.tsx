@@ -70,9 +70,9 @@ export const GitHubContributions = ({
 
       <ContributionGraphFooter>
         <ContributionGraphTotalCount>
-          {({ totalCount, year }) => (
+          {({ totalCount }) => (
             <div className="text-muted-foreground">
-              {totalCount.toLocaleString("en")} contributions in {year}
+              {totalCount.toLocaleString("en")} contributions in the last year
             </div>
           )}
         </ContributionGraphTotalCount>

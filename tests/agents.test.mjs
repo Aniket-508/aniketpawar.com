@@ -84,7 +84,7 @@ test("homepage content and sequential headings are readable before hydration", a
     assert.ok(Number(level) <= previous + 1);
     previous = Number(level);
   }
-  assert.match(text, /contributions in \d{4}/u);
+  assert.match(text, /[\d,]+ contributions in the last year/u);
   assert.doesNotMatch(main, /<rect\b[^>]*data-level/u);
   assert.match(main, /data-intro-pending=""[^>]*scripting:none\)\]:hidden/u);
   assert.match(main, /scripting:none\)\]:flex/u);
