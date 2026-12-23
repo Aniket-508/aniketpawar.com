@@ -30,13 +30,15 @@ const readPage = async (path) => {
 };
 
 test("missing pages return a negotiated Markdown 404 with recovery instructions", async () => {
-  for (const path of [
-    "/__ora-404-probe-fpf6mrdt",
-    "/projects/missing-project",
-    "/missing.md",
+  for (const [path, accept] of [
+    ["/__ora-404-probe-fpf6mrdt", markdown],
+    ["/projects/missing-project", markdown],
+    ["/missing.md", markdown],
+    ["/missing-mixed", "text/html, text/markdown"],
+    ["/projects/missing-mixed", "text/markdown, */*"],
   ]) {
     const response = await fetch(new URL(path, origin), {
-      headers: { accept: markdown },
+      headers: { accept },
     });
     assert.equal(response.status, 404, path);
     assert.match(response.headers.get("content-type"), /^text\/markdown\b/u);

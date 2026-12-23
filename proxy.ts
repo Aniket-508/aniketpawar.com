@@ -2,14 +2,17 @@ import { negotiateFormat } from "@usenotra/agentside";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { hasPage, twins } from "@/lib/agentside";
+import { agentsideConfig, hasPage, twins } from "@/lib/agentside";
 
 export const proxy = (request: NextRequest) => {
   const { pathname } = request.nextUrl;
   // Agentside falls back to HTML when it cannot render a page URL.
   // Capture the preference before that fallback changes the Accept header.
   const wantsMarkdown =
-    negotiateFormat(request.headers.get("accept")) === "markdown";
+    negotiateFormat(
+      request.headers.get("accept"),
+      agentsideConfig.accept ?? "contains"
+    ) === "markdown";
 
   return twins.handle(request, () => {
     if (
