@@ -1,14 +1,13 @@
 "use client";
 
 import { format } from "date-fns";
-import { use } from "react";
 
-import { Spinner } from "@/components/ui/spinner";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
 
 import {
@@ -22,13 +21,13 @@ import {
 import type { Activity } from "./contribution-graph";
 
 export const GitHubContributions = ({
-  contributions,
+  contributions: data,
   className,
 }: {
-  contributions: Promise<Activity[]>;
+  contributions: Activity[];
   className?: string;
 }) => {
-  const data = use(contributions);
+  const mounted = useMounted();
 
   return (
     <ContributionGraph
@@ -38,29 +37,36 @@ export const GitHubContributions = ({
       blockMargin={3}
       blockRadius={2}
     >
-      <ContributionGraphCalendar
-        className="no-scrollbar"
-        title="GitHub Contributions"
-      >
-        {({ activity, dayIndex, weekIndex }) => (
-          <Tooltip>
-            <TooltipTrigger render={<g />}>
-              <ContributionGraphBlock
-                activity={activity}
-                dayIndex={dayIndex}
-                weekIndex={weekIndex}
-              />
-            </TooltipTrigger>
-            <TooltipContent className="font-sans">
-              <p>
-                {activity.count} contribution
-                {activity.count > 1 ? "s" : null} on{" "}
-                {format(new Date(activity.date), "dd.MM.yyyy")}
-              </p>
-            </TooltipContent>
-          </Tooltip>
-        )}
-      </ContributionGraphCalendar>
+      {mounted ? (
+        <ContributionGraphCalendar
+          className="no-scrollbar"
+          title="GitHub Contributions"
+        >
+          {({ activity, dayIndex, weekIndex }) => (
+            <Tooltip>
+              <TooltipTrigger render={<g />}>
+                <ContributionGraphBlock
+                  activity={activity}
+                  dayIndex={dayIndex}
+                  weekIndex={weekIndex}
+                />
+              </TooltipTrigger>
+              <TooltipContent className="font-sans">
+                <p>
+                  {activity.count} contribution
+                  {activity.count > 1 ? "s" : null} on{" "}
+                  {format(new Date(activity.date), "dd.MM.yyyy")}
+                </p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </ContributionGraphCalendar>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="h-[117px] [@media(scripting:none)]:hidden"
+        />
+      )}
 
       <ContributionGraphFooter>
         <ContributionGraphTotalCount>
@@ -71,14 +77,8 @@ export const GitHubContributions = ({
           )}
         </ContributionGraphTotalCount>
 
-        <ContributionGraphLegend />
+        {mounted && <ContributionGraphLegend />}
       </ContributionGraphFooter>
     </ContributionGraph>
   );
 };
-
-export const GitHubContributionsFallback = () => (
-  <div className="flex h-40.5 w-full items-center justify-center">
-    <Spinner className="text-muted-foreground" />
-  </div>
-);

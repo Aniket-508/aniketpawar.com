@@ -20,6 +20,7 @@
     "build": "pnpm registry:build && next build",
     "registry:build": "npx tsx scripts/build-registry.ts && shadcn build",
     "start": "next start",
+    "test:agents": "node --test tests/agents.test.mjs",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "prepare": "lefthook install",

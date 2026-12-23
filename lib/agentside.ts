@@ -6,6 +6,13 @@ import { agentside } from "@usenotra/agentside";
 import type { AgentsideConfig } from "@usenotra/agentside";
 
 import { COLOPHON_ITEMS } from "@/constants/colophon";
+import {
+  CONTACT_DETAILS,
+  CONTACT_INTRO,
+  PRIVACY_CONTACT,
+  PRIVACY_INTRO,
+  PRIVACY_SECTIONS,
+} from "@/constants/contact-content";
 import { CONTACTS } from "@/constants/contacts";
 import { EXPERIENCES } from "@/constants/experiences";
 import { FAVORITES } from "@/constants/favorites";
@@ -476,7 +483,10 @@ const renderContactMarkdown = (): string => {
   const lines: string[] = [
     "# contact.",
     "",
-    "Ways to reach me or connect online.",
+    CONTACT_INTRO,
+    "",
+    ...CONTACT_DETAILS.flatMap((paragraph) => [paragraph, ""]),
+    `[Privacy policy](${ROUTES.PRIVACY}.md)`,
     "",
     `- Email: mailto:${LINK.EMAIL}`,
     `- Book a call: ${LINK.CALENDLY}`,
@@ -495,6 +505,16 @@ const renderContactMarkdown = (): string => {
 
   return lines.join("\n");
 };
+
+const renderPrivacyMarkdown = (): string =>
+  [
+    "# privacy.",
+    PRIVACY_INTRO,
+    ...PRIVACY_SECTIONS.flatMap(({ title, body }) => [`## ${title}`, body]),
+    "## Privacy requests",
+    PRIVACY_CONTACT,
+    `[${LINK.EMAIL}](mailto:${LINK.EMAIL})`,
+  ].join("\n\n");
 
 const renderFavoritesMarkdown = (): string => {
   const lines: string[] = [
@@ -717,6 +737,7 @@ const ALL_PATHS: string[] = [
   ROUTES.BLOCKS,
   ROUTES.USES,
   ROUTES.CONTACT,
+  ROUTES.PRIVACY,
   ROUTES.FAVORITES,
   ROUTES.GUESTBOOK,
   ROUTES.WALL,
@@ -741,6 +762,8 @@ const ALL_PATHS: string[] = [
   ),
   ...getRegistryEntrySlugs("block").map((slug) => `${ROUTES.BLOCKS}/${slug}`),
 ];
+
+export const hasPage = (pathname: string) => ALL_PATHS.includes(pathname);
 
 export const agentsideConfig: AgentsideConfig = {
   llms: {
@@ -773,6 +796,32 @@ export const agentsideConfig: AgentsideConfig = {
           url: LINK.CALENDLY,
         },
       ],
+      "When to use this site": [
+        {
+          description:
+            "Compare Aniket's roles, dates and React or TypeScript work with a job brief. GET the linked role pages for details.",
+          title: "Assess frontend experience",
+          url: `${SITE.URL}${ROUTES.EXPERIENCES}.md`,
+        },
+        {
+          description:
+            "Follow a project link to verify its purpose, source repository and demo. Request the page URL with Accept: text/markdown or GET its .md URL directly.",
+          title: "Find a project",
+          url: `${SITE.URL}${ROUTES.PROJECTS}.md`,
+        },
+        {
+          description:
+            "Follow the component or block list to an item's install command. GET /r/registry.json to inspect dependencies and files.",
+          title: "Choose a shadcn/ui component or block",
+          url: `${SITE.URL}${ROUTES.REGISTRY}.md`,
+        },
+        {
+          description:
+            "Use the published email or scheduling link when a user asks how to discuss a project or role.",
+          title: "Contact Aniket",
+          url: `${SITE.URL}${ROUTES.CONTACT}.md`,
+        },
+      ],
     },
     order: [
       ROUTES.HOME,
@@ -786,6 +835,7 @@ export const agentsideConfig: AgentsideConfig = {
       ROUTES.BLOCKS,
       ROUTES.USES,
       ROUTES.CONTACT,
+      ROUTES.PRIVACY,
       ROUTES.FAVORITES,
       ROUTES.GUESTBOOK,
       ROUTES.WALL,
@@ -805,6 +855,11 @@ export const agentsideConfig: AgentsideConfig = {
     },
     title: SITE.NAME,
   },
+  notFound: `# 404 — Page not found
+
+The requested page could not be found on Aniket Pawar's site.
+Browse [llms.txt](${SITE.URL}${ROUTES.LLMS}) for available pages.
+`,
   routes: {
     [ROUTES.HOME]: () => renderHomeMarkdown(),
     [ROUTES.ABOUT]: () => renderAboutMarkdown(),
@@ -835,6 +890,7 @@ export const agentsideConfig: AgentsideConfig = {
       renderRegistryDetailMarkdown("block", params.slug),
     [ROUTES.USES]: () => renderUsesMarkdown(),
     [ROUTES.CONTACT]: () => renderContactMarkdown(),
+    [ROUTES.PRIVACY]: () => renderPrivacyMarkdown(),
     [ROUTES.FAVORITES]: () => renderFavoritesMarkdown(),
     [ROUTES.GUESTBOOK]: () => renderGuestbookMarkdown(),
     [ROUTES.WALL]: () => renderWallMarkdown(),
