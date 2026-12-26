@@ -52,7 +52,7 @@ export const GET = () =>
         })),
       ],
       host: { displayName: SITE.NAME },
-      specVersion: "1.0",
+      specVersion: "0.9",
     },
     MEDIA_TYPES.AI_CATALOG
   );
