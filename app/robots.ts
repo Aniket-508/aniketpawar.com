@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       other: {
         Agentmap: absoluteUrl(ROUTES.AI_CATALOG),
-        "Content-Signal": "search=yes, ai-input=yes, ai-train=no",
+        "Content-Signal": "search=yes, ai-input=yes, ai-train=yes",
       },
       userAgent: "*",
     },
