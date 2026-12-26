@@ -19,6 +19,18 @@ export const metadata = createMetadata({
   title: "Contact",
 });
 
+// WebMCP form attributes, which React's types do not include yet.
+const CONTACT_TOOL = {
+  email: { toolparamdescription: "Sender's email address, used for the reply" },
+  form: {
+    tooldescription:
+      "Draft a message to Aniket about a role, a project or an open-source issue. The user reviews and sends it.",
+    toolname: "contact_aniket",
+  },
+  message: { toolparamdescription: "Message to Aniket" },
+  name: { toolparamdescription: "Sender's full name" },
+};
+
 const ContactPage = () => (
   <>
     <BreadcrumbJsonLd items={contactBreadcrumbs()} />
@@ -31,14 +43,22 @@ const ContactPage = () => (
         action={`https://formsubmit.co/${LINK.EMAIL}`}
         method="POST"
         className="flex flex-col gap-4"
+        {...CONTACT_TOOL.form}
       >
         <div className="flex flex-col gap-4 md:flex-row">
-          <Input type="text" name="name" placeholder="John Doe" required />
+          <Input
+            type="text"
+            name="name"
+            placeholder="John Doe"
+            required
+            {...CONTACT_TOOL.name}
+          />
           <Input
             type="email"
             name="email"
             placeholder="john@doe.com"
             required
+            {...CONTACT_TOOL.email}
           />
         </div>
         <Textarea
@@ -46,6 +66,7 @@ const ContactPage = () => (
           placeholder="Enter your message"
           required
           rows={6}
+          {...CONTACT_TOOL.message}
         />
         <div className="flex items-center justify-between">
           <Button type="submit">Send message</Button>

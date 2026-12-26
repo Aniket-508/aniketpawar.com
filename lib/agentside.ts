@@ -783,7 +783,25 @@ export const agentsideConfig: AgentsideConfig = {
         {
           description: "shadcn/ui registry index JSON",
           title: "Registry JSON",
-          url: "/r/registry.json",
+          url: ROUTES.REGISTRY_JSON,
+        },
+        {
+          description:
+            "Read-only MCP server with search_site and read_page (Streamable HTTP)",
+          title: "MCP server",
+          url: `${SITE.URL}${ROUTES.MCP}`,
+        },
+        {
+          description:
+            "OpenAPI description of the search and registry endpoints",
+          title: "OpenAPI",
+          url: ROUTES.OPENAPI,
+        },
+        {
+          description:
+            "Step-by-step skills for installing UI and researching Aniket's work",
+          title: "Agent skills",
+          url: ROUTES.AGENT_SKILLS,
         },
         {
           description: "Open-source repositories and activity",

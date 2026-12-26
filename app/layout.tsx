@@ -8,6 +8,8 @@ import { Toaster } from "sonner";
 import { Analytics } from "@/components/analytics";
 import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { WebMcp } from "@/components/web-mcp";
+import { ROUTES } from "@/constants/routes";
 import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
 import { GridModeProvider } from "@/providers/grid-mode-provider";
@@ -52,6 +54,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <JsonLdScripts />
+        <link rel="ai-catalog" href={ROUTES.AI_CATALOG} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -71,6 +74,7 @@ export default function RootLayout({
         <ThemeProvider>
           <QueryProvider>
             <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
+            <WebMcp />
             <TooltipProvider>
               <SoundEffects>
                 <HapticsProvider>

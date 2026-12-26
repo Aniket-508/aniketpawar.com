@@ -2,9 +2,16 @@ import { negotiateFormat } from "@usenotra/agentside";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+import { ROUTES } from "@/constants/routes";
 import { agentsideConfig, hasPage, twins } from "@/lib/agentside";
 
-export const proxy = (request: NextRequest) => {
+const HOME_LINKS = [
+  `<${ROUTES.AI_CATALOG}>; rel="ai-catalog"`,
+  `<${ROUTES.API_CATALOG}>; rel="api-catalog"`,
+  `<${ROUTES.OPENAPI}>; rel="service-desc"`,
+].join(", ");
+
+export const proxy = async (request: NextRequest) => {
   const { pathname } = request.nextUrl;
   // Agentside falls back to HTML when it cannot render a page URL.
   // Capture the preference before that fallback changes the Accept header.
@@ -14,7 +21,7 @@ export const proxy = (request: NextRequest) => {
       agentsideConfig.accept ?? "contains"
     ) === "markdown";
 
-  return twins.handle(request, () => {
+  const response = await twins.handle(request, () => {
     if (
       wantsMarkdown &&
       (request.method === "GET" || request.method === "HEAD") &&
@@ -24,10 +31,15 @@ export const proxy = (request: NextRequest) => {
     }
     return Promise.resolve(NextResponse.next());
   });
+
+  if (pathname === ROUTES.HOME) {
+    response.headers.append("Link", HOME_LINKS);
+  }
+  return response;
 };
 
 export const config = {
   matcher: [
-    "/((?!_next/|api/|r/|fonts/|og$|vcard$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|favicon|apple-touch-icon|android-chrome|profile\\.jpg$|resume\\.pdf$).*)",
+    "/((?!_next/|api/|r/|\\.well-known/|mcp$|mcp/|openapi\\.json$|fonts/|og$|vcard$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|favicon|apple-touch-icon|android-chrome|profile\\.jpg$|resume\\.pdf$).*)",
   ],
 };
