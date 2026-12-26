@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 import { SEARCH_LIMIT } from "@/constants/agent-discovery";
 import { ROUTES } from "@/constants/routes";
+import { toPagePath } from "@/lib/page-path";
 
 interface AgentTool {
   description: string;
@@ -26,7 +27,7 @@ interface ToolRegistry {
 const PATH_SCHEMA = {
   properties: {
     path: {
-      description: "Site path that starts with /, such as /projects",
+      description: "Site path such as /projects, or a URL from search_site",
       type: "string",
     },
   },
@@ -35,11 +36,11 @@ const PATH_SCHEMA = {
 };
 
 const toPathname = (path: unknown) => {
-  const url = new URL(String(path), window.location.origin);
-  if (url.origin !== window.location.origin) {
+  const pathname = toPagePath(String(path), window.location.origin);
+  if (pathname === null) {
     throw new Error("Pass a path on this site.");
   }
-  return url.pathname.replace(/\.md$/u, "");
+  return pathname;
 };
 
 const fetchOk = async (url: string) => {

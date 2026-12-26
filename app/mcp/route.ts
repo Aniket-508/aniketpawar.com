@@ -6,6 +6,7 @@ import { MCP_SERVER, SEARCH_LIMIT } from "@/constants/agent-discovery";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
 import { hasPage, twins } from "@/lib/agentside";
+import { toPagePath } from "@/lib/page-path";
 import { searchSite } from "@/lib/site-search";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -19,9 +20,8 @@ const CORS_HEADERS = {
 const READ_ONLY = { openWorldHint: false, readOnlyHint: true } as const;
 
 const readPage = async (path: string): Promise<string | null> => {
-  const pathname = path.replace(/\.md$/u, "").replace(/\/+$/u, "") || "/";
-  const page = pathname === "/index" ? ROUTES.HOME : pathname;
-  if (!hasPage(page)) {
+  const page = toPagePath(path);
+  if (page === null || !hasPage(page)) {
     return null;
   }
 
@@ -85,9 +85,9 @@ const createServer = () => {
     "read_page",
     {
       annotations: READ_ONLY,
-      description: `Read a page on ${SITE.URL} as Markdown. Use a path from search_site, such as /experiences or /projects.`,
+      description: `Read a page on ${SITE.URL} as Markdown. Pass a URL from search_site or a path such as /experiences.`,
       inputSchema: {
-        path: z.string().startsWith("/").max(SEARCH_LIMIT.QUERY_LENGTH),
+        path: z.string().min(1).max(SEARCH_LIMIT.QUERY_LENGTH),
       },
       title: "Read a page",
     },
