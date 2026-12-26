@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { IntroProfile } from "@/components/about/intro-profile";
@@ -19,7 +19,14 @@ const IntroSection = ({ children }: IntroSectionProps) => {
     hasHomeIntroStarted ? "skip" : "pending"
   );
 
+  const isPlayingRef = useRef(false);
+
   useLayoutEffect(() => {
+    // Strict Mode runs this twice; keep the intro this instance started.
+    if (isPlayingRef.current) {
+      return;
+    }
+
     try {
       hasHomeIntroStarted ||=
         window.sessionStorage.getItem(HOME_INTRO_SESSION_KEY) === "true";
@@ -33,6 +40,7 @@ const IntroSection = ({ children }: IntroSectionProps) => {
     }
 
     hasHomeIntroStarted = true;
+    isPlayingRef.current = true;
 
     try {
       window.sessionStorage.setItem(HOME_INTRO_SESSION_KEY, "true");

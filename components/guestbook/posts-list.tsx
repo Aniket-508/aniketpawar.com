@@ -15,7 +15,12 @@ interface PostsListProps {
 
 const PostsList = ({ initialPosts }: PostsListProps) => {
   const guestbookPosts = useGuestbookPosts(initialPosts ?? undefined);
-  const { fetchNextPage, hasNextPage, isFetchingNextPage } = guestbookPosts;
+  const {
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = guestbookPosts;
 
   const { ref, inView } = useInView({
     rootMargin: "1000px",
@@ -23,12 +28,18 @@ const PostsList = ({ initialPosts }: PostsListProps) => {
   });
 
   useEffect(() => {
-    if (!inView || !hasNextPage || isFetchingNextPage) {
+    if (!inView || !hasNextPage || isFetchingNextPage || isFetchNextPageError) {
       return;
     }
 
     fetchNextPage();
-  }, [fetchNextPage, hasNextPage, inView, isFetchingNextPage]);
+  }, [
+    fetchNextPage,
+    hasNextPage,
+    inView,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  ]);
 
   if (guestbookPosts.status === "pending") {
     return (
@@ -38,7 +49,7 @@ const PostsList = ({ initialPosts }: PostsListProps) => {
     );
   }
 
-  if (guestbookPosts.status === "error") {
+  if (guestbookPosts.isLoadingError) {
     return (
       <div className="py-8 text-center text-muted-foreground text-sm">
         Failed to load posts. Please try again later.
@@ -68,7 +79,11 @@ const PostsList = ({ initialPosts }: PostsListProps) => {
 
       {hasNextPage && (
         <div className="mt-4 flex justify-center" ref={ref}>
-          <Button disabled={isFetchingNextPage} type="button">
+          <Button
+            disabled={isFetchingNextPage}
+            onClick={() => fetchNextPage()}
+            type="button"
+          >
             {isFetchingNextPage ? (
               <>
                 <IconLoader2 className="mr-2 size-4 animate-spin" />
