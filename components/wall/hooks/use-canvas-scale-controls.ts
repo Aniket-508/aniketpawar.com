@@ -48,13 +48,9 @@ export const useCanvasScaleControls = ({
   const scaleRef = useRef(initial);
 
   const setScale = useCallback((value: SetStateAction<number>) => {
-    setScaleState((previousScale) => {
-      const nextScale =
-        typeof value === "function" ? value(previousScale) : value;
-
-      scaleRef.current = nextScale;
-      return nextScale;
-    });
+    scaleRef.current =
+      typeof value === "function" ? value(scaleRef.current) : value;
+    setScaleState(scaleRef.current);
   }, []);
 
   const clampScale = useCallback(

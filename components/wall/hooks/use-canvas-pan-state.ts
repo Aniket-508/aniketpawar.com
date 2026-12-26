@@ -13,12 +13,10 @@ export const useCanvasPanState = () => {
   const panRef = useRef(pan);
 
   const setPan = useCallback((value: SetStateAction<Point>) => {
-    setPanState((previousPan) => {
-      const nextPan = typeof value === "function" ? value(previousPan) : value;
-
-      panRef.current = nextPan;
-      return nextPan;
-    });
+    // Gestures read the ref before React renders, so update it immediately.
+    panRef.current =
+      typeof value === "function" ? value(panRef.current) : value;
+    setPanState(panRef.current);
   }, []);
 
   return {

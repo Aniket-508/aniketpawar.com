@@ -39,9 +39,6 @@ const SignatureDialog = ({ onClose, signature }: SignatureDialogProps) => {
 
     return () => {
       dialog.removeEventListener("click", handleBackdropClick);
-      if (dialog.open) {
-        dialog.close();
-      }
     };
   }, []);
 

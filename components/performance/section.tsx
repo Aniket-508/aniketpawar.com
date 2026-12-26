@@ -1,17 +1,12 @@
-import { Suspense } from "react";
-
-import {
-  GitHubContributions,
-  GitHubContributionsFallback,
-} from "@/components/about/github-contributions";
+import { GitHubContributions } from "@/components/about/github-contributions";
 import { CopyLink } from "@/components/copy-link";
 import { Section } from "@/components/ui/section";
 import { Title } from "@/components/ui/title";
 import { getGitHubContributions } from "@/lib/github/contributions";
 import { cn } from "@/lib/utils";
 
-const PerformanceSection = () => {
-  const contributions = getGitHubContributions();
+const PerformanceSection = async () => {
+  const contributions = await getGitHubContributions();
 
   return (
     <Section className={cn("delay-200 flex flex-col gap-4")} id="performance">
@@ -25,9 +20,7 @@ const PerformanceSection = () => {
           className="hidden group-hover/performance:inline-flex"
         />
       </div>
-      <Suspense fallback={<GitHubContributionsFallback />}>
-        <GitHubContributions contributions={contributions} />
-      </Suspense>
+      <GitHubContributions contributions={contributions} />
     </Section>
   );
 };

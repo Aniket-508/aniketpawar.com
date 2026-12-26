@@ -73,24 +73,17 @@ export function useCanvasGestures({
   const activePointersRef = useRef<Map<number, PointerState>>(new Map());
   const gestureRef = useRef<GestureState>({ type: "idle" });
   const panRafRef = useRef<number | null>(null);
-  const pendingPanRef = useRef<Point | null>(null);
   const lastDragEndRef = useRef<number>(0);
 
   const schedulePanUpdate = useCallback(
     (nextPan: Point) => {
       panRef.current = nextPan;
-      pendingPanRef.current = nextPan;
 
       if (panRafRef.current === null) {
         panRafRef.current = requestAnimationFrame(() => {
           panRafRef.current = null;
-          const pending = pendingPanRef.current;
-          if (!pending) {
-            return;
-          }
-
-          pendingPanRef.current = null;
-          setPan(pending);
+          // A zoom may have moved the canvas since this frame was requested.
+          setPan(panRef.current);
         });
       }
     },
@@ -379,8 +372,6 @@ export function useCanvasGestures({
         cancelAnimationFrame(panRafRef.current);
         panRafRef.current = null;
       }
-
-      pendingPanRef.current = null;
     };
   }, [finishGesture, setScaleAtPoint, schedulePanUpdate]);
 

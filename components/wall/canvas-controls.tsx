@@ -7,7 +7,7 @@ import {
   IconPlus,
   IconRotate,
 } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 
 interface CanvasControlsProps {
@@ -50,25 +50,22 @@ const toggleFullscreen = async () => {
   await document.documentElement.requestFullscreen();
 };
 
+const subscribeFullscreen = (onChange: () => void) => {
+  document.addEventListener("fullscreenchange", onChange);
+  return () => document.removeEventListener("fullscreenchange", onChange);
+};
+
 const CanvasControls = ({
   onZoomIn,
   onZoomOut,
   onZoomToFit,
   zoomPercent,
 }: CanvasControlsProps) => {
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
-
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
-
-    return () => {
-      document.removeEventListener("fullscreenchange", handleFullscreenChange);
-    };
-  }, []);
+  const isFullscreen = useSyncExternalStore(
+    subscribeFullscreen,
+    () => Boolean(document.fullscreenElement),
+    () => false
+  );
 
   const fullscreenLabel = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
 

@@ -14,12 +14,12 @@ const TechStack = ({ items, className }: TechStackProps) => {
   }
 
   return (
-    <div className={cn("not-prose flex flex-wrap gap-1", className)}>
+    <div className={cn("tech-stack not-prose flex flex-wrap gap-1", className)}>
       {items.map((tech, index) => {
         const techUrl = getTechLink(tech);
 
         return (
-          <div key={tech} className="flex items-center gap-1">
+          <div key={tech}>
             {techUrl ? (
               <AppLink
                 href={techUrl}
@@ -32,9 +32,7 @@ const TechStack = ({ items, className }: TechStackProps) => {
             ) : (
               <Tag className="font-mono">{tech}</Tag>
             )}
-            <span className="text-secondary-foreground text-xs opacity-70">
-              {index !== items.length - 1 && "/"}
-            </span>
+            {index !== items.length - 1 && <span>/</span>}
           </div>
         );
       })}

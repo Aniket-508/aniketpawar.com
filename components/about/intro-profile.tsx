@@ -175,7 +175,7 @@ const IntroProfile = ({ mode }: IntroProfileProps) => {
             <div
               data-intro-pending=""
               aria-hidden="true"
-              className="bg-background pointer-events-auto fixed -inset-1 z-3 touch-none"
+              className="bg-background pointer-events-auto fixed -inset-1 z-3 touch-none [@media(scripting:none)]:hidden"
             />
           ) : null}
 

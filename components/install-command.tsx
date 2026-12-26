@@ -1,8 +1,8 @@
 "use client";
 
 import { IconCheck, IconCopy } from "@tabler/icons-react";
-import { useState } from "react";
 
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 
 interface InstallCommandProps {
@@ -11,13 +11,7 @@ interface InstallCommandProps {
 }
 
 const InstallCommand = ({ command, className }: InstallCommandProps) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(command);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const { copied, copy } = useCopyToClipboard();
 
   return (
     <div
@@ -32,7 +26,7 @@ const InstallCommand = ({ command, className }: InstallCommandProps) => {
       <button
         type="button"
         className="shrink-0 text-xs text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-        onClick={handleCopy}
+        onClick={() => copy(command)}
       >
         {copied ? (
           <>

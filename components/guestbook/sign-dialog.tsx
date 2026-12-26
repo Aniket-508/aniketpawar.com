@@ -26,6 +26,7 @@ const SignDialog = ({ user }: SignDialogProps) => {
   const [message, setMessage] = useState("");
   const [showMessageError, setShowMessageError] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const sessionRef = useRef(0);
   const signatureRef = useRef<string | null>(null);
   const signMutation = useSignGuestbook();
 
@@ -44,6 +45,7 @@ const SignDialog = ({ user }: SignDialogProps) => {
   };
 
   const openDialog = () => {
+    sessionRef.current += 1;
     setIsOpen(true);
     dialogRef.current?.showModal();
   };
@@ -69,6 +71,8 @@ const SignDialog = ({ user }: SignDialogProps) => {
       return;
     }
 
+    const session = sessionRef.current;
+
     try {
       let signatureUrl: string | null = null;
 
@@ -88,7 +92,10 @@ const SignDialog = ({ user }: SignDialogProps) => {
         signature: signatureUrl,
       });
 
-      closeDialog();
+      // The form may have been dismissed and reopened with a new draft.
+      if (sessionRef.current === session) {
+        closeDialog();
+      }
       router.refresh();
     } catch (error) {
       if (error instanceof SignatureUploadError) {

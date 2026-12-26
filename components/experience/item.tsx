@@ -94,7 +94,7 @@ const ExperienceItem = ({
         </p>
       </div>
       {experienceDescription?.length ? (
-        <ul className="hidden flex-col items-start justify-start gap-2 pl-3">
+        <ul className="hidden flex-col items-start justify-start gap-2 pl-3 [@media(scripting:none)]:flex">
           {experienceDescription.map((descriptionItem, index) => (
             <li
               key={index}

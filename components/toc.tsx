@@ -277,9 +277,8 @@ export const useTOCSelector = <T,>(
 
   useTOCListener((items) => {
     const next = select(items);
-    if (!isEqual(value, next)) {
-      setValue(next);
-    }
+    // Compare with the queued value; several updates can precede a render.
+    setValue((previous) => (isEqual(previous, next) ? previous : next));
   });
 
   return value;

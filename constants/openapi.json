@@ -1,0 +1,198 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Aniket Pawar portfolio API",
+    "version": "1.0.0",
+    "description": "Read-only search over Aniket Pawar's portfolio and access to its shadcn/ui registry. No authentication is required."
+  },
+  "paths": {
+    "/api/search": {
+      "get": {
+        "operationId": "searchSite",
+        "summary": "Search projects, experience, writing, crafts and registry items",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search terms",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching pages, best match first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check that the API is responding",
+        "responses": {
+          "200": {
+            "description": "The API is responding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/r/registry.json": {
+      "get": {
+        "operationId": "listRegistryItems",
+        "summary": "List shadcn/ui registry items",
+        "responses": {
+          "200": {
+            "description": "A shadcn/ui registry index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://ui.shadcn.com/schema/registry.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/r/{name}.json": {
+      "get": {
+        "operationId": "getRegistryItem",
+        "summary": "Get a registry item with its source files",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Item name from the registry index",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A shadcn/ui registry item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://ui.shadcn.com/schema/registry-item.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No item has this name"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": ["error", "message"],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": ["query", "results"],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            }
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": ["title", "description", "type", "url", "markdownUrl"],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "markdownUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "block",
+              "component",
+              "craft",
+              "experience",
+              "page",
+              "project",
+              "writing"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

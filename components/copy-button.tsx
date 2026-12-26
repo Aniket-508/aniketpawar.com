@@ -1,9 +1,9 @@
 "use client";
 
 import { IconCheck, IconSparkles, IconTerminal } from "@tabler/icons-react";
-import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 interface CopyButtonProps {
   text: string;
@@ -11,13 +11,7 @@ interface CopyButtonProps {
 }
 
 const CopyButton = ({ text, variant }: CopyButtonProps) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const { copied, copy } = useCopyToClipboard();
 
   const getIcon = () => {
     if (copied) {
@@ -40,7 +34,7 @@ const CopyButton = ({ text, variant }: CopyButtonProps) => {
   };
 
   return (
-    <Button size="sm" variant="outline" onClick={handleCopy}>
+    <Button size="sm" variant="outline" onClick={() => copy(text)}>
       {getIcon()}
       {getLabel()}
     </Button>
