@@ -3,10 +3,10 @@
   "info": {
     "title": "Aniket Pawar portfolio API",
     "version": "1.0.0",
-    "description": "Read-only search over Aniket Pawar's portfolio and access to its shadcn/ui registry. No authentication is required."
+    "description": "Read-only search over Aniket Pawar's portfolio and access to its shadcn/ui registry. No authentication is required. Breaking changes use a new /api/vN path. Deprecation and Sunset response headers announce retirements."
   },
   "paths": {
-    "/api/search": {
+    "/api/v1/search": {
       "get": {
         "operationId": "searchSite",
         "summary": "Search projects, experience, writing, crafts and registry items",
@@ -43,6 +43,14 @@
                   "$ref": "#/components/schemas/SearchResponse"
                 }
               }
+            },
+            "headers": {
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              }
             }
           },
           "400": {
@@ -53,12 +61,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
           }
-        }
+        },
+        "description": "Pass q and an optional limit to get ranked public page URLs and their Markdown variants."
       }
     },
-    "/api/health": {
+    "/api/v1/health": {
       "get": {
         "operationId": "getHealth",
         "summary": "Check that the API is responding",
@@ -72,14 +92,27 @@
                   "required": ["status"],
                   "properties": {
                     "status": {
-                      "const": "ok"
+                      "const": "ok",
+                      "type": "string"
                     }
                   }
                 }
               }
+            },
+            "headers": {
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
           }
-        }
+        },
+        "description": "Check availability before starting a batch of searches."
       }
     },
     "/r/registry.json": {
@@ -88,16 +121,33 @@
         "summary": "List shadcn/ui registry items",
         "responses": {
           "200": {
-            "description": "A shadcn/ui registry index",
+            "description": "Registry index with file paths",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "https://ui.shadcn.com/schema/registry.json"
+                  "type": "object",
+                  "required": ["name", "homepage", "items"],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "homepage": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RegistryItem"
+                      }
+                    }
+                  }
                 }
               }
             }
           }
-        }
+        },
+        "description": "List the names, files and dependencies of installable components and blocks."
       }
     },
     "/r/{name}.json": {
@@ -117,11 +167,11 @@
         ],
         "responses": {
           "200": {
-            "description": "A shadcn/ui registry item",
+            "description": "Registry item including file contents",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "https://ui.shadcn.com/schema/registry-item.json"
+                  "$ref": "#/components/schemas/RegistryItem"
                 }
               }
             }
@@ -129,7 +179,8 @@
           "404": {
             "description": "No item has this name"
           }
-        }
+        },
+        "description": "Pass an item name from the registry index to retrieve its source files."
       }
     }
   },
@@ -185,14 +236,113 @@
               "page",
               "project",
               "writing"
-            ]
+            ],
+            "type": "string"
           },
           "url": {
             "type": "string",
             "format": "uri"
           }
         }
+      },
+      "RegistryFile": {
+        "type": "object",
+        "required": ["path", "type"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      },
+      "RegistryItem": {
+        "type": "object",
+        "required": ["name", "type", "files"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistryFile"
+            }
+          }
+        }
+      }
+    },
+    "headers": {
+      "RateLimit": {
+        "description": "Remaining requests and seconds until the window resets.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "RateLimit-Policy": {
+        "description": "Request quota per IP on this instance and window length in seconds.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "RateLimited": {
+        "description": "Quota exceeded. Wait before retrying.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "RateLimit": {
+            "$ref": "#/components/headers/RateLimit"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimit-Policy"
+          },
+          "Retry-After": {
+            "description": "Seconds until the next window.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
       }
     }
+  },
+  "externalDocs": {
+    "url": "https://www.aniketpawar.com/developers",
+    "description": "API guides, rate limits, versioning and deprecation policy"
   }
 }

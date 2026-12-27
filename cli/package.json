@@ -1,0 +1,21 @@
+{
+  "name": "aniketpawar-cli",
+  "version": "1.0.0",
+  "description": "Search Aniket Pawar's portfolio, read Markdown pages and inspect the UI registry.",
+  "homepage": "https://www.aniketpawar.com/cli",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aniket-508/aniketpawar.com.git",
+    "directory": "cli"
+  },
+  "bin": {
+    "aniket": "aniket.mjs"
+  },
+  "files": [
+    "aniket.mjs"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

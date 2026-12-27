@@ -28,6 +28,7 @@ export const env = createEnv({
     GITHUB_TOKEN: z.string().optional(),
     TURSO_AUTH_TOKEN: z.string().optional(),
     TURSO_DATABASE_URL: z.string().optional(),
+    VERCEL: z.string().optional(),
   },
   shared: {
     NODE_ENV: z.enum(["development", "production", "test"]),

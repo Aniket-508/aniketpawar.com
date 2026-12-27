@@ -1,4 +1,5 @@
 import { SEARCH_LIMIT } from "@/constants/agent-discovery";
+import { DEVELOPER_GUIDES } from "@/constants/developer-guides";
 import { ROUTES } from "@/constants/routes";
 import { hasPage } from "@/lib/agentside";
 import { getCrafts } from "@/lib/crafts";
@@ -34,6 +35,11 @@ export interface SearchResult {
 }
 
 const PAGES: SearchEntry[] = [
+  ...Object.values(DEVELOPER_GUIDES).map((guide) => ({
+    ...guide,
+    keywords: "developer docs",
+    type: "page" as const,
+  })),
   {
     description: "Background, skills and tech stack.",
     keywords: "about bio skills react next.js typescript vue",
