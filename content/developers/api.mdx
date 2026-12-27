@@ -27,7 +27,7 @@ These public endpoints work without an API key or sign-in. You can [try a live s
 
 ## Rate limits
 
-The API index, search and health allow 60 requests per IP address per endpoint per minute on each running server instance. Instances may restart or scale independently. The static registry files are outside this quota.
+On Vercel, the API index, search and health allow 60 requests per IP address per endpoint per minute on each running server instance. The server applies this quota when Vercel supplies a client IP address and the instance can track it. Instances may restart or scale independently. The static registry files are outside this quota.
 
 `RateLimit-Policy` gives the budget and window in seconds. `RateLimit` reports remaining requests (`r`) and seconds until reset (`t`). On HTTP 429, wait the number of seconds in `Retry-After` before trying again.
 
