@@ -17,16 +17,32 @@ const requestUrl = (command, value) => {
     return url;
   }
   if (command === "read" && value?.trim()) {
-    const url = new URL(value, origin);
-    if (url.origin !== origin || url.username || url.password) {
-      throw new Error(`Use a path or a URL on ${origin}.`);
-    }
-    return url;
+    return new URL(value, origin);
   }
   if (command === "registry" && (value === undefined || itemName.test(value))) {
     return new URL(`/r/${value ?? "registry"}.json`, origin);
   }
   throw new Error(usage);
+};
+
+const fetchSite = async (url, accept, signal, redirectsLeft = 5) => {
+  if (url.origin !== origin || url.username || url.password) {
+    throw new Error(`Use a path or a URL on ${origin}.`);
+  }
+  const response = await fetch(url, {
+    headers: { Accept: accept },
+    redirect: "manual",
+    signal,
+  });
+  const location = response.headers.get("location");
+  if (!location || ![301, 302, 303, 307, 308].includes(response.status)) {
+    return response;
+  }
+  await response.body?.cancel();
+  if (redirectsLeft === 0) {
+    throw new Error("Too many redirects.");
+  }
+  return fetchSite(new URL(location, url), accept, signal, redirectsLeft - 1);
 };
 
 const run = async () => {
@@ -39,11 +55,11 @@ const run = async () => {
     throw new Error(usage);
   }
   const accept = command === "read" ? "text/markdown" : "application/json";
-  const response = await fetch(requestUrl(command, value), {
-    headers: { Accept: accept },
-    redirect: "error",
-    signal: AbortSignal.timeout(15_000),
-  });
+  const response = await fetchSite(
+    requestUrl(command, value),
+    accept,
+    AbortSignal.timeout(15_000)
+  );
   if (!response.ok) {
     const delay = response.headers.get("retry-after");
     const hint = delay ? ` Retry in ${delay} seconds.` : "";
