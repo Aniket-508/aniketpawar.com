@@ -5,7 +5,7 @@ description: Research Aniket Pawar's work history, projects and writing. Use whe
 
 # Research Aniket Pawar
 
-1. Search with `GET https://www.aniketpawar.com/api/search?q={terms}`. Each result has a `title`, `description`, `type`, `url` and `markdownUrl`. Use one or two specific terms, such as a technology or project name.
+1. Search with `GET https://www.aniketpawar.com/api/v1/search?q={terms}`. Each result has a `title`, `description`, `type`, `url` and `markdownUrl`. Use one or two specific terms, such as a technology or project name.
 2. GET the `markdownUrl` of each relevant result. Search results alone are not enough evidence for a claim.
 3. For a role, read `https://www.aniketpawar.com/experiences.md` and compare dates, responsibilities and technologies with the brief. State which requirements the site does not cover.
 4. For a project, follow its GitHub or website link to confirm that it is current.

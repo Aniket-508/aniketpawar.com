@@ -1,0 +1,36 @@
+---
+slug: api
+---
+
+## Quickstart
+
+Send a GET request to the search endpoint. The response includes the query and a ranked list of results. Open a result’s `url` in a browser or fetch its `markdownUrl` for the text.
+
+```sh
+curl 'https://www.aniketpawar.com/api/v1/search?q=react&limit=3'
+```
+
+Use the [MCP server](/developers/mcp) for agent tools or the [CLI](/cli) for shell scripts. The [OpenAPI 3.1 specification](/openapi.json) describes the parameters, response types and errors.
+
+The [API index](/api/v1) links to the current endpoints, documentation and schema. The [GitHub repository](https://github.com/Aniket-508/aniketpawar.com) contains the API, MCP server and CLI source.
+
+## Authentication
+
+These public endpoints work without an API key or sign-in. You can [try a live search](/api/v1/search?q=react&limit=3) from a browser. Use public search terms because the query appears in the URL.
+
+## Endpoints
+
+- `GET /api/v1/search` accepts a required `q` of 1–200 characters and an optional integer `limit` of 1–25, defaulting to 10. Each result has a title, description, type, URL and Markdown URL. An unmatched query returns an empty array. Invalid parameters return HTTP 400 with code `INVALID_QUERY`.
+- [GET /api/v1/health](/api/v1/health) returns `{"status":"ok"}` when the API is online.
+- [GET /r/registry.json](/r/registry.json) lists the [UI components and blocks](/ui) with their dependencies and file paths.
+- `GET /r/{name}.json` returns a registry item with file contents. Try [Link Reveal](/r/link-reveal.json). Unknown names return HTTP 404.
+
+## Rate limits
+
+The API index, search and health allow 60 requests per IP address per endpoint per minute on each running server instance. Instances may restart or scale independently. The static registry files are outside this quota.
+
+`RateLimit-Policy` gives the budget and window in seconds. `RateLimit` reports remaining requests (`r`) and seconds until reset (`t`). On HTTP 429, wait the number of seconds in `Retry-After` before trying again.
+
+## Versioning and deprecation
+
+Use `/api/v1` for new integrations. The original `/api/search` and `/api/health` URLs also serve v1. Clients should ignore additional response fields. Breaking changes get a new major path. When a version is retired, its responses will first include a `Deprecation` timestamp, a `Sunset` date and a link to migration instructions. The registry uses the [shadcn registry format](https://ui.shadcn.com/docs/registry) at stable URLs.

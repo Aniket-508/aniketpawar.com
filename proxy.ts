@@ -9,6 +9,7 @@ const HOME_LINKS = [
   `<${ROUTES.AI_CATALOG}>; rel="ai-catalog"`,
   `<${ROUTES.API_CATALOG}>; rel="api-catalog"`,
   `<${ROUTES.OPENAPI}>; rel="service-desc"`,
+  `<${ROUTES.DEVELOPERS}>; rel="service-doc"`,
 ].join(", ");
 
 export const proxy = async (request: NextRequest) => {
@@ -40,6 +41,6 @@ export const proxy = async (request: NextRequest) => {
 
 export const config = {
   matcher: [
-    "/((?!_next/|api/|r/|\\.well-known/|mcp$|mcp/|openapi\\.json$|fonts/|og$|vcard$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|favicon|apple-touch-icon|android-chrome|profile\\.jpg$|resume\\.pdf$).*)",
+    "/((?!_next/|api$|api/|r/|\\.well-known/|mcp$|mcp/|openapi\\.json$|downloads/|fonts/|og$|vcard$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|favicon|apple-touch-icon|android-chrome|profile\\.jpg$|resume\\.pdf$).*)",
   ],
 };
