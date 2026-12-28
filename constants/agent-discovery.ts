@@ -1,24 +1,6 @@
 export const MEDIA_TYPES = {
   AGENT_SKILL: "application/agent-skills+md",
   AI_CATALOG: "application/ai-catalog+json",
-  API_CATALOG:
-    'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
-  MCP_SERVER_CARD: "application/mcp-server-card+json",
-  OPENAPI: "application/vnd.oai.openapi+json;version=3.1",
-} as const;
-
-export const MCP_SERVER = {
-  description:
-    "Search and read Aniket Pawar's projects, experience, writing and UI registry.",
-  name: "com.aniketpawar/portfolio",
-  title: "Aniket Pawar's portfolio",
-  version: "1.0.0",
-} as const;
-
-export const SEARCH_LIMIT = {
-  DEFAULT: 10,
-  MAX: 25,
-  QUERY_LENGTH: 200,
 } as const;
 
 export const AGENT_SKILLS = [

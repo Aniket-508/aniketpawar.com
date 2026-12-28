@@ -8,7 +8,6 @@ import { Toaster } from "sonner";
 import { Analytics } from "@/components/analytics";
 import { SoundEffects } from "@/components/ui/sound";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { WebMcp } from "@/components/web-mcp";
 import { ROUTES } from "@/constants/routes";
 import { META_THEME_COLORS } from "@/constants/site";
 import { env } from "@/env";
@@ -74,7 +73,6 @@ export default function RootLayout({
         <ThemeProvider>
           <QueryProvider>
             <Analytics projectId={env.NEXT_PUBLIC_CLARITY_PROJECT_ID} />
-            <WebMcp />
             <TooltipProvider>
               <SoundEffects>
                 <HapticsProvider>

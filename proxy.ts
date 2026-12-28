@@ -5,13 +5,6 @@ import type { NextRequest } from "next/server";
 import { ROUTES } from "@/constants/routes";
 import { agentsideConfig, hasPage, twins } from "@/lib/agentside";
 
-const HOME_LINKS = [
-  `<${ROUTES.AI_CATALOG}>; rel="ai-catalog"`,
-  `<${ROUTES.API_CATALOG}>; rel="api-catalog"`,
-  `<${ROUTES.OPENAPI}>; rel="service-desc"`,
-  `<${ROUTES.DEVELOPERS}>; rel="service-doc"`,
-].join(", ");
-
 export const proxy = async (request: NextRequest) => {
   const { pathname } = request.nextUrl;
   // Agentside falls back to HTML when it cannot render a page URL.
@@ -34,13 +27,13 @@ export const proxy = async (request: NextRequest) => {
   });
 
   if (pathname === ROUTES.HOME) {
-    response.headers.append("Link", HOME_LINKS);
+    response.headers.append("Link", `<${ROUTES.AI_CATALOG}>; rel="ai-catalog"`);
   }
   return response;
 };
 
 export const config = {
   matcher: [
-    "/((?!_next/|api$|api/|r/|\\.well-known/|mcp$|mcp/|openapi\\.json$|downloads/|fonts/|og$|vcard$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|favicon|apple-touch-icon|android-chrome|profile\\.jpg$|resume\\.pdf$).*)",
+    "/((?!_next/|api/|r/|\\.well-known/|fonts/|og$|vcard$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|favicon|apple-touch-icon|android-chrome|profile\\.jpg$|resume\\.pdf$).*)",
   ],
 };
