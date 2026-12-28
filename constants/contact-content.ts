@@ -11,10 +11,6 @@ export const PRIVACY_INTRO =
 
 export const PRIVACY_SECTIONS = [
   {
-    body: "The public API counts requests by IP address in server memory to enforce rate limits. The server resets these counters when a new one-minute window starts. Search terms appear in the request URL and may be visible in browser history or server logs.",
-    title: "API requests",
-  },
-  {
     body: "The contact form sends your name, email address and message to FormSubmit, which forwards them to my inbox so I can reply. You can also email me directly. If you book a call, Cal.com handles the contact details and meeting time you enter there.",
     title: "Messages and calls",
   },

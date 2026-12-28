@@ -16,13 +16,6 @@ const mdxOptions = () => ({
   remarkPlugins: [remarkGfm, [remarkHeadingId, { defaults: true }]],
 });
 
-const developers = mdxCollection({
-  dir: "content/developers",
-  frontmatter: slugFrontmatter,
-  // @ts-expect-error — remark-heading-id plugin tuple typing
-  options: mdxOptions,
-});
-
 const projects = mdxCollection({
   dir: "content/projects",
   frontmatter: slugFrontmatter,
@@ -75,5 +68,5 @@ const writing = mdxCollection({
 });
 
 export default defineConfig({
-  collections: { crafts, developers, experiences, projects, writing },
+  collections: { crafts, experiences, projects, writing },
 });

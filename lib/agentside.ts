@@ -14,8 +14,6 @@ import {
   PRIVACY_SECTIONS,
 } from "@/constants/contact-content";
 import { CONTACTS } from "@/constants/contacts";
-import { DEVELOPER_GUIDES } from "@/constants/developer-guides";
-import type { GuideName } from "@/constants/developer-guides";
 import { EXPERIENCES } from "@/constants/experiences";
 import { FAVORITES } from "@/constants/favorites";
 import { HARDWARE_ITEMS } from "@/constants/hardware";
@@ -86,7 +84,7 @@ const hasMdxFile = (
 ): boolean => existsSync(path.join(CONTENT_DIR, collection, `${slug}.mdx`));
 
 const readMdxBody = async (
-  collection: "crafts" | "developers" | "experiences" | "projects" | "writing",
+  collection: "crafts" | "experiences" | "projects" | "writing",
   slug: string
 ): Promise<string | null> => {
   try {
@@ -99,12 +97,6 @@ const readMdxBody = async (
   } catch {
     return null;
   }
-};
-
-const renderGuide = async (name: GuideName) => {
-  const { title, description } = DEVELOPER_GUIDES[name];
-  const body = await readMdxBody("developers", name);
-  return body ? [`# ${title}`, description, body].join("\n\n") : null;
 };
 
 const renderHomeMarkdown = (): string => {
@@ -123,7 +115,6 @@ const renderHomeMarkdown = (): string => {
     `- Email: mailto:${LINK.EMAIL}`,
     `- GitHub: ${LINK.GITHUB}`,
     `- Resume: ${ROUTES.RESUME}`,
-    `- [API documentation](${ROUTES.DEVELOPERS}.md)`,
     "",
     "## Featured Projects",
     "",
@@ -747,9 +738,6 @@ const ALL_PATHS: string[] = [
   ROUTES.USES,
   ROUTES.CONTACT,
   ROUTES.PRIVACY,
-  ROUTES.DEVELOPERS,
-  ROUTES.MCP_DOCS,
-  ROUTES.CLI,
   ROUTES.FAVORITES,
   ROUTES.GUESTBOOK,
   ROUTES.WALL,
@@ -796,18 +784,6 @@ export const agentsideConfig: AgentsideConfig = {
           description: "shadcn/ui registry index JSON",
           title: "Registry JSON",
           url: ROUTES.REGISTRY_JSON,
-        },
-        {
-          description:
-            "Read-only MCP server with search_site and read_page (Streamable HTTP)",
-          title: "MCP server",
-          url: `${SITE.URL}${ROUTES.MCP}`,
-        },
-        {
-          description:
-            "OpenAPI description of the search and registry endpoints",
-          title: "OpenAPI",
-          url: ROUTES.OPENAPI,
         },
         {
           description:
@@ -866,9 +842,6 @@ export const agentsideConfig: AgentsideConfig = {
       ROUTES.USES,
       ROUTES.CONTACT,
       ROUTES.PRIVACY,
-      ROUTES.DEVELOPERS,
-      ROUTES.MCP_DOCS,
-      ROUTES.CLI,
       ROUTES.FAVORITES,
       ROUTES.GUESTBOOK,
       ROUTES.WALL,
@@ -924,9 +897,6 @@ Browse [llms.txt](${SITE.URL}${ROUTES.LLMS}) for available pages.
     [ROUTES.USES]: () => renderUsesMarkdown(),
     [ROUTES.CONTACT]: () => renderContactMarkdown(),
     [ROUTES.PRIVACY]: () => renderPrivacyMarkdown(),
-    [ROUTES.DEVELOPERS]: () => renderGuide("api"),
-    [ROUTES.MCP_DOCS]: () => renderGuide("mcp"),
-    [ROUTES.CLI]: () => renderGuide("cli"),
     [ROUTES.FAVORITES]: () => renderFavoritesMarkdown(),
     [ROUTES.GUESTBOOK]: () => renderGuestbookMarkdown(),
     [ROUTES.WALL]: () => renderWallMarkdown(),
